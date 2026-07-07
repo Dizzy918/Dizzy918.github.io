@@ -54,6 +54,16 @@ and contact info.
 - Responsive down to mobile widths.
 - Static build (`npm run build`) deployable to any static host.
 
+## Addendum (2026-07-07): standalone project pages
+
+Real GitHub projects replaced the placeholders: Pulsa, LocalMind, LYME,
+Bean Flames website, Quadtree Image Compression (older/trivial repos excluded).
+Each has a standalone page at `projects/<slug>.html` (Vite multi-page build,
+inputs in `vite.config.js`). One shared `src/project-page.js` renders page
+content from `content.js` by the shell's `data-project` attribute and runs a
+lightweight starfield scene. Private repos show a "Private repo" chip instead
+of a link. Tactiq references renamed to Pulsa (2026-07-04 rebrand).
+
 ## Out of scope
 
 - CMS/backend, contact form submission (mailto link only), blog, analytics.

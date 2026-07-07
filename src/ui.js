@@ -18,20 +18,29 @@ export function renderUI() {
   content.projects.forEach((p, i) => {
     const card = el('article', 'card project-card reveal' + (p.featured ? ' featured' : ''));
     card.style.transitionDelay = `${i * 120}ms`;
-    card.append(el('h3', null, p.title));
+    const h3 = el('h3');
+    const titleLink = el('a', null, p.title);
+    titleLink.href = `/projects/${p.slug}.html`;
+    h3.append(titleLink);
+    card.append(h3);
     card.append(el('p', 'muted', p.desc));
     const tags = el('div', 'tags');
     p.tags.forEach((t) => tags.append(el('span', 'tag', t)));
     card.append(tags);
-    if (p.link) {
-      const a = el('a', 'plink', 'Visit ↗');
-      a.href = p.link;
+    const links = el('div', 'card-links');
+    const details = el('a', 'plink', 'Case study →');
+    details.href = `/projects/${p.slug}.html`;
+    links.append(details);
+    if (p.repo?.private) {
+      links.append(el('span', 'plink soon', 'Private repo'));
+    } else if (p.repo?.url) {
+      const a = el('a', 'plink', 'GitHub ↗');
+      a.href = p.repo.url;
       a.target = '_blank';
       a.rel = 'noreferrer';
-      card.append(a);
-    } else {
-      card.append(el('span', 'plink soon', 'Coming soon'));
+      links.append(a);
     }
+    card.append(links);
     grid.append(card);
   });
 
@@ -63,6 +72,10 @@ export function renderUI() {
     socials.append(a);
   });
 
+  observeReveals();
+}
+
+export function observeReveals() {
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
