@@ -3,6 +3,8 @@ import * as THREE from 'three';
 // Maps scroll position to camera depth. Uses the sections' real offsets
 // (piecewise-linear), so uneven section heights stay in sync with the
 // camera keyframes. Also applies damped mouse parallax.
+// Damping uses 1 - exp(-dt·k): frame-rate independent, so the glide feels
+// identical at 60 and 120 Hz.
 export class ScrollRig {
   constructor(camera, keyframes, { reduced = false } = {}) {
     this.camera = camera;
@@ -42,12 +44,12 @@ export class ScrollRig {
   }
 
   update(dt) {
-    const k = this.reduced ? 1 : Math.min(1, dt * 3.5);
+    const k = this.reduced ? 1 : 1 - Math.exp(-dt * 4);
     this.z += (this.targetZ() - this.z) * k;
 
-    const mk = this.reduced ? 0 : Math.min(1, dt * 2.5);
-    this.offset.x += (this.mouse.x * 2.2 - this.offset.x) * mk;
-    this.offset.y += (-this.mouse.y * 1.4 - this.offset.y) * mk;
+    const mk = this.reduced ? 0 : 1 - Math.exp(-dt * 2.5);
+    this.offset.x += (this.mouse.x * 1.5 - this.offset.x) * mk;
+    this.offset.y += (-this.mouse.y * 1.0 - this.offset.y) * mk;
 
     this.camera.position.set(this.offset.x, this.offset.y, this.z);
     this.camera.lookAt(this.offset.x * 0.4, this.offset.y * 0.4, this.z - 50);

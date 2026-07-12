@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { CONFIG } from './scene/config.js';
 import { createStars } from './scene/stars.js';
-import { createNebula } from './scene/nebula.js';
 import { content } from './content.js';
 import { observeReveals } from './ui.js';
 
@@ -36,7 +35,7 @@ if (!project) {
   meta.append(el('span', 'meta-chip', project.year));
   meta.append(el('span', 'meta-chip', project.status));
   if (project.repo?.private) {
-    meta.append(el('span', 'meta-chip', '🔒 Private repo'));
+    meta.append(el('span', 'meta-chip', 'Private repo'));
   } else if (project.repo?.url) {
     const a = el('a', 'meta-chip link', 'GitHub ↗');
     a.href = project.repo.url;
@@ -95,7 +94,6 @@ camera.position.z = 12;
 
 const stars = createStars(small);
 scene.add(stars.group);
-scene.add(createNebula());
 
 const mouse = new THREE.Vector2();
 const offset = new THREE.Vector2();
@@ -114,21 +112,20 @@ const timer = new THREE.Timer();
 renderer.setAnimationLoop(() => {
   timer.update();
   const dt = Math.min(timer.getDelta(), 0.05);
-  const t = timer.getElapsed();
 
   // gentle descent as the page scrolls
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   const target = 12 - (window.scrollY / maxScroll) * 40;
-  const k = reduced ? 1 : Math.min(1, dt * 3.5);
+  const k = reduced ? 1 : 1 - Math.exp(-dt * 4);
   camera.position.z += (target - camera.position.z) * k;
 
-  const mk = reduced ? 0 : Math.min(1, dt * 2.5);
-  offset.x += (mouse.x * 1.6 - offset.x) * mk;
-  offset.y += (-mouse.y * 1.0 - offset.y) * mk;
+  const mk = reduced ? 0 : 1 - Math.exp(-dt * 2.5);
+  offset.x += (mouse.x * 1.2 - offset.x) * mk;
+  offset.y += (-mouse.y * 0.8 - offset.y) * mk;
   camera.position.x = offset.x;
   camera.position.y = offset.y;
   camera.lookAt(offset.x * 0.4, offset.y * 0.4, camera.position.z - 50);
 
-  if (!reduced) stars.tick(dt, t);
+  if (!reduced) stars.tick(dt);
   renderer.render(scene, camera);
 });

@@ -10,34 +10,10 @@ export const content = {
 
   about: [
     "I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.",
-    'Currently on an Erasmus exchange, collecting stamps in my passport and bugs in my backlog. Edit this paragraph to tell your own story — where you study, what drives you, and what you want to build next.',
+    "I study at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). This summer I interned at Engineer Access, building Python pipelines that ingest job postings straight from ATS providers, and spent a week in Stockholm on an Erasmus+ exchange — collecting stamps in my passport and bugs in my backlog.",
   ],
 
   projects: [
-    {
-      slug: 'pulsa',
-      title: 'Pulsa',
-      featured: true,
-      year: '2026',
-      status: 'In development',
-      desc: 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.',
-      tags: ['React Native', 'TensorFlow Lite', 'SwiftUI', 'Kotlin'],
-      repo: { url: 'https://github.com/Dizzy918/Pulsa', private: true },
-      hero: 'Alarms, doorbells, a crying baby, someone calling your name — Pulsa makes sure none of it goes unnoticed.',
-      overview: [
-        'Pulsa is a standalone Android + iOS app for deaf and hard-of-hearing users. It listens to ambient sound through the phone microphone, classifies it entirely on-device with YAMNet (a 521-class TensorFlow Lite model, with a rules-based DSP fallback), and translates what it hears into distinct vibration patterns on the wrist.',
-        'Delivery to the wrist works in three tiers: a native Wear OS app (Kotlin) over the Data Layer, a native Apple Watch app (SwiftUI) over WatchConnectivity, and high-priority notification mirroring as a universal fallback for Huawei, Xiaomi, Zepp, Garmin and other bands.',
-        "Both watch apps also run standalone: the watch's own microphone feeds an on-watch classifier (YAMNet on Wear OS, Apple SoundAnalysis on watchOS), so the phone can stay at home.",
-      ],
-      highlights: [
-        'Eight alert categories, each with its own wrist pattern — an alarm feels different from a doorbell, a baby cry arrives as a heartbeat',
-        'Fully on-device ML — no cloud, no audio ever leaves the phone',
-        'Native watch apps for both Apple Watch (SwiftUI) and Wear OS (Kotlin)',
-        'Universal fallback covers virtually any smart band via notification mirroring',
-        'Background listening service that survives the app being closed',
-      ],
-      stack: ['TypeScript', 'React Native / Expo', 'TensorFlow Lite (YAMNet)', 'SwiftUI', 'Kotlin', 'Wear OS Data Layer', 'WatchConnectivity'],
-    },
     {
       slug: 'localmind',
       title: 'LocalMind',
@@ -61,6 +37,30 @@ export const content = {
         'Menu-bar app, global hotkey bubble, full-text search, 4 export formats',
       ],
       stack: ['Swift 6', 'SwiftUI', 'macOS 15+', 'Ollama / LM Studio APIs', 'Apple NaturalLanguage', 'MCP'],
+    },
+    {
+      slug: 'pulsa',
+      title: 'Pulsa',
+      featured: true,
+      year: '2026',
+      status: 'In development',
+      desc: 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.',
+      tags: ['React Native', 'TensorFlow Lite', 'SwiftUI', 'Kotlin'],
+      repo: { url: 'https://github.com/Dizzy918/Pulsa', private: true },
+      hero: 'Alarms, doorbells, a crying baby, someone calling your name — Pulsa makes sure none of it goes unnoticed.',
+      overview: [
+        'Pulsa is a standalone Android + iOS app for deaf and hard-of-hearing users. It listens to ambient sound through the phone microphone, classifies it entirely on-device with YAMNet (a 521-class TensorFlow Lite model, with a rules-based DSP fallback), and translates what it hears into distinct vibration patterns on the wrist.',
+        'Delivery to the wrist works in three tiers: a native Wear OS app (Kotlin) over the Data Layer, a native Apple Watch app (SwiftUI) over WatchConnectivity, and high-priority notification mirroring as a universal fallback for Huawei, Xiaomi, Zepp, Garmin and other bands.',
+        "Both watch apps also run standalone: the watch's own microphone feeds an on-watch classifier (YAMNet on Wear OS, Apple SoundAnalysis on watchOS), so the phone can stay at home.",
+      ],
+      highlights: [
+        'Eight alert categories, each with its own wrist pattern — an alarm feels different from a doorbell, a baby cry arrives as a heartbeat',
+        'Fully on-device ML — no cloud, no audio ever leaves the phone',
+        'Native watch apps for both Apple Watch (SwiftUI) and Wear OS (Kotlin)',
+        'Universal fallback covers virtually any smart band via notification mirroring',
+        'Background listening service that survives the app being closed',
+      ],
+      stack: ['TypeScript', 'React Native / Expo', 'TensorFlow Lite (YAMNet)', 'SwiftUI', 'Kotlin', 'Wear OS Data Layer', 'WatchConnectivity'],
     },
     {
       slug: 'lyme',
@@ -87,6 +87,30 @@ export const content = {
       stack: ['Analog electronics', 'Raspberry Pi', 'Python', 'MediaPipe', 'Qwen2.5-VL', 'Docker'],
     },
     {
+      slug: 'clearwake-routing',
+      title: 'ClearWake Routing',
+      year: '2026',
+      status: 'Completed · team project',
+      desc: 'B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies.',
+      tags: ['Python', 'FastAPI', 'MongoDB', 'Docker'],
+      repo: { url: 'https://github.com/TUES-2026-PBL-11-klas/Bees_Project_2', private: false },
+      hero: 'Optimal sea routes, computed in parallel — around closed zones, with the current, and with fewer emissions.',
+      overview: [
+        'ClearWake Routing is an API-first platform for logistics companies and cargo fleet operators: an engine that computes optimal maritime routes, riding favorable ocean currents and dynamically avoiding protected ecological zones and other restricted areas.',
+        'Routes are found with A* over an ocean waypoint graph. Restricted zones live in MongoDB as GeoJSON polygons, enforced with 2dsphere spatial indexes and $geoIntersects queries — so a zone can be closed at runtime and every affected route re-planned on the spot. Pluggable optimization strategies trade time against fuel: a fastest-route strategy for time-critical cargo, an eco strategy for emissions.',
+        'The codebase follows Clean Architecture end to end — domain entities that know nothing about the database, use cases, and thin adapters — with thread-safe parallel route computation, an event system that notifies affected parties when a zone changes status, an audit log, and a Docker + CI/CD pipeline. Built as a team project at TUES.',
+      ],
+      highlights: [
+        'A* pathfinding over ocean waypoint graphs — faster than Dijkstra at sea scale',
+        'Dynamic GeoJSON no-go zones with MongoDB 2dsphere spatial queries',
+        'Pluggable routing strategies: fastest vs. eco (fuel & emissions)',
+        'Clean Architecture + SOLID, with a tested, thread-safe core',
+        'Event system + audit log — zone changes notify every affected route',
+        'Dockerized, CI/CD pipeline, auto-generated OpenAPI docs',
+      ],
+      stack: ['Python', 'FastAPI', 'MongoDB', 'GeoJSON', 'A*', 'Docker', 'pytest', 'CI/CD'],
+    },
+    {
       slug: 'bean-flames',
       title: 'Bean Flames website',
       year: '2026',
@@ -107,33 +131,14 @@ export const content = {
       ],
       stack: ['TypeScript', 'React', 'TanStack Start', 'Tailwind CSS', 'shadcn/ui', 'Cloudflare', 'Bun'],
     },
-    {
-      slug: 'quadtree',
-      title: 'Quadtree Image Compression',
-      year: '2025',
-      status: 'Completed',
-      desc: 'Lossy image compression written from scratch in C++ — recursive quadtree subdivision trades detail for size.',
-      tags: ['C++', 'Algorithms', 'Data structures'],
-      repo: { url: 'https://github.com/Dizzy918/Quadtree-image-compression', private: false },
-      hero: 'How much of an image can you throw away before anyone notices? A quadtree knows.',
-      overview: [
-        'A from-scratch implementation of quadtree-based lossy image compression in C++. The program reads an input image and recursively subdivides it into quadrants: regions whose color variance stays under an error threshold collapse into a single leaf, while detailed regions keep splitting.',
-        'The result is a spatial tree that spends storage where the image has detail and almost nothing where it does not — a hands-on exploration of recursive data structures, image representation, and the quality-versus-size trade-off that underlies every lossy codec.',
-      ],
-      highlights: [
-        'Recursive spatial subdivision with a tunable error threshold',
-        'Pure C/C++ — no image-processing libraries doing the heavy lifting',
-        'Visualizes the quality-vs-compression trade-off directly in the output',
-      ],
-      stack: ['C++', 'C'],
-    },
   ],
 
-  // Shown both as chips and as the 3D constellation — keep labels short.
+  // Shown as chips in the skills section — keep labels short.
   skills: [
     'TypeScript', 'JavaScript', 'React Native', 'Expo',
-    'Python', 'Machine Learning', 'Swift', 'Kotlin',
-    'C++', 'Node.js', 'Three.js', 'Git & CI',
+    'Python', 'FastAPI', 'Machine Learning', 'Swift',
+    'Kotlin', 'C++', 'MongoDB', 'Docker',
+    'Node.js', 'Three.js', 'Git & CI',
   ],
 
   timeline: [
@@ -144,18 +149,28 @@ export const content = {
     },
     {
       period: '2026',
-      title: 'LocalMind & LYME',
-      body: 'A local-first macOS AI assistant, and a laser that carries live video into an AI security camera.',
+      title: 'LocalMind, LYME & ClearWake Routing',
+      body: 'A local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.',
     },
     {
-      period: '2025 – 2026',
-      title: 'Erasmus exchange',
-      body: 'Studying abroad — replace with your university, city, and what you focused on.',
+      period: 'July 2026',
+      title: 'Erasmus+ exchange — Stockholm, Sweden',
+      body: 'A one-week student exchange in Stockholm (1–7 July).',
     },
     {
-      period: '20XX – 20XX',
-      title: 'Your degree / school',
-      body: 'Placeholder — add your studies, thesis topic, or favorite courses here.',
+      period: 'Summer 2026',
+      title: 'Engineer Access — internship',
+      body: 'A two-week internship building job-ingestion pipelines in Python — scraping public postings directly from ATS providers like Workday, no paid aggregators in the loop.',
+    },
+    {
+      period: '2022 – 2027',
+      title: 'TUES — Technological School of Electronic Systems, Sofia',
+      body: 'Specialized software and hardware education; just finished 11th grade. LYME and ClearWake Routing were built here.',
+    },
+    {
+      period: 'Grades 1 – 7',
+      title: '2nd School “Academician Emilian Stanev”, Sofia',
+      body: 'Where it all started.',
     },
   ],
 
@@ -163,7 +178,7 @@ export const content = {
     email: 'radoslav.s.slavov@gmail.com',
     socials: [
       { label: 'GitHub', url: 'https://github.com/Dizzy918' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-handle' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/radoslav-slavov-384a323ba/' },
     ],
   },
 };

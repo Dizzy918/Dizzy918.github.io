@@ -13,7 +13,7 @@ export default defineConfig({
         localmind: resolve(root, 'projects/localmind.html'),
         lyme: resolve(root, 'projects/lyme.html'),
         'bean-flames': resolve(root, 'projects/bean-flames.html'),
-        quadtree: resolve(root, 'projects/quadtree.html'),
+        'clearwake-routing': resolve(root, 'projects/clearwake-routing.html'),
       },
     },
   },
