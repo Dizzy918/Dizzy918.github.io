@@ -1,12 +1,16 @@
 // ============================================================
-// All site text lives here. Edit this file to update the site —
-// you never need to touch the 3D code.
+// All site text lives here, except the hero name/tagline (in
+// index.html, so it renders without JS) — you never need to
+// touch the 3D code.
 // Each project with a `slug` gets a standalone page at /projects/<slug>.html
+//
+// To show screenshots on a project page, drop images in public/media/
+// and add to the project:
+//   media: [{ src: '/media/pulsa-watch.png', alt: 'Pulsa on Apple Watch', caption: 'optional' }],
 // ============================================================
 
 export const content = {
   name: 'Radoslav Slavov',
-  tagline: 'Software developer building apps that listen, learn, and feel alive.',
 
   about: [
     "I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.",

@@ -1,17 +1,6 @@
-import * as THREE from 'three';
-import { CONFIG } from './scene/config.js';
-import { createStars } from './scene/stars.js';
 import { content } from './content.js';
+import { el } from './dom.js';
 import { observeReveals } from './ui.js';
-
-// ---------- content ----------
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text != null) e.textContent = text;
-  return e;
-}
 
 const slug = document.body.dataset.project;
 const projects = content.projects;
@@ -61,6 +50,24 @@ if (!project) {
   project.stack.forEach((s) => chips.append(el('span', 'chip visible', s)));
   stack.append(chips);
 
+  let gallery = null;
+  if (project.media?.length) {
+    gallery = el('section', 'card reveal');
+    gallery.append(el('h2', null, 'In action'));
+    const grid = el('div', 'gallery');
+    project.media.forEach((m) => {
+      const fig = el('figure');
+      const img = el('img');
+      img.src = m.src;
+      img.alt = m.alt;
+      img.loading = 'lazy';
+      fig.append(img);
+      if (m.caption) fig.append(el('figcaption', null, m.caption));
+      grid.append(fig);
+    });
+    gallery.append(grid);
+  }
+
   const pnav = el('nav', 'project-nav reveal');
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
@@ -70,62 +77,10 @@ if (!project) {
   nextA.href = `/projects/${next.slug}.html`;
   pnav.append(prevA, nextA);
 
-  root.append(back, hero, overview, highlights, stack, pnav);
+  root.append(...[back, hero, overview, highlights, stack, gallery, pnav].filter(Boolean));
 }
 
 observeReveals();
 
-// ---------- lightweight background scene ----------
-
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = window.matchMedia('(max-width: 768px)').matches;
-
-const canvas = document.querySelector('#bg');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(CONFIG.bg);
-scene.fog = new THREE.FogExp2(CONFIG.bg, CONFIG.fogDensity);
-
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 600);
-camera.position.z = 12;
-
-const stars = createStars(small);
-scene.add(stars.group);
-
-const mouse = new THREE.Vector2();
-const offset = new THREE.Vector2();
-window.addEventListener('pointermove', (e) => {
-  if (e.pointerType && e.pointerType !== 'mouse') return;
-  mouse.set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
-});
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-const timer = new THREE.Timer();
-renderer.setAnimationLoop(() => {
-  timer.update();
-  const dt = Math.min(timer.getDelta(), 0.05);
-
-  // gentle descent as the page scrolls
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const target = 12 - (window.scrollY / maxScroll) * 40;
-  const k = reduced ? 1 : 1 - Math.exp(-dt * 4);
-  camera.position.z += (target - camera.position.z) * k;
-
-  const mk = reduced ? 0 : 1 - Math.exp(-dt * 2.5);
-  offset.x += (mouse.x * 1.2 - offset.x) * mk;
-  offset.y += (-mouse.y * 0.8 - offset.y) * mk;
-  camera.position.x = offset.x;
-  camera.position.y = offset.y;
-  camera.lookAt(offset.x * 0.4, offset.y * 0.4, camera.position.z - 50);
-
-  if (!reduced) stars.tick(dt);
-  renderer.render(scene, camera);
-});
+// The three.js backdrop loads after the content is on screen.
+import('./scene/backdrop.js');

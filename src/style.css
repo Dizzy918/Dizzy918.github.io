@@ -2,7 +2,6 @@
   --bg: #0b0c0f;
   --text: #ededf0;
   --muted: #8f939e;
-  --accent: #aab8e8;
   --card: rgba(255, 255, 255, 0.025);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -25,7 +24,7 @@ body {
 ::selection { background: rgba(255, 255, 255, 0.9); color: var(--bg); }
 
 a:focus-visible, .btn:focus-visible {
-  outline: 1px solid var(--border-strong);
+  outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 
@@ -34,9 +33,18 @@ a:focus-visible, .btn:focus-visible {
 
 /* ---- reveal-on-scroll ----
    Kept before the component rules: components that also animate on hover
-   declare their own combined transition lists, which must win. */
-.reveal { opacity: 0; translate: 0 18px; transition: opacity 1s var(--ease), translate 1s var(--ease); }
-.reveal.visible { opacity: 1; translate: 0 0; }
+   declare their own combined transition lists, which must win.
+   --reveal-delay staggers only the reveal properties, never hover effects.
+   visibility keeps hidden elements out of the tab order until revealed. */
+.reveal {
+  opacity: 0; translate: 0 18px; visibility: hidden;
+  transition: opacity 1s var(--ease) var(--reveal-delay, 0s),
+    translate 1s var(--ease) var(--reveal-delay, 0s),
+    visibility 1s var(--reveal-delay, 0s);
+}
+.reveal.visible { opacity: 1; translate: 0 0; visibility: visible; }
+/* Without JS the reveal animation never runs — show everything. */
+html:not(.js) .reveal { opacity: 1; translate: none; visibility: visible; }
 
 /* ---- nav ---- */
 .nav {
@@ -104,9 +112,10 @@ h1 {
   color: var(--muted); font-size: 1.3rem; text-decoration: none;
   animation: bob 2.8s var(--ease) infinite;
   opacity: 0.6;
-  transition: color 0.3s var(--ease);
+  transition: color 0.3s var(--ease), opacity 0.5s var(--ease);
 }
 .scroll-hint:hover { color: var(--text); }
+.scroll-hint.gone { opacity: 0; pointer-events: none; }
 @keyframes bob {
   0%, 100% { transform: translate(-50%, 0); }
   50% { transform: translate(-50%, 8px); }
@@ -135,7 +144,9 @@ h1 {
 .project-card {
   display: flex; flex-direction: column; gap: 14px;
   transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
-    opacity 1s var(--ease), translate 1s var(--ease);
+    opacity 1s var(--ease) var(--reveal-delay, 0s),
+    translate 1s var(--ease) var(--reveal-delay, 0s),
+    visibility 1s var(--reveal-delay, 0s);
 }
 .project-card:hover {
   border-color: var(--border-strong);
@@ -175,7 +186,9 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 999px; padding: 6px 16px;
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
-    opacity 1s var(--ease), translate 1s var(--ease);
+    opacity 1s var(--ease) var(--reveal-delay, 0s),
+    translate 1s var(--ease) var(--reveal-delay, 0s),
+    visibility 1s var(--reveal-delay, 0s);
 }
 .chip:hover { color: var(--text); border-color: var(--border-strong); }
 
@@ -211,6 +224,14 @@ h1 {
   transition: background 0.3s var(--ease), opacity 1s var(--ease), translate 1s var(--ease);
 }
 .btn:hover { background: #c6c8d1; }
+
+.cta-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+.btn.ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.3s var(--ease);
+}
+.btn.ghost:hover { background: transparent; border-color: var(--text); }
 
 .socials { display: flex; justify-content: center; gap: 24px; margin-top: 30px; }
 .social {
@@ -267,6 +288,23 @@ footer { margin-top: 12vh; color: var(--muted); font-size: 0.8rem; opacity: 0.65
 
 .chips.left { justify-content: flex-start; margin-inline: 0; margin-top: 6px; }
 
+/* ---- 404 ---- */
+.notfound { text-align: center; }
+.notfound .lede { margin: 18px auto 34px; }
+
+/* ---- project gallery ---- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px; margin-top: 6px;
+}
+.gallery figure { margin: 0; }
+.gallery img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+.gallery figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+
 .project-nav { display: flex; justify-content: space-between; gap: 14px; }
 .project-nav a {
   color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.92rem;
@@ -274,9 +312,14 @@ footer { margin-top: 12vh; color: var(--muted); font-size: 0.8rem; opacity: 0.65
 }
 .project-nav a:hover { color: var(--text); }
 
+/* Cross-fade between pages where the browser supports MPA view transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; transition: none; }
+  .reveal { opacity: 1; translate: none; visibility: visible; transition: none; }
   .scroll-hint { animation: none; }
 }
 

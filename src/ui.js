@@ -1,23 +1,17 @@
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
 import { content } from './content.js';
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text != null) e.textContent = text;
-  return e;
-}
+import { el } from './dom.js';
 
 export function renderUI() {
-  document.querySelector('#hero-name').textContent = content.name;
-  document.querySelector('#hero-tagline').textContent = content.tagline;
-
   const aboutBody = document.querySelector('#about-body');
   content.about.forEach((p) => aboutBody.append(el('p', null, p)));
 
   const grid = document.querySelector('#projects-grid');
   content.projects.forEach((p, i) => {
     const card = el('article', 'card project-card reveal' + (p.featured ? ' featured' : ''));
-    card.style.transitionDelay = `${i * 120}ms`;
+    card.style.setProperty('--reveal-delay', `${i * 120}ms`);
     const h3 = el('h3');
     const titleLink = el('a', null, p.title);
     titleLink.href = `/projects/${p.slug}.html`;
@@ -47,14 +41,14 @@ export function renderUI() {
   const chips = document.querySelector('#skills-chips');
   content.skills.forEach((s, i) => {
     const c = el('span', 'chip reveal', s);
-    c.style.transitionDelay = `${i * 60}ms`;
+    c.style.setProperty('--reveal-delay', `${i * 60}ms`);
     chips.append(c);
   });
 
   const tl = document.querySelector('#timeline');
   content.timeline.forEach((t, i) => {
     const li = el('li', 'reveal');
-    li.style.transitionDelay = `${i * 100}ms`;
+    li.style.setProperty('--reveal-delay', `${i * 100}ms`);
     li.append(el('span', 'period', t.period), el('h3', null, t.title), el('p', 'muted', t.body));
     tl.append(li);
   });
@@ -62,6 +56,8 @@ export function renderUI() {
   const email = document.querySelector('#contact-email');
   email.textContent = content.contact.email;
   email.href = `mailto:${content.contact.email}`;
+
+  document.querySelector('#footer-year').textContent = new Date().getFullYear();
 
   const socials = document.querySelector('#socials');
   content.contact.socials.forEach((s) => {

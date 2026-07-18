@@ -3,16 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js')</script>
   <title>Radoslav Slavov — Portfolio</title>
   <meta name="description" content="Portfolio of Radoslav Slavov — software developer building apps that listen, learn, and feel alive." />
   <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/" />
   <meta property="og:title" content="Radoslav Slavov — Portfolio" />
   <meta property="og:description" content="Software developer building apps that listen, learn, and feel alive. Pulsa, LocalMind, LYME and more." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://radoslav.dev/" />
+  <meta property="og:image" content="https://radoslav.dev/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Radoslav Slavov — software developer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Radoslav Slavov",
+    "url": "https://radoslav.dev/",
+    "email": "mailto:radoslav.s.slavov@gmail.com",
+    "jobTitle": "Software developer",
+    "affiliation": {
+      "@type": "EducationalOrganization",
+      "name": "Technological School of Electronic Systems (TUES), Sofia"
+    },
+    "sameAs": [
+      "https://github.com/Dizzy918",
+      "https://www.linkedin.com/in/radoslav-slavov-384a323ba/"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -24,6 +47,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -32,8 +56,8 @@
     <section id="hero">
       <div class="container hero-inner">
         <p class="kicker reveal">Software developer</p>
-        <h1 id="hero-name" class="reveal"></h1>
-        <p id="hero-tagline" class="lede reveal"></p>
+        <h1 class="reveal">Radoslav Slavov</h1>
+        <p class="lede reveal">Building apps that listen, learn, and feel alive.</p>
         <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
       </div>
     </section>
@@ -73,9 +97,12 @@
       <div class="container contact-inner">
         <h2 class="reveal">Get in touch</h2>
         <p class="lede reveal">Have an idea, a project, or just want to say hi?</p>
-        <a id="contact-email" class="btn reveal" href="#"></a>
+        <div class="cta-row reveal">
+          <a id="contact-email" class="btn" href="#"></a>
+          <a class="btn ghost" href="/cv.pdf" download="Radoslav-Slavov-CV.pdf">Résumé (PDF)</a>
+        </div>
         <div id="socials" class="socials"></div>
-        <footer>© 2026 Radoslav Slavov · Built with Three.js</footer>
+        <footer>© <span id="footer-year">2026</span> Radoslav Slavov · Built with Three.js</footer>
       </div>
     </section>
   </main>

@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
+        404: resolve(root, '404.html'),
         pulsa: resolve(root, 'projects/pulsa.html'),
         localmind: resolve(root, 'projects/localmind.html'),
         lyme: resolve(root, 'projects/lyme.html'),
