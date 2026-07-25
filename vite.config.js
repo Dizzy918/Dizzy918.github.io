@@ -1,21 +1,19 @@
-import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
 
-// Multi-page build: the main site plus one standalone page per project.
+import { pages } from './scripts/generate-pages.js';
+
+// Multi-page build. The input map is derived from src/content.js via the same
+// module that writes the HTML, so adding a project or a note is one edit there
+// and nothing to remember here.
 const root = import.meta.dirname;
+
+const input = Object.fromEntries(
+  pages().map((p) => [p.path.replace(/\.html$/, '').replace(/\//g, '-'), resolve(root, p.path)])
+);
 
 export default defineConfig({
   build: {
-    rollupOptions: {
-      input: {
-        main: resolve(root, 'index.html'),
-        404: resolve(root, '404.html'),
-        pulsa: resolve(root, 'projects/pulsa.html'),
-        localmind: resolve(root, 'projects/localmind.html'),
-        lyme: resolve(root, 'projects/lyme.html'),
-        'bean-flames': resolve(root, 'projects/bean-flames.html'),
-        'clearwake-routing': resolve(root, 'projects/clearwake-routing.html'),
-      },
-    },
+    rollupOptions: { input },
   },
 });

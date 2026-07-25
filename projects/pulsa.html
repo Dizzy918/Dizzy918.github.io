@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>Pulsa — Radoslav Slavov</title>
-  <meta name="description" content="Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML, delivered to the wrist." />
+  <meta name="description" content="Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch." />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/projects/pulsa.html" />
   <meta property="og:title" content="Pulsa — Radoslav Slavov" />
-  <meta property="og:description" content="Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML, delivered to the wrist." />
+  <meta property="og:description" content="Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://radoslav.dev/projects/pulsa.html" />
   <meta property="og:image" content="https://radoslav.dev/og/pulsa.png" />
@@ -17,19 +17,80 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Pulsa — project by Radoslav Slavov" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-project="pulsa">
   <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <main class="project-main" id="project-root"></main>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>Pulsa</h1>
+      <p class="lede">Alarms, doorbells, a crying baby, someone calling your name — Pulsa makes sure none of it goes unnoticed.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">In development</span>
+          <span class="meta-chip">Private repo</span>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>Pulsa is a standalone Android + iOS app for deaf and hard-of-hearing users. It listens to ambient sound through the phone microphone, classifies it entirely on-device with YAMNet (a 521-class TensorFlow Lite model, with a rules-based DSP fallback on FFT heuristics), and translates what it hears into distinct vibration patterns on the wrist.</p>
+      <p>Delivery to the wrist works in two tiers: a native Apple Watch app (SwiftUI) over WatchConnectivity, and high-priority notification mirroring as a universal fallback — which covers Huawei, Xiaomi, Zepp, Garmin and essentially any band that mirrors phone notifications.</p>
+      <p>The watch app also runs standalone: the watch's own microphone feeds Apple SoundAnalysis on watchOS, so the phone can stay at home. The classifier reports the concrete sound it heard (&quot;Smoke detector, smoke alarm · 87%&quot;) while the coarser category is what drives the vibration pattern.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>Eight alert categories, each with its own wrist pattern — an alarm feels different from a doorbell, a baby cry arrives as a heartbeat</li>
+        <li>Fully on-device ML — no cloud, no audio ever leaves the phone</li>
+        <li>Native Apple Watch app (SwiftUI) with a standalone on-watch listening mode</li>
+        <li>Universal fallback covers virtually any smart band via notification mirroring</li>
+        <li>The 521→8 category mapping is generated from a rules file, not hand-written</li>
+        <li>Background listening service that survives the app being closed</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">TypeScript</span>
+        <span class="chip visible">React Native / Expo</span>
+        <span class="chip visible">TensorFlow Lite (YAMNet)</span>
+        <span class="chip visible">SwiftUI</span>
+        <span class="chip visible">watchOS</span>
+        <span class="chip visible">Apple SoundAnalysis</span>
+        <span class="chip visible">WatchConnectivity</span>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>What I'd do differently</h2>
+      <ul class="highlights">
+        <li>A Kotlin Wear OS app shipped in v0.1 and I later removed it. Notification mirroring already reached Wear OS devices along with every other band, so the native app was a second codebase earning very little — cutting it was the right call, but I should have measured that reach before building it.</li>
+        <li>The native modules (audio capture, TFLite, watch connectivity) mean Expo Go can never run this app; every contributor needs a dev build. Worth knowing on day one rather than day thirty.</li>
+      </ul>
+    </section>
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/localmind.html">← LocalMind</a>
+      <a href="/projects/lyme.html">LYME →</a>
+    </nav>
+  </main>
   <script type="module" src="/src/project-page.js"></script>
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>LocalMind — Radoslav Slavov</title>
-  <meta name="description" content="A private, local-first AI assistant for macOS — chat, documents, vision and voice with no cloud." />
+  <meta name="description" content="A private, local-first AI assistant for macOS — chat, documents, vision and voice, with no cloud and no telemetry." />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/projects/localmind.html" />
   <meta property="og:title" content="LocalMind — Radoslav Slavov" />
-  <meta property="og:description" content="A private, local-first AI assistant for macOS — chat, documents, vision and voice with no cloud." />
+  <meta property="og:description" content="A private, local-first AI assistant for macOS — chat, documents, vision and voice, with no cloud and no telemetry." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://radoslav.dev/projects/localmind.html" />
   <meta property="og:image" content="https://radoslav.dev/og/localmind.png" />
@@ -17,19 +17,75 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LocalMind — project by Radoslav Slavov" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-project="localmind">
   <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <main class="project-main" id="project-root"></main>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>LocalMind</h1>
+      <p class="lede">The private AI assistant that reads your documents and remembers your conversations — without a single byte leaving your Mac.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">In development</span>
+          <span class="meta-chip">Private repo</span>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>Plenty of apps run AI models on a Mac. LocalMind is what goes on top of them: a native Swift 6 / SwiftUI assistant layer (no Electron) that connects to whatever backend you already have — Apple Intelligence, Ollama, LM Studio, or any OpenAI-compatible server — and auto-detects whichever is running. No account, no telemetry, no cloud fallback.</p>
+      <p>Drop in PDFs or point it at a folder and it answers from your documents with citations, OCR included, embedded entirely on-device. Beyond chat there are reusable specialist agents that answer in parallel, critique each other over rounds and chain into pipelines; scheduled automations that leave results waiting as unread conversations; and opt-in cross-chat memory that recalls earlier conversations, searched locally.</p>
+      <p>The rest is the comfort layer: hands-free voice mode with on-device recognition and speech, a global hotkey that summons a floating bubble over any app, a Services-menu entry that sends selected text straight into a chat, conversation branching, side-by-side model comparison, and MCP tool-call approval with an audit log so the assistant never acts silently.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>Chat with your documents: local RAG with citations and OCR, embeddings on-device</li>
+        <li>Agents, teams and debate — specialists that answer in parallel and critique each other</li>
+        <li>Scheduled automations that deliver results as unread conversations</li>
+        <li>Opt-in cross-chat memory, embedded and searched locally</li>
+        <li>Multiple backends with auto-detection — Ollama, LM Studio, Apple Intelligence</li>
+        <li>MCP tool-call approval and audit trail — the AI never acts silently</li>
+        <li>Menu-bar app, global hotkey bubble, full-text search, 4 export formats</li>
+        <li>MIT-licensed, no telemetry, and every network call the app can make is documented</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Swift 6</span>
+        <span class="chip visible">SwiftUI</span>
+        <span class="chip visible">macOS 15+</span>
+        <span class="chip visible">Ollama / LM Studio APIs</span>
+        <span class="chip visible">Apple NaturalLanguage</span>
+        <span class="chip visible">MCP</span>
+      </div>
+    </section>
+
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/bean-flames.html">← Bean Flames website</a>
+      <a href="/projects/pulsa.html">Pulsa →</a>
+    </nav>
+  </main>
   <script type="module" src="/src/project-page.js"></script>
 </body>
 </html>

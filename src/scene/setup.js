@@ -1,44 +1,204 @@
-import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { createStars } from './stars.js';
+import { compose, createProgram, identity, lookAt, perspective, rgb } from './gl.js';
+import { LINES_FS, LINES_VS, POINTS_FS, POINTS_VS } from './shaders.js';
 
-// Shared bootstrap for every page: renderer, fogged scene, camera, star
-// layers, resize wiring, and a delta-clamped animation loop.
+// Shared bootstrap for every page: GL context, camera, star layers, resize
+// wiring, and a delta-clamped animation loop.
+// Returns null when WebGL is unavailable (old browser, blocked context, GPU
+// blocklist) — callers bail out and the page keeps its flat --bg.
 export function bootScene() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = window.matchMedia('(max-width: 768px)').matches;
 
   const canvas = document.querySelector('#bg');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(CONFIG.bg);
-  scene.fog = new THREE.FogExp2(CONFIG.bg, CONFIG.fogDensity);
-
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 600);
-
-  const stars = createStars(small);
-  scene.add(stars.group);
-
-  const onResize = [];
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    onResize.forEach((fn) => fn());
-  });
-
-  function start(frame) {
-    const timer = new THREE.Timer();
-    renderer.setAnimationLoop(() => {
-      timer.update();
-      const dt = Math.min(timer.getDelta(), 0.05);
-      frame(dt, timer.getElapsed());
-      renderer.render(scene, camera);
+  let gl;
+  try {
+    gl = canvas.getContext('webgl', {
+      antialias: !small,
+      alpha: false,
+      depth: false,
+      powerPreference: 'low-power',
     });
+  } catch {
+    return null;
+  }
+  if (!gl) return null;
+
+  let points;
+  let lines;
+  try {
+    points = createProgram(gl, POINTS_VS, POINTS_FS);
+    lines = createProgram(gl, LINES_VS, LINES_FS);
+  } catch {
+    return null;
   }
 
-  return { renderer, scene, camera, stars, reduced, small, onResize, start };
+  // A hidden or not-yet-laid-out window reports 0, which would make the
+  // camera aspect NaN and blank the scene for good.
+  const vw = () => Math.max(1, window.innerWidth);
+  const vh = () => Math.max(1, window.innerHeight);
+  // Phones pay for every extra pixel of a full-screen canvas, and the
+  // starfield has no fine detail that a 2x buffer would preserve.
+  const dpr = () => Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+
+  function resizeCanvas() {
+    canvas.width = Math.round(vw() * dpr());
+    canvas.height = Math.round(vh() * dpr());
+    canvas.style.width = `${vw()}px`;
+    canvas.style.height = `${vh()}px`;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resizeCanvas();
+
+  const fog = rgb(CONFIG.bg);
+  const camera = {
+    position: {
+      x: 0,
+      y: 0,
+      z: 12,
+      set(x, y, z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+      },
+    },
+    target: [0, 0, -50],
+    aspect: vw() / vh(),
+    lookAt(x, y, z) {
+      this.target[0] = x;
+      this.target[1] = y;
+      this.target[2] = z;
+    },
+    updateProjectionMatrix() {},
+  };
+
+  const objects = [];
+  const scene = {
+    add(...items) {
+      for (const item of items) objects.push(...(Array.isArray(item) ? item : [item]));
+    },
+  };
+
+  const stars = createStars(gl, small);
+  scene.add(stars.group);
+
+  const projection = identity();
+  const view = identity();
+  const model = identity();
+
+  function draw() {
+    gl.clearColor(fog[0], fog[1], fog[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+
+    perspective(projection, (60 * Math.PI) / 180, camera.aspect, 0.1, 600);
+    lookAt(view, [camera.position.x, camera.position.y, camera.position.z], camera.target);
+
+    let active = null;
+    for (const o of objects) {
+      const prog = o.kind === 'points' ? points : lines;
+      if (active !== prog) {
+        gl.useProgram(prog.program);
+        gl.uniformMatrix4fv(prog.uniforms.uProjection, false, projection);
+        gl.uniformMatrix4fv(prog.uniforms.uView, false, view);
+        gl.uniform3fv(prog.uniforms.uFog, fog);
+        gl.uniform1f(prog.uniforms.uFogDensity, CONFIG.fogDensity);
+        if (o.kind === 'points') {
+          // Additive, so overlapping stars build up light instead of
+          // occluding each other; lines blend normally.
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+          gl.uniform1f(prog.uniforms.uScale, canvas.height * 0.5);
+        } else {
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        }
+        active = prog;
+      }
+
+      const t = o.transform;
+      compose(model, t.rx, t.ry, t.rz, t.x, t.y, t.z);
+      gl.uniformMatrix4fv(prog.uniforms.uModel, false, model);
+      gl.uniform3fv(prog.uniforms.uColor, o.color);
+      gl.uniform1f(prog.uniforms.uOpacity, o.opacity);
+      if (o.kind === 'points') gl.uniform1f(prog.uniforms.uSize, o.size);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, o.buffer);
+      gl.enableVertexAttribArray(prog.attributes.position);
+      gl.vertexAttribPointer(prog.attributes.position, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(o.kind === 'points' ? gl.POINTS : gl.LINES, 0, o.count);
+    }
+  }
+
+  const onResize = [];
+  let requestFrame = () => {};
+  let w = vw();
+  let h = vh();
+
+  const applySize = () => {
+    // Mobile browsers fire resize every time the URL bar slides; skip the
+    // work when nothing actually changed.
+    if (vw() === w && vh() === h) return;
+    w = vw();
+    h = vh();
+    camera.aspect = w / h;
+    resizeCanvas();
+    onResize.forEach((fn) => fn());
+    requestFrame();
+  };
+
+  // A ResizeObserver rather than a window resize listener: a page that boots
+  // while its viewport still measures 0 (a background or not-yet-shown tab)
+  // would otherwise keep the 1x1 canvas that clamp produced, because the
+  // observer fires on the element getting its real size and `resize` may not.
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(applySize).observe(document.documentElement);
+  } else {
+    window.addEventListener('resize', applySize);
+  }
+
+  // Losing the context leaves a frozen canvas. preventDefault lets the
+  // browser hand it back, and restore rebuilds what lives on the GPU.
+  canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+
+  function start(frame) {
+    let last = performance.now();
+    let elapsed = 0;
+    const render = () => {
+      const now = performance.now();
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      elapsed += dt;
+      frame(dt, elapsed);
+      draw();
+    };
+
+    if (!reduced) {
+      const loop = () => {
+        render();
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+      return;
+    }
+
+    // Reduced motion: nothing self-animates, so a 60 fps loop would just
+    // burn battery redrawing an identical frame. Render on demand instead.
+    let queued = false;
+    requestFrame = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        render();
+      });
+    };
+    window.addEventListener('scroll', requestFrame, { passive: true });
+    render();
+  }
+
+  // No-op while the continuous loop is running; schedules a redraw in the
+  // reduced-motion, render-on-demand mode.
+  const invalidate = () => requestFrame();
+
+  return { gl, scene, camera, stars, reduced, small, onResize, start, invalidate };
 }

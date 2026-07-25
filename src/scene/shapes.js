@@ -1,51 +1,41 @@
-import * as THREE from 'three';
+import { buffer, rgb } from './gl.js';
+import { circle, icosahedron, octahedron } from './geometry.js';
 
-function edges(geometry, opacity) {
-  return new THREE.LineSegments(
-    new THREE.EdgesGeometry(geometry),
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity })
-  );
-}
+const WHITE = rgb(0xffffff);
 
-function circle(radius, opacity) {
-  const pts = [];
-  for (let i = 0; i < 96; i++) {
-    const a = (i / 96) * Math.PI * 2;
-    pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
-  }
-  return new THREE.LineLoop(
-    new THREE.BufferGeometry().setFromPoints(pts),
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity })
-  );
+function wireframe(gl, data, opacity, transform) {
+  return {
+    kind: 'lines',
+    buffer: buffer(gl, data),
+    count: data.length / 3,
+    color: WHITE,
+    opacity,
+    transform,
+  };
 }
 
 // Three quiet wireframe forms along the flight path — hero, mid-journey,
-// and near the end — instead of the old planet/asteroids/sun set piece.
-export function createShapes() {
-  const group = new THREE.Group();
+// and near the end.
+export function createShapes(gl) {
+  const icoT = { x: 13, y: 4, z: -32, rx: 0, ry: 0, rz: 0 };
+  const ico = wireframe(gl, icosahedron(5, 1), 0.14, icoT);
 
-  const ico = edges(new THREE.IcosahedronGeometry(5, 1), 0.14);
-  ico.position.set(13, 4, -32);
-  group.add(ico);
+  // Both rings share one transform: they are concentric, so they turn and
+  // sit as a single object.
+  const ringT = { x: -9, y: -2, z: -150, rx: 1.15, ry: 0, rz: -0.35 };
+  const rings = [wireframe(gl, circle(9), 0.12, ringT), wireframe(gl, circle(6.2), 0.07, ringT)];
 
-  const rings = new THREE.Group();
-  rings.add(circle(9, 0.12), circle(6.2, 0.07));
-  rings.position.set(-9, -2, -150);
-  rings.rotation.set(1.15, 0, -0.35);
-  group.add(rings);
-
-  const octa = edges(new THREE.OctahedronGeometry(3, 0), 0.1);
-  octa.position.set(9, 2.5, -226);
-  group.add(octa);
+  const octaT = { x: 9, y: 2.5, z: -226, rx: 0, ry: 0, rz: 0 };
+  const octa = wireframe(gl, octahedron(3), 0.1, octaT);
 
   return {
-    group,
+    group: [ico, ...rings, octa],
     tick(dt, t) {
-      ico.rotation.y += dt * 0.06;
-      ico.rotation.x += dt * 0.015;
-      rings.rotation.z += dt * 0.04;
-      octa.rotation.y -= dt * 0.08;
-      octa.position.y = 2.5 + Math.sin(t * 0.4) * 0.4;
+      icoT.ry += dt * 0.06;
+      icoT.rx += dt * 0.015;
+      ringT.rz += dt * 0.04;
+      octaT.ry -= dt * 0.08;
+      octaT.y = 2.5 + Math.sin(t * 0.4) * 0.4;
     },
   };
 }

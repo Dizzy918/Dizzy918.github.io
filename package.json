@@ -4,15 +4,25 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "generate": "node scripts/generate-pages.js",
+    "predev": "npm run generate",
     "dev": "vite",
+    "prebuild": "npm run generate",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.8",
-    "three": "^0.185.1"
+    "@fontsource/inter": "^5.2.8"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "globals": "^17.7.0",
+    "prettier": "^3.9.6",
     "vite": "^8.1.3"
   }
 }

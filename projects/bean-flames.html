@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>Bean Flames website — Radoslav Slavov</title>
-  <meta name="description" content="Production marketing website for a pellet-fireplace business — fast, polished, deployed on the edge." />
+  <meta name="description" content="Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge." />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/projects/bean-flames.html" />
   <meta property="og:title" content="Bean Flames website — Radoslav Slavov" />
-  <meta property="og:description" content="Production marketing website for a pellet-fireplace business — fast, polished, deployed on the edge." />
+  <meta property="og:description" content="Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://radoslav.dev/projects/bean-flames.html" />
   <meta property="og:image" content="https://radoslav.dev/og/bean-flames.png" />
@@ -17,19 +17,83 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Bean Flames website — project by Radoslav Slavov" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-project="bean-flames">
   <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <main class="project-main" id="project-root"></main>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>Bean Flames website</h1>
+      <p class="lede">A real client, a real deadline, a real website — and it is still up.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">Shipped · live</span>
+          <a class="meta-chip link" href="https://beanflames.online" target="_blank" rel="noreferrer">beanflames.online ↗</a>
+          <a class="meta-chip link" href="https://github.com/Dizzy918/bean-flames-bg" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>Bean Flames is a Bulgarian startup out of the Teenovator programme that turns spent coffee grounds into bio-pellets for heating: circular economy, zero wood cut. I built their marketing site — the concept, product specs, production process, current partners, and a partnership contact form, in Bulgarian.</p>
+      <p>It runs on TanStack Start (React 19, file-based routing) with Tailwind CSS v4, built by Vite 7 and deployed to Cloudflare Workers through the Cloudflare Vite plugin. All six routes are prerendered at build time, so every page is static HTML by the time a visitor asks for it.</p>
+      <p>The component architecture is deliberately small: a reusable page-hero and a site-chrome shell carry every route, which is why a six-page site needs almost no bespoke layout code. ESLint and Prettier are wired into the build to keep it that way.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>Full-stack React 19 on TanStack Start, with all six routes prerendered</li>
+        <li>Deployed to Cloudflare Workers via the Cloudflare Vite plugin</li>
+        <li>Tailwind CSS v4 with a consistent design language</li>
+        <li>Two shared components — page-hero and site-chrome — carry every page</li>
+        <li>Shipped for a real client with a real deadline, and still serving traffic</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">TypeScript</span>
+        <span class="chip visible">React 19</span>
+        <span class="chip visible">TanStack Start</span>
+        <span class="chip visible">Tailwind CSS v4</span>
+        <span class="chip visible">Vite 7</span>
+        <span class="chip visible">Cloudflare Workers</span>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>In action</h2>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="shot" aria-label="Enlarge: The Bean Flames home page: a dark landing page headlined &quot;Гори кафе, не гори&quot; beside a photo of coffee-ground pellets burning in a fireplace, with counters reading 100% coffee raw material and 0 trees felled">
+            <img src="/media/bean-flames-home.webp" alt="The Bean Flames home page: a dark landing page headlined &quot;Гори кафе, не гори&quot; beside a photo of coffee-ground pellets burning in a fireplace, with counters reading 100% coffee raw material and 0 trees felled" loading="lazy" decoding="async" width="1440" height="900" />
+          </button>
+          <figcaption>The home page. The site is in Bulgarian — &quot;Burn coffee, not forests&quot;.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/clearwake-routing.html">← ClearWake Routing</a>
+      <a href="/projects/localmind.html">LocalMind →</a>
+    </nav>
+  </main>
   <script type="module" src="/src/project-page.js"></script>
 </body>
 </html>

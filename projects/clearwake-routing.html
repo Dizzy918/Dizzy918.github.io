@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>ClearWake Routing — Radoslav Slavov</title>
-  <meta name="description" content="B2B maritime routing API — A* pathfinding with dynamic no-go zones and emission-aware strategies." />
+  <meta name="description" content="B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies." />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/projects/clearwake-routing.html" />
   <meta property="og:title" content="ClearWake Routing — Radoslav Slavov" />
-  <meta property="og:description" content="B2B maritime routing API — A* pathfinding with dynamic no-go zones and emission-aware strategies." />
+  <meta property="og:description" content="B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://radoslav.dev/projects/clearwake-routing.html" />
   <meta property="og:image" content="https://radoslav.dev/og/clearwake-routing.png" />
@@ -17,19 +17,92 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ClearWake Routing — project by Radoslav Slavov" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-project="clearwake-routing">
   <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <main class="project-main" id="project-root"></main>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>ClearWake Routing</h1>
+      <p class="lede">Optimal sea routes, computed in parallel — around closed zones, with the current, and with fewer emissions.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">Completed · team project</span>
+          <a class="meta-chip link" href="https://github.com/TUES-2026-PBL-11-klas/Bees_Project_2" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>ClearWake Routing is an API-first platform for logistics companies and cargo fleet operators: an engine that computes optimal maritime routes, riding favorable ocean currents and dynamically avoiding protected ecological zones and other restricted areas.</p>
+      <p>Routes are found with A* over an ocean waypoint graph. Restricted zones live in MongoDB as GeoJSON polygons, enforced with 2dsphere spatial indexes and $geoIntersects queries — so a zone can be closed at runtime and every affected route re-planned on the spot. Pluggable optimization strategies trade time against fuel: a fastest-route strategy for time-critical cargo, an eco strategy for emissions.</p>
+      <p>The codebase follows Clean Architecture end to end — domain entities that know nothing about the database, use cases, and thin adapters — with thread-safe parallel route computation, an event system that notifies affected parties when a zone changes status, an audit log, and a Docker + CI/CD pipeline. Built as a team project at TUES.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>A* pathfinding over ocean waypoint graphs — faster than Dijkstra at sea scale</li>
+        <li>Dynamic GeoJSON no-go zones with MongoDB 2dsphere spatial queries</li>
+        <li>Pluggable routing strategies: fastest vs. eco (fuel &amp; emissions)</li>
+        <li>Clean Architecture + SOLID, with a tested, thread-safe core</li>
+        <li>195 unit and integration tests, with pre-commit hooks and CI/CD on every push</li>
+        <li>Event system + audit log — zone changes notify every affected route</li>
+        <li>Dockerized, with auto-generated OpenAPI docs</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Python 3.11</span>
+        <span class="chip visible">FastAPI</span>
+        <span class="chip visible">MongoDB</span>
+        <span class="chip visible">GeoJSON</span>
+        <span class="chip visible">A*</span>
+        <span class="chip visible">Docker</span>
+        <span class="chip visible">pytest</span>
+        <span class="chip visible">CI/CD</span>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>In action</h2>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="shot" aria-label="Enlarge: The ClearWake planning map: a world chart with a strategy picker offering Fastest or Eco, origin and destination fields, vessel selection, and layer toggles for zones, vessels, rain radar and ocean currents">
+            <img src="/media/clearwake-map.webp" alt="The ClearWake planning map: a world chart with a strategy picker offering Fastest or Eco, origin and destination fields, vessel selection, and layer toggles for zones, vessels, rain radar and ocean currents" loading="lazy" decoding="async" width="1440" height="900" />
+          </button>
+          <figcaption>The planning map — strategy, vessel constraints and live weather layers.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>What I'd do differently</h2>
+      <ul class="highlights">
+        <li>The land mask is a static Natural Earth GeoJSON baked into the repo. It is accurate enough for planning demo routes and completely wrong for anything a real ship would trust — a production version needs proper bathymetry and draft constraints, not just &quot;is this pixel water&quot;.</li>
+      </ul>
+    </section>
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/lyme.html">← LYME</a>
+      <a href="/projects/bean-flames.html">Bean Flames website →</a>
+    </nav>
+  </main>
   <script type="module" src="/src/project-page.js"></script>
 </body>
 </html>

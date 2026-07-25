@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+      # The HTML in the repo is generated from src/content.js. If someone edits
+      # a page by hand, or forgets to commit a regeneration, say so here rather
+      # than letting the two drift apart quietly.
+      - name: Generated pages are up to date
+        run: |
+          npm run generate
+          if ! git diff --quiet; then
+            echo "::error::Generated pages are stale. Run 'npm run generate' and commit the result."
+            git diff --stat
+            exit 1
+          fi

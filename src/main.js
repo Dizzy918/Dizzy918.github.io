@@ -1,14 +1,12 @@
-import { renderUI } from './ui.js';
+import { observeReveals, scrollSpy } from './ui.js';
+import { loadScene } from './scene/load.js';
 
-renderUI();
+observeReveals();
+scrollSpy();
 
 const hint = document.querySelector('.scroll-hint');
-window.addEventListener(
-  'scroll',
-  () => hint.classList.toggle('gone', window.scrollY > 60),
-  { passive: true }
-);
+window.addEventListener('scroll', () => hint.classList.toggle('gone', window.scrollY > 60), {
+  passive: true,
+});
 
-// The three.js backdrop loads after the content is on screen, so the
-// page never waits on the 3D bundle.
-import('./scene/landing.js');
+loadScene(() => import('./scene/landing.js'));

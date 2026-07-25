@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>The war with impedance — Radoslav Slavov</title>
+  <meta name="description" content="Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/notes/video-over-a-laser.html" />
+  <meta property="og:title" content="The war with impedance — Radoslav Slavov" />
+  <meta property="og:description" content="Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://radoslav.dev/notes/video-over-a-laser.html" />
+  <meta property="og:image" content="https://radoslav.dev/og/note-video-over-a-laser.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The war with impedance — a note by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The war with impedance",
+  "description": "Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that.",
+  "datePublished": "2026-04-12",
+  "url": "https://radoslav.dev/notes/video-over-a-laser.html",
+  "image": "https://radoslav.dev/og/note-video-over-a-laser.png",
+  "author": {
+    "@type": "Person",
+    "name": "Radoslav Slavov",
+    "url": "https://radoslav.dev/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#notes">← All notes</a>
+
+    <header class="project-hero reveal">
+      <h1>The war with impedance</h1>
+      <p class="lede">Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that.</p>
+      <div class="meta-row">
+        <span class="meta-chip"><time datetime="2026-04-12">April 2026</time></span>
+      </div>
+    </header>
+
+    <article class="card note-body reveal">
+      <p>The hard part of sending video over a laser is not the laser. It is the last ten centimetres, where a signal you have carefully reconstructed from photons has to convince a cheap USB capture card that it is looking at real television.</p>
+      <h2>Why analog at all</h2>
+      <p>The obvious plan is digital: encode frames, send bits, decode. The obvious plan also means building clock recovery, framing and error correction before you can see a single picture, and we had weeks, not months.</p>
+      <p>Analog composite video (CVBS) moves all of that into a standard that was finished decades before any of us was born. Brightness, sync and colour are already multiplexed into one wire, and every capture device on earth knows how to read it. The cost is that the standard also caps you at exactly what 1950s television needed — but a working prototype beats an elegant one that never shows a picture.</p>
+      <h2>The transmitter</h2>
+      <p>You cannot wire a video output straight to a laser diode. Video swings around zero volts and a laser only emits in one direction, so half your picture would simply not exist. Three stages fix it: a DC bias that lifts the whole signal into the region where the laser actually emits, AC coupling so the video rides on top of that bias without fighting it, and an emitter-follower to supply the current the signal itself cannot.</p>
+      <h2>The receiver</h2>
+      <p>A reverse-biased photodiode produces current, not voltage, and very little of it. A transimpedance amplifier converts that current into a voltage large enough to be video again, with a feedback loop keeping it stable rather than oscillating.</p>
+      <p>At this point an oscilloscope showed a signal that looked, to a human, exactly like composite video. The capture card disagreed.</p>
+      <h2>One resistor</h2>
+      <p>Composite video assumes a 75-ohm world. Our reconstructed signal was arriving at the wrong impedance, so the capture card saw levels it could not slice into sync pulses, and produced rolling nonsense. A 75-ohm series terminator, plus calibrating where the sync slicer decided a pulse had begun, was the entire fix.</p>
+      <p>The lesson I keep: the analog chain does not fail loudly. Every stage produced something that looked plausible on a scope, and the system stayed broken until the one stage that was quietly wrong got fixed. Being able to see a signal is not the same as it being correct.</p>
+    </article>
+
+    <nav class="project-nav reveal" aria-label="Other notes">
+      <a href="/notes/a-star-at-sea.html">← The heuristic that lied</a>
+      <a href="/notes/on-device-sound.html">Why Pulsa never sends your audio anywhere →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/note-page.js"></script>
+</body>
+</html>

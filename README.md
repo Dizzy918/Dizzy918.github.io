@@ -2,79 +2,126 @@
 
 Personal portfolio of Radoslav Slavov. A minimal, scroll-driven 3D site: the camera glides through a sparse starfield past quiet wireframe forms as you move between sections.
 
-Built with [Vite](https://vitejs.dev) and [Three.js](https://threejs.org), no framework — plain HTML, CSS, and JavaScript.
+Built with [Vite](https://vitejs.dev), no framework and no runtime dependencies — plain HTML, CSS and JavaScript, with the 3D scene written directly against WebGL. Every page is **prerendered at build time** from a single content file, so the site reads fine with JavaScript switched off.
+
+The whole scene — starfield, wireframe landmarks, fog, scroll-driven camera — is **8 kB** (3.6 kB gzipped). It started on Three.js, which was 528 kB for the same picture; the swap is written up in [`src/scene/`](src/scene).
 
 ## Development
 
 ```bash
 npm install
-npm run dev       # dev server at http://localhost:5173
-npm run build     # production build to dist/
+npm run dev       # generates pages, then serves at http://localhost:5173
+npm run build     # generates pages, then builds to dist/
 npm run preview   # serve the production build locally
+npm run check     # lint + tests + build — what CI runs
 ```
+
+Node version is pinned in `.nvmrc`.
 
 ## Editing content
 
-All site text lives in [`src/content.js`](src/content.js) — about, projects, skills, timeline, contact links — except the hero name/tagline, which sit directly in `index.html` so they render without JavaScript. Edit those files to update the site; the 3D code never needs to change.
+**All site text lives in [`src/content.js`](src/content.js)** — about, projects, notes, skills, timeline, contact, and the hero name and tagline. Nothing else needs editing; the 3D code never does.
 
-Each project in `content.js` with a `slug` gets a standalone page at `/projects/<slug>.html`. Adding a project means:
+`npm run generate` turns that file into every HTML page on the site plus `public/sitemap.xml`. It runs automatically before `dev` and `build`.
 
-1. Add its entry to `src/content.js`
-2. Copy an existing file in `projects/` and change its `<title>`, meta description, and `data-project` slug
-3. Register the new page in `vite.config.js` under `build.rollupOptions.input`
+> **The HTML files in this repo are generated.** `index.html`, `404.html`, `projects/*.html` and `notes/*.html` are outputs of `scripts/generate-pages.js`. Edit `src/content.js` (for text) or `scripts/lib/pages.js` (for markup) — hand edits to the HTML are overwritten on the next build, and CI fails if the committed HTML has drifted from the content file.
+
+### Adding a project or a note
+
+Add an entry to `content.projects` or `content.notes` in `src/content.js`. That's the whole process — the page, the Vite build input, the sitemap entry and the prev/next links are all derived from it.
+
+Optional per-project fields:
+
+| field      | shape                                     | effect                                      |
+| ---------- | ----------------------------------------- | ------------------------------------------- |
+| `live`     | `{ url, label }`                          | adds a "Live ↗" link to the card and page   |
+| `retro`    | `[ '…' ]`                                 | renders a "What I'd do differently" section |
+| `media`    | `[{ src, alt, caption?, width, height }]` | renders the screenshot gallery              |
+| `featured` | `true`                                    | slightly brighter card border               |
+
+### Moving to another domain
+
+Change `content.site`. Every canonical URL, OG tag and sitemap entry is built from it.
+
+## Project screenshots
+
+Drop images into `public/media/`, then list them on the project in `src/content.js`:
+
+```js
+media: [
+  { src: '/media/pulsa-watch.png', alt: 'Pulsa alerting on an Apple Watch',
+    caption: 'optional', width: 1200, height: 750 },
+],
+```
+
+Always pass `width` and `height` — they are the image's real pixel dimensions and they stop the page shifting while images load. Clicking a shot opens it in a lightbox.
+
+WebP at quality ~88 keeps UI screenshots crisp at roughly a tenth of PNG's size. To capture a local app headlessly:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+  --screenshot=shot.png --window-size=1440,900 --virtual-time-budget=8000 \
+  --user-data-dir=/tmp/shotprofile http://localhost:PORT/
+```
+
+### Provenance of the current screenshots
+
+| file                    | how it was made                                                 |
+| ----------------------- | --------------------------------------------------------------- |
+| `bean-flames-home.webp` | `npm run dev` in `bean-flames-bg`, headless capture at 1440×900 |
+| `clearwake-map.webp`    | `uvicorn src.main:app`, `/map` route, headless capture          |
+| `lyme-intrusion.webp`   | frame at t=13s of `demo.mp4` from the LYME repo                 |
+
+Still missing: **Pulsa** and **LocalMind**. Both need a real device or a running local model to show anything true — `web-preview/` in the Pulsa repo is a visual mock, not the app, so it must not be used here.
 
 ## Structure
 
 ```
-index.html            landing page (hero → about → projects → skills → experience → contact)
-projects/*.html       one standalone page per project
-404.html              not-found page (picked up automatically by most static hosts)
-public/               static files copied to dist as-is:
-  og.png, og/*.png    link-preview cards (landing + one per project)
-  cv.pdf              one-page résumé (the "Résumé (PDF)" button in Contact)
-  robots.txt, sitemap.xml
-  media/              drop project screenshots here (see below)
-scripts/              generators for og images and the CV — see "Regenerating assets"
-src/content.js        site text (hero name/tagline live in index.html)
-src/dom.js            shared DOM helper
-src/ui.js             renders content into the DOM, reveal-on-scroll, self-hosted Inter
-src/project-page.js   renders a project detail page
+src/content.js        ← the only file you normally edit
 src/style.css         design system — near-black, hairline borders, Inter
-src/scene/            Three.js scene (loaded with a dynamic import so content paints first)
+src/main.js           landing page behaviour
+src/project-page.js   project page behaviour
+src/note-page.js      note page behaviour
+src/ui.js             reveal-on-scroll, scroll-spy nav, self-hosted Inter
+src/lightbox.js       gallery lightbox (<dialog>-based)
+src/scene/            WebGL scene, loaded after content paints
+  load.js             defers the scene; skips it on save-data / 2G links
   config.js           tuning knobs (colors, fog, camera keyframes, star counts)
-  setup.js            shared bootstrap: renderer, camera, stars, resize, render loop
-  landing.js          landing page flight: scroll rig + wireframe landmarks
-  backdrop.js         project pages: starfield with gentle scroll descent
+  gl.js               matrix maths and shader/buffer helpers
+  shaders.js          the two programs: additive points, alpha-blended lines
+  geometry.js         generated wireframes (icosahedron, octahedron, rings)
+  setup.js            GL context, camera, stars, resize, render loop
+  landing.js          landing flight: scroll rig + wireframe landmarks
+  backdrop.js         sub-pages: starfield with gentle scroll descent
   scroll.js           scroll → camera depth mapping with damped parallax
   stars.js            two sparse monochrome star layers
   shapes.js           wireframe landmarks along the flight path
-  textures.js         canvas-generated point sprite
+
+scripts/generate-pages.js   writes every page from content.js
+scripts/lib/pages.js        the page templates
+scripts/lib/html.js         escaping and the document shell
+scripts/make_og.py          link-preview cards
+scripts/make_cv.py          the résumé PDF
+scripts/make_icons.py       favicon.svg, favicon-32.png, apple-touch-icon.png
+tests/                      node --test coverage of the generator
+
+index.html, 404.html, projects/*.html, notes/*.html   ← generated
+public/                     copied to dist as-is (og images, cv.pdf, robots, media)
 ```
 
-## Project screenshots
-
-Each project page can show a gallery. Drop images into `public/media/` and add them to the project's entry in `src/content.js`:
-
-```js
-media: [{ src: '/media/pulsa-watch.png', alt: 'Pulsa on Apple Watch', caption: 'optional' }],
-```
+Adding a `<section>` to the landing page also needs a camera keyframe in `src/scene/config.js` — there's a test that fails if you forget.
 
 ## Regenerating assets
 
-`public/og.png`, `public/og/*.png` and `public/cv.pdf` are generated from `src/content.js` (plus the résumé prose in `scripts/make_cv.py`). After changing content, regenerate with:
+`public/og.png`, `public/og/*.png` and `public/cv.pdf` are generated from `src/content.js` (plus the résumé prose in `scripts/make_cv.py`). After changing content:
 
 ```bash
 python3 -m venv .tools && .tools/bin/pip install pillow fonttools brotli fpdf2   # once
 .tools/bin/python scripts/make_og.py
 .tools/bin/python scripts/make_cv.py
+.tools/bin/python scripts/make_icons.py
 ```
 
-## Before deploying
+`public/sitemap.xml`, `public/robots.txt` and `public/feed.xml` are written by `npm run generate` — don't edit those by hand either.
 
-The absolute URLs in canonical/OG tags and the sitemap assume `https://radoslav.dev`. If the site ends up at a different URL, replace it everywhere in one go:
-
-```bash
-grep -rl 'radoslav\.dev' index.html projects public | xargs sed -i '' 's|radoslav\.dev|your-domain.example|g'
-```
-
-The OG preview card is `public/og.png` (1200×630).
+The Inter TTFs the generators need are converted from the `@fontsource` woff2 files in `node_modules`, so `npm install` is the only prerequisite.

@@ -8,28 +8,68 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgba(255, 255, 255, 0.9); color: var(--bg); }
+::selection {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--bg);
+}
 
-a:focus-visible, .btn:focus-visible {
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 
+/* Keyboard users land on the nav first; let them jump past it. */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  translate: 0 -180%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  transition: translate 0.25s var(--ease);
+}
+.skip:focus-visible {
+  translate: 0 0;
+}
+
 /* ---- fixed 3D background ---- */
-#bg { position: fixed; inset: 0; z-index: 0; display: block; }
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+}
 
 /* ---- reveal-on-scroll ----
    Kept before the component rules: components that also animate on hover
@@ -37,88 +77,178 @@ a:focus-visible, .btn:focus-visible {
    --reveal-delay staggers only the reveal properties, never hover effects.
    visibility keeps hidden elements out of the tab order until revealed. */
 .reveal {
-  opacity: 0; translate: 0 18px; visibility: hidden;
-  transition: opacity 1s var(--ease) var(--reveal-delay, 0s),
+  opacity: 0;
+  translate: 0 18px;
+  visibility: hidden;
+  transition:
+    opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s),
     visibility 1s var(--reveal-delay, 0s);
 }
-.reveal.visible { opacity: 1; translate: 0 0; visibility: visible; }
+.reveal.visible {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+}
 /* Without JS the reveal animation never runs — show everything. */
-html:not(.js) .reveal { opacity: 1; translate: none; visibility: visible; }
+html:not(.js) .reveal {
+  opacity: 1;
+  translate: none;
+  visibility: visible;
+}
 
 /* ---- nav ---- */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding: 18px 32px;
   background: linear-gradient(to bottom, rgba(11, 12, 15, 0.85), rgba(11, 12, 15, 0));
 }
 
 .logo {
-  font-size: 1rem; font-weight: 600; letter-spacing: 0.06em;
-  color: var(--text); text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-decoration: none;
+  flex: none;
 }
-.logo span { color: var(--muted); }
+.logo span {
+  color: var(--muted);
+}
 
-.nav nav { display: flex; gap: 28px; }
+/* min-width lets the row shrink instead of pushing the logo off-screen;
+   overflow is the last-resort valve on very narrow phones. The padding /
+   negative margin pair keeps room for focus outlines without moving anything. */
+.nav nav {
+  display: flex;
+  gap: 28px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 5px 0;
+  margin: -5px 0;
+}
+.nav nav::-webkit-scrollbar {
+  display: none;
+}
 .nav nav a {
-  color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
   transition: color 0.3s var(--ease);
 }
-.nav nav a:hover { color: var(--text); }
+.nav nav a:hover {
+  color: var(--text);
+}
+/* Scroll-spy: the section you are currently in. */
+.nav nav a[aria-current] {
+  color: var(--text);
+}
 
 /* ---- layout ---- */
-main { position: relative; z-index: 2; }
+main {
+  position: relative;
+  z-index: 2;
+}
 
 section {
   min-height: 100vh;
-  display: flex; align-items: center;
+  display: flex;
+  align-items: center;
   padding: 110px 24px 80px;
 }
 
-.container { width: 100%; max-width: 1040px; margin: 0 auto; }
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
 
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
 
 h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   margin-bottom: 0.9em;
 }
 
-.muted { color: var(--muted); }
+.muted {
+  color: var(--muted);
+}
 
 /* ---- hero ---- */
-.hero-inner { text-align: center; position: relative; }
+.hero-inner {
+  text-align: center;
+  position: relative;
+}
 
 .kicker {
-  color: var(--muted); letter-spacing: 0.24em; text-transform: uppercase;
-  font-size: 0.75rem; font-weight: 500; margin-bottom: 20px;
+  color: var(--muted);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 20px;
 }
 
 h1 {
   font-size: clamp(2.6rem, 7vw, 4.8rem);
-  line-height: 1.05; letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--text);
 }
 
 .lede {
-  color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem);
-  max-width: 520px; margin: 24px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  max-width: 520px;
+  margin: 24px auto 0;
 }
 
 .scroll-hint {
-  position: absolute; left: 50%; transform: translateX(-50%);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   bottom: -22vh;
-  color: var(--muted); font-size: 1.3rem; text-decoration: none;
+  color: var(--muted);
+  /* 1.5rem clears the 24px "large text" threshold, so this and its 0.7
+     opacity land at 3.6:1 — above the 3:1 WCAG floor for a control. */
+  font-size: 1.5rem;
+  text-decoration: none;
   animation: bob 2.8s var(--ease) infinite;
-  opacity: 0.6;
-  transition: color 0.3s var(--ease), opacity 0.5s var(--ease);
+  opacity: 0.7;
+  transition:
+    color 0.3s var(--ease),
+    opacity 0.5s var(--ease);
 }
-.scroll-hint:hover { color: var(--text); }
-.scroll-hint.gone { opacity: 0; pointer-events: none; }
+.scroll-hint:hover {
+  color: var(--text);
+}
+.scroll-hint.gone {
+  opacity: 0;
+  pointer-events: none;
+}
 @keyframes bob {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 8px); }
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
 }
 
 /* ---- cards ---- */
@@ -129,9 +259,16 @@ h1 {
   padding: 30px 34px;
 }
 
-.about-card { max-width: 520px; margin-left: auto; }
-.about-card p + p { margin-top: 1em; }
-.about-card p { color: var(--muted); }
+.about-card {
+  max-width: 520px;
+  margin-left: auto;
+}
+.about-card p + p {
+  margin-top: 1em;
+}
+.about-card p {
+  color: var(--muted);
+}
 
 /* ---- projects ---- */
 .grid {
@@ -142,8 +279,12 @@ h1 {
 }
 
 .project-card {
-  display: flex; flex-direction: column; gap: 14px;
-  transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition:
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s),
     visibility 1s var(--reveal-delay, 0s);
@@ -152,183 +293,647 @@ h1 {
   border-color: var(--border-strong);
   background: rgba(255, 255, 255, 0.04);
 }
-.project-card.featured { border-color: rgba(255, 255, 255, 0.14); }
-.project-card h3 { font-size: 1.15rem; }
-.project-card p { flex: 1; font-size: 0.92rem; }
+.project-card.featured {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.project-card h3 {
+  font-size: 1.15rem;
+}
+.project-card p {
+  flex: 1;
+  font-size: 0.92rem;
+}
 
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .tag {
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 999px; padding: 3px 11px;
+  border-radius: 999px;
+  padding: 3px 11px;
 }
 
 .plink {
-  color: var(--text); font-weight: 500; font-size: 0.88rem; text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.88rem;
+  text-decoration: none;
   border-bottom: 1px solid var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.plink:hover { border-color: var(--text); }
-.plink.soon { color: var(--muted); font-weight: 400; border-bottom: none; }
+.plink:hover {
+  border-color: var(--text);
+}
+.plink.soon {
+  color: var(--muted);
+  font-weight: 400;
+  border-bottom: none;
+}
 
 /* ---- skills ---- */
-#skills { align-items: flex-end; padding-bottom: 12vh; }
-.skills-inner { text-align: center; }
+#skills {
+  align-items: flex-end;
+  padding-bottom: 12vh;
+}
+.skills-inner {
+  text-align: center;
+}
 
 .chips {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 9px;
-  margin-top: 26px; max-width: 700px; margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 26px;
+  max-width: 700px;
+  margin-inline: auto;
 }
 .chip {
-  font-size: 0.85rem; font-weight: 400;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 999px; padding: 6px 16px;
-  transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
+  border-radius: 999px;
+  padding: 6px 16px;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s),
     visibility 1s var(--reveal-delay, 0s);
 }
-.chip:hover { color: var(--text); border-color: var(--border-strong); }
+.chip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
 
 /* ---- timeline ---- */
-.timeline { list-style: none; max-width: 620px; position: relative; padding-left: 30px; }
+.timeline {
+  list-style: none;
+  max-width: 620px;
+  position: relative;
+  padding-left: 30px;
+}
 .timeline::before {
-  content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px;
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
   background: var(--border-strong);
 }
-.timeline li { position: relative; padding-bottom: 34px; }
+.timeline li {
+  position: relative;
+  padding-bottom: 34px;
+}
 .timeline li::before {
-  content: ''; position: absolute; left: -29px; top: 9px;
-  width: 7px; height: 7px; border-radius: 50%;
+  content: '';
+  position: absolute;
+  left: -29px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--text);
 }
-.timeline .period {
-  color: var(--muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+/* Small caps date/era label — used by the timeline and by note cards. */
+.period {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.timeline h3 { margin: 4px 0 6px; font-size: 1.05rem; }
-.timeline p { font-size: 0.92rem; }
+.timeline h3 {
+  margin: 4px 0 6px;
+  font-size: 1.05rem;
+}
+.timeline p {
+  font-size: 0.92rem;
+}
 
 /* ---- contact ---- */
-.contact-inner { text-align: center; }
-.contact-inner .lede { margin-bottom: 34px; }
+.contact-inner {
+  text-align: center;
+}
+.contact-inner .lede {
+  margin-bottom: 34px;
+}
 
 .btn {
   display: inline-block;
-  color: var(--bg); background: var(--text);
-  font-weight: 600; font-size: 0.98rem; text-decoration: none;
-  border-radius: 999px; padding: 13px 32px;
-  transition: background 0.3s var(--ease), opacity 1s var(--ease), translate 1s var(--ease);
+  color: var(--bg);
+  background: var(--text);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 13px 32px;
+  transition:
+    background 0.3s var(--ease),
+    opacity 1s var(--ease),
+    translate 1s var(--ease);
 }
-.btn:hover { background: #c6c8d1; }
+.btn:hover {
+  background: #c6c8d1;
+}
 
-.cta-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+.cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 .btn.ghost {
-  background: transparent; color: var(--text);
+  background: transparent;
+  color: var(--text);
   border: 1px solid var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.btn.ghost:hover { background: transparent; border-color: var(--text); }
+.btn.ghost:hover {
+  background: transparent;
+  border-color: var(--text);
+}
 
-.socials { display: flex; justify-content: center; gap: 24px; margin-top: 30px; }
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 30px;
+}
 .social {
-  color: var(--muted); text-decoration: none; font-weight: 400; font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.92rem;
   transition: color 0.3s var(--ease);
 }
-.social:hover { color: var(--text); }
+.social:hover {
+  color: var(--text);
+}
 
-footer { margin-top: 12vh; color: var(--muted); font-size: 0.8rem; opacity: 0.65; }
+footer {
+  margin-top: 12vh;
+  color: var(--muted);
+  /* No opacity here: dimming --muted to 0.65 dropped this to 3.3:1, under
+     the 4.5:1 needed at 12.8px. The smaller size carries the hierarchy. */
+  font-size: 0.8rem;
+}
 
-.card-links { display: flex; gap: 18px; align-items: baseline; }
-.project-card h3 a { color: inherit; text-decoration: none; }
-.project-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.card-links {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+.project-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.project-card h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 /* ---- project detail pages ---- */
 /* Undo the landing page's full-viewport flex sections for detail content. */
-.project-main section { min-height: 0; display: block; }
+.project-main section {
+  min-height: 0;
+  display: block;
+}
 
 .project-main {
-  position: relative; z-index: 2;
-  max-width: 820px; margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
   padding: 130px 24px 90px;
-  display: flex; flex-direction: column; gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .back {
-  color: var(--muted); text-decoration: none; font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
   transition: color 0.3s var(--ease);
 }
-.back:hover { color: var(--text); }
+.back:hover {
+  color: var(--text);
+}
 
-.project-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
-.project-hero .lede { margin: 14px 0 0; max-width: 620px; }
+.project-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+.project-hero .lede {
+  margin: 14px 0 0;
+  max-width: 620px;
+}
 
-.meta-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
 .meta-chip {
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 5px 15px; font-size: 0.78rem; font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 15px;
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--muted);
 }
 .meta-chip.link {
-  color: var(--text); text-decoration: none;
+  color: var(--text);
+  text-decoration: none;
   border-color: var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.meta-chip.link:hover { border-color: var(--text); }
+.meta-chip.link:hover {
+  border-color: var(--text);
+}
 
-.project-body p, .project-main .card > p { color: var(--muted); }
-.project-body p + p { margin-top: 1em; }
+.project-body p,
+.project-main .card > p {
+  color: var(--muted);
+}
+.project-body p + p {
+  margin-top: 1em;
+}
 
-.highlights { list-style: none; display: grid; gap: 12px; }
-.highlights li { position: relative; padding-left: 24px; color: var(--muted); }
-.highlights li::before { content: '—'; position: absolute; left: 0; color: var(--text); opacity: 0.55; }
+.highlights {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.highlights li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--muted);
+}
+.highlights li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--text);
+  opacity: 0.55;
+}
 
-.chips.left { justify-content: flex-start; margin-inline: 0; margin-top: 6px; }
+.chips.left {
+  justify-content: flex-start;
+  margin-inline: 0;
+  margin-top: 6px;
+}
 
 /* ---- 404 ---- */
-.notfound { text-align: center; }
-.notfound .lede { margin: 18px auto 34px; }
+.notfound {
+  text-align: center;
+}
+.notfound .lede {
+  margin: 18px auto 34px;
+}
+
+/* ---- notes ---- */
+.note-card .period {
+  margin-bottom: 2px;
+}
+.note-card h3 {
+  font-size: 1.15rem;
+}
+.note-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.note-card h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.note-card p.muted {
+  flex: 1;
+  font-size: 0.92rem;
+}
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease),
+    opacity 1s var(--ease) var(--reveal-delay, 0s),
+    translate 1s var(--ease) var(--reveal-delay, 0s),
+    visibility 1s var(--reveal-delay, 0s);
+}
+.note-card:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.note-body {
+  max-width: 68ch;
+}
+.note-body p {
+  color: var(--muted);
+}
+.note-body p + p {
+  margin-top: 1em;
+}
+.note-body h2 {
+  font-size: 1.1rem;
+  margin: 1.9em 0 0.7em;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.note-body h2:first-child {
+  margin-top: 0;
+}
+.note-body pre {
+  margin: 1.2em 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
 
 /* ---- project gallery ---- */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px; margin-top: 6px;
+  gap: 14px;
+  margin-top: 6px;
 }
-.gallery figure { margin: 0; }
+.gallery figure {
+  margin: 0;
+}
+.gallery .shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  background: none;
+  border: none;
+  border-radius: 10px;
+}
 .gallery img {
-  width: 100%; height: auto; display: block;
-  border: 1px solid var(--border); border-radius: 10px;
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.3s var(--ease);
 }
-.gallery figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+.gallery .shot:hover img {
+  border-color: var(--border-strong);
+}
+.gallery figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
 
-.project-nav { display: flex; justify-content: space-between; gap: 14px; }
-.project-nav a {
-  color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.92rem;
+/* ---- lightbox ---- */
+.lightbox {
+  border: none;
+  background: none;
+  padding: 0;
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  color: var(--text);
+}
+.lightbox::backdrop {
+  background: rgba(6, 7, 9, 0.88);
+}
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lightbox-caption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.lightbox-close {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 1.9rem;
+  line-height: 1;
+  padding: 4px 10px;
   transition: color 0.3s var(--ease);
 }
-.project-nav a:hover { color: var(--text); }
+.lightbox-close:hover {
+  color: var(--text);
+}
+
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.project-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: color 0.3s var(--ease);
+}
+.project-nav a:hover {
+  color: var(--text);
+}
 
 /* Cross-fade between pages where the browser supports MPA view transitions. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; visibility: visible; transition: none; }
-  .scroll-hint { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    translate: none;
+    visibility: visible;
+    transition: none;
+  }
+  .scroll-hint {
+    animation: none;
+  }
+  /* Components declare their own transition lists, which would otherwise
+     survive the .reveal reset above. Colour changes on hover are fine —
+     it is movement this setting is about — but these all animate position
+     or opacity as part of the same list, so the whole list goes. */
+  .project-card,
+  .note-card,
+  .chip,
+  .btn,
+  .skip {
+    transition: none;
+  }
 }
 
 /* ---- responsive ---- */
 @media (max-width: 768px) {
-  .nav { padding: 14px 20px; }
-  .nav nav { gap: 18px; }
-  .nav nav a { font-size: 0.82rem; }
-  section { padding: 96px 18px 60px; }
-  .about-card { margin-left: 0; }
-  .card { padding: 24px 22px; }
+  .nav {
+    padding: 14px 20px;
+    gap: 14px;
+  }
+  .nav nav {
+    gap: 18px;
+  }
+  .nav nav a {
+    font-size: 0.82rem;
+  }
+  section {
+    padding: 96px 18px 60px;
+  }
+  .about-card {
+    margin-left: 0;
+  }
+  .card {
+    padding: 24px 22px;
+  }
+  .project-main {
+    padding: 110px 18px 70px;
+  }
+}
+
+/* Five nav links plus the logo stop fitting around here — tighten the row
+   rather than let it collide with the logo or run off the right edge. */
+@media (max-width: 560px) {
+  .nav {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .nav nav {
+    gap: 14px;
+  }
+  .nav nav a {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .nav nav {
+    gap: 9px;
+  }
+  .nav nav a {
+    font-size: 0.72rem;
+  }
+}
+
+/* ---- print ----
+   Case studies and notes do get printed and saved as PDFs. Without this the
+   page is a near-black rectangle: the fixed canvas covers everything, the
+   reveal elements that have not fired are invisible, and the nav prints on
+   top of the first paragraph. */
+@media print {
+  #bg,
+  .nav,
+  .skip,
+  .scroll-hint,
+  .project-nav,
+  .back {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Anything the IntersectionObserver had not reached yet is still hidden. */
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  section {
+    min-height: 0;
+    display: block;
+    padding: 0 0 1.5rem;
+  }
+
+  main,
+  .project-main {
+    max-width: none;
+    padding: 0;
+    display: block;
+  }
+
+  .card {
+    background: none;
+    border: 1px solid #bbb;
+    padding: 1rem 1.2rem;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #000;
+    break-after: avoid;
+  }
+
+  .muted,
+  .lede,
+  .period,
+  .highlights li,
+  .note-body p,
+  footer {
+    color: #333;
+  }
+
+  .tag,
+  .chip,
+  .meta-chip {
+    border-color: #bbb;
+    color: #333;
+  }
+
+  /* Printed links lose their destination unless we spell it out. */
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: #555;
+    word-break: break-all;
+  }
+
+  .gallery img {
+    border-color: #bbb;
+    break-inside: avoid;
+  }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>Radoslav Slavov — Portfolio</title>
   <meta name="description" content="Portfolio of Radoslav Slavov — software developer building apps that listen, learn, and feel alive." />
   <meta name="theme-color" content="#0b0c0f" />
@@ -17,42 +17,45 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Radoslav Slavov — software developer" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Radoslav Slavov",
-    "url": "https://radoslav.dev/",
-    "email": "mailto:radoslav.s.slavov@gmail.com",
-    "jobTitle": "Software developer",
-    "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "Technological School of Electronic Systems (TUES), Sofia"
-    },
-    "sameAs": [
-      "https://github.com/Dizzy918",
-      "https://www.linkedin.com/in/radoslav-slavov-384a323ba/"
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Radoslav Slavov",
+  "url": "https://radoslav.dev/",
+  "email": "mailto:radoslav.s.slavov@gmail.com",
+  "jobTitle": "Software developer",
+  "affiliation": {
+    "@type": "EducationalOrganization",
+    "name": "Technological School of Electronic Systems (TUES), Sofia"
+  },
+  "sameAs": [
+    "https://github.com/Dizzy918",
+    "https://www.linkedin.com/in/radoslav-slavov-384a323ba/"
+  ]
+}
   </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
-
+  <a class="skip" href="#about">Skip to content</a>
   <header class="nav">
     <a class="logo" href="#hero">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#notes">Notes</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
-
-  <main>
+  <main id="main">
     <section id="hero">
       <div class="container hero-inner">
         <p class="kicker reveal">Software developer</p>
@@ -66,7 +69,8 @@
       <div class="container">
         <div class="card about-card reveal">
           <h2>About me</h2>
-          <div id="about-body"></div>
+          <p>I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.</p>
+          <p>I study at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). This summer I interned at Engineer Access, building Python pipelines that ingest job postings straight from ATS providers, and spent a week in Stockholm on an Erasmus+ exchange — collecting stamps in my passport and bugs in my backlog.</p>
         </div>
       </div>
     </section>
@@ -74,7 +78,54 @@
     <section id="projects">
       <div class="container">
         <h2 class="reveal">Projects</h2>
-        <div id="projects-grid" class="grid"></div>
+        <div class="grid">
+        <article class="card project-card reveal">
+          <h3><a href="/projects/localmind.html">LocalMind</a></h3>
+          <p class="muted">A private, local-first AI assistant for macOS — chat, documents, vision and voice, with no cloud and no telemetry.</p>
+          <div class="tags"><span class="tag">Swift 6</span><span class="tag">macOS</span><span class="tag">Local LLMs</span><span class="tag">RAG</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/localmind.html">Case study →</a>
+            <span class="plink soon">Private repo</span>
+          </div>
+        </article>
+        <article class="card project-card reveal featured" style="--reveal-delay:120ms">
+          <h3><a href="/projects/pulsa.html">Pulsa</a></h3>
+          <p class="muted">Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">TensorFlow Lite</span><span class="tag">SwiftUI</span><span class="tag">On-device ML</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/pulsa.html">Case study →</a>
+            <span class="plink soon">Private repo</span>
+          </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:240ms">
+          <h3><a href="/projects/lyme.html">LYME</a></h3>
+          <p class="muted">Live video transmitted over a laser beam — custom analog electronics end to end, capped with an AI security camera watching the feed.</p>
+          <div class="tags"><span class="tag">Electronics</span><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">Raspberry Pi</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/lyme.html">Case study →</a>
+            <span class="plink soon">Private repo</span>
+          </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:360ms">
+          <h3><a href="/projects/clearwake-routing.html">ClearWake Routing</a></h3>
+          <p class="muted">B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/clearwake-routing.html">Case study →</a>
+            <a class="plink" href="https://github.com/TUES-2026-PBL-11-klas/Bees_Project_2" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:480ms">
+          <h3><a href="/projects/bean-flames.html">Bean Flames website</a></h3>
+          <p class="muted">Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge.</p>
+          <div class="tags"><span class="tag">React 19</span><span class="tag">TanStack Start</span><span class="tag">Tailwind v4</span><span class="tag">Cloudflare</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/bean-flames.html">Case study →</a>
+            <a class="plink" href="https://beanflames.online" target="_blank" rel="noreferrer">Live ↗</a>
+            <a class="plink" href="https://github.com/Dizzy918/bean-flames-bg" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
 
@@ -82,14 +133,94 @@
       <div class="container skills-inner">
         <h2 class="reveal">Skills</h2>
         <p class="muted reveal">Tools I build with.</p>
-        <div id="skills-chips" class="chips"></div>
+        <div class="chips">
+          <span class="chip reveal">TypeScript</span>
+          <span class="chip reveal" style="--reveal-delay:60ms">JavaScript</span>
+          <span class="chip reveal" style="--reveal-delay:120ms">React Native</span>
+          <span class="chip reveal" style="--reveal-delay:180ms">Expo</span>
+          <span class="chip reveal" style="--reveal-delay:240ms">Python</span>
+          <span class="chip reveal" style="--reveal-delay:300ms">FastAPI</span>
+          <span class="chip reveal" style="--reveal-delay:360ms">Machine Learning</span>
+          <span class="chip reveal" style="--reveal-delay:420ms">Swift</span>
+          <span class="chip reveal" style="--reveal-delay:480ms">Kotlin</span>
+          <span class="chip reveal" style="--reveal-delay:540ms">C++</span>
+          <span class="chip reveal" style="--reveal-delay:600ms">MongoDB</span>
+          <span class="chip reveal" style="--reveal-delay:660ms">Docker</span>
+          <span class="chip reveal" style="--reveal-delay:720ms">Node.js</span>
+          <span class="chip reveal" style="--reveal-delay:780ms">WebGL</span>
+          <span class="chip reveal" style="--reveal-delay:840ms">Git &amp; CI</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <h2 class="reveal">Notes</h2>
+        <p class="muted reveal">Things I worked out the hard way.</p>
+        <div class="grid">
+        <article class="card note-card reveal">
+          <p class="period"><time datetime="2026-04-12">April 2026</time></p>
+          <h3><a href="/notes/video-over-a-laser.html">The war with impedance</a></h3>
+          <p class="muted">Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that.</p>
+          <div class="card-links">
+            <a class="plink" href="/notes/video-over-a-laser.html">Read →</a>
+          </div>
+        </article>
+        <article class="card note-card reveal" style="--reveal-delay:120ms">
+          <p class="period"><time datetime="2026-05-20">May 2026</time></p>
+          <h3><a href="/notes/on-device-sound.html">Why Pulsa never sends your audio anywhere</a></h3>
+          <p class="muted">An accessibility app that listens to your home all day has exactly one acceptable place to do the listening.</p>
+          <div class="card-links">
+            <a class="plink" href="/notes/on-device-sound.html">Read →</a>
+          </div>
+        </article>
+        <article class="card note-card reveal" style="--reveal-delay:240ms">
+          <p class="period"><time datetime="2026-06-08">June 2026</time></p>
+          <h3><a href="/notes/a-star-at-sea.html">The heuristic that lied</a></h3>
+          <p class="muted">Ocean currents made my A* heuristic optimistic in the wrong direction, and my zone checks were hitting the database eight thousand times per route.</p>
+          <div class="card-links">
+            <a class="plink" href="/notes/a-star-at-sea.html">Read →</a>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
 
     <section id="experience">
       <div class="container">
         <h2 class="reveal">Experience</h2>
-        <ol id="timeline" class="timeline"></ol>
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="period">2026</span>
+            <h3>Pulsa — sound-to-vibration accessibility app</h3>
+            <p class="muted">Designing and building an on-device ML app with phone + smartwatch delivery, from prototype to product.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:100ms">
+            <span class="period">2026</span>
+            <h3>LocalMind, LYME &amp; ClearWake Routing</h3>
+            <p class="muted">A local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:200ms">
+            <span class="period">July 2026</span>
+            <h3>Erasmus+ exchange — Stockholm, Sweden</h3>
+            <p class="muted">A one-week student exchange in Stockholm (1–7 July).</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:300ms">
+            <span class="period">Summer 2026</span>
+            <h3>Engineer Access — internship</h3>
+            <p class="muted">A two-week internship building job-ingestion pipelines in Python — scraping public postings directly from ATS providers like Workday, no paid aggregators in the loop.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:400ms">
+            <span class="period">2022 – 2027</span>
+            <h3>TUES — Technological School of Electronic Systems, Sofia</h3>
+            <p class="muted">Specialized software and hardware education; just finished 11th grade. LYME and ClearWake Routing were built here.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:500ms">
+            <span class="period">Grades 1 – 7</span>
+            <h3>2nd School “Academician Emilian Stanev”, Sofia</h3>
+            <p class="muted">Where it all started.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -98,15 +229,17 @@
         <h2 class="reveal">Get in touch</h2>
         <p class="lede reveal">Have an idea, a project, or just want to say hi?</p>
         <div class="cta-row reveal">
-          <a id="contact-email" class="btn" href="#"></a>
+          <a class="btn" href="mailto:radoslav.s.slavov@gmail.com">radoslav.s.slavov@gmail.com</a>
           <a class="btn ghost" href="/cv.pdf" download="Radoslav-Slavov-CV.pdf">Résumé (PDF)</a>
         </div>
-        <div id="socials" class="socials"></div>
-        <footer>© <span id="footer-year">2026</span> Radoslav Slavov · Built with Three.js</footer>
+        <div class="socials">
+          <a class="social" href="https://github.com/Dizzy918" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="social" href="https://www.linkedin.com/in/radoslav-slavov-384a323ba/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+        <footer>© 2026 Radoslav Slavov · Hand-written WebGL, no framework</footer>
       </div>
     </section>
   </main>
-
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

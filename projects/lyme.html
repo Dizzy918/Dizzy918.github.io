@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
   <title>LYME — Radoslav Slavov</title>
-  <meta name="description" content="Live video transmitted over a laser beam — custom analog electronics, watched in real time by an AI security camera." />
+  <meta name="description" content="Live video transmitted over a laser beam — custom analog electronics end to end, capped with an AI security camera watching the feed." />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/projects/lyme.html" />
   <meta property="og:title" content="LYME — Radoslav Slavov" />
-  <meta property="og:description" content="Live video transmitted over a laser beam — custom analog electronics, watched in real time by an AI security camera." />
+  <meta property="og:description" content="Live video transmitted over a laser beam — custom analog electronics end to end, capped with an AI security camera watching the feed." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://radoslav.dev/projects/lyme.html" />
   <meta property="og:image" content="https://radoslav.dev/og/lyme.png" />
@@ -17,19 +17,91 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LYME — project by Radoslav Slavov" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%23ededf0%22 stroke-width=%228%22/></svg>" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-project="lyme">
   <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/">RS<span>.</span></a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <main class="project-main" id="project-root"></main>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>LYME</h1>
+      <p class="lede">Composite video, flying through the air on a beam of light — then analyzed in real time by AI.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">Completed · team project</span>
+          <span class="meta-chip">Private repo</span>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>LYME (built with Daniel Yordanov and Viktor Hristov as Team EPSON) transmits live analog composite video (CVBS) through free air on a laser. A Raspberry Pi acts as the hardware DAC video source; a custom transmitter circuit — DC biasing, AC coupling, and an emitter-follower driver — modulates the laser with the video signal.</p>
+      <p>On the receiving end, a reverse-biased photodiode feeds a transimpedance amplifier that reconstructs the signal, stabilized by a feedback loop. Getting the recovered video into a computer required winning &quot;the war with impedance&quot;: a 75-ohm series terminator hack and careful sync-slicing calibration to make a cheap EasyCap USB capture card cooperate.</p>
+      <p>On top of the optical link sits an AI security camera: MediaPipe detects people in the live feed in real time, Qwen2.5-VL adds contextual object recognition, and a configurable forbidden-zone intrusion guard raises alerts. It ships as a threaded Python service behind a Flask REST API, with a web UI, an on-frame HUD, snapshot persistence and push notifications over ntfy.sh — all packaged with Docker.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>Analog TX/RX electronics designed from first principles — bias, coupling, driver, TIA</li>
+        <li>Raspberry Pi repurposed as a hardware composite-video DAC (an ESP32 proof-of-concept came first)</li>
+        <li>75Ω series-terminator hack to tame a stubborn USB capture card</li>
+        <li>Real-time person detection with MediaPipe on the laser-delivered feed</li>
+        <li>Qwen2.5-VL vision-language model for contextual object recognition</li>
+        <li>Forbidden-zone intrusion guard with ntfy.sh push alerts and saved snapshots</li>
+        <li>Flask REST API, web UI and HUD over a multi-threaded capture pipeline, in Docker</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Analog electronics</span>
+        <span class="chip visible">Raspberry Pi</span>
+        <span class="chip visible">Python</span>
+        <span class="chip visible">MediaPipe</span>
+        <span class="chip visible">Qwen2.5-VL</span>
+        <span class="chip visible">Flask</span>
+        <span class="chip visible">Docker</span>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>In action</h2>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="shot" aria-label="Enlarge: The LYME workbench: a monitor showing the AI camera flagging an intrusion on the laser-delivered video feed, with the transmitter breadboard and Raspberry Pi on the desk">
+            <img src="/media/lyme-intrusion.webp" alt="The LYME workbench: a monitor showing the AI camera flagging an intrusion on the laser-delivered video feed, with the transmitter breadboard and Raspberry Pi on the desk" loading="lazy" decoding="async" width="854" height="480" />
+          </button>
+          <figcaption>The intrusion guard firing on video that arrived over the laser link.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>What I'd do differently</h2>
+      <ul class="highlights">
+        <li>Choosing analog composite video was what made the project possible in the time we had — no clock recovery, no framing, no error correction to build. It also caps the link at whatever a 1950s TV standard can carry, so there is no path from this prototype to anything higher-bandwidth without starting the receiver over.</li>
+      </ul>
+    </section>
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/pulsa.html">← Pulsa</a>
+      <a href="/projects/clearwake-routing.html">ClearWake Routing →</a>
+    </nav>
+  </main>
   <script type="module" src="/src/project-page.js"></script>
 </body>
 </html>

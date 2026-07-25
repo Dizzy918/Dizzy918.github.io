@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>Why Pulsa never sends your audio anywhere — Radoslav Slavov</title>
+  <meta name="description" content="An accessibility app that listens to your home all day has exactly one acceptable place to do the listening." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/notes/on-device-sound.html" />
+  <meta property="og:title" content="Why Pulsa never sends your audio anywhere — Radoslav Slavov" />
+  <meta property="og:description" content="An accessibility app that listens to your home all day has exactly one acceptable place to do the listening." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://radoslav.dev/notes/on-device-sound.html" />
+  <meta property="og:image" content="https://radoslav.dev/og/note-on-device-sound.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Why Pulsa never sends your audio anywhere — a note by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why Pulsa never sends your audio anywhere",
+  "description": "An accessibility app that listens to your home all day has exactly one acceptable place to do the listening.",
+  "datePublished": "2026-05-20",
+  "url": "https://radoslav.dev/notes/on-device-sound.html",
+  "image": "https://radoslav.dev/og/note-on-device-sound.png",
+  "author": {
+    "@type": "Person",
+    "name": "Radoslav Slavov",
+    "url": "https://radoslav.dev/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#notes">← All notes</a>
+
+    <header class="project-hero reveal">
+      <h1>Why Pulsa never sends your audio anywhere</h1>
+      <p class="lede">An accessibility app that listens to your home all day has exactly one acceptable place to do the listening.</p>
+      <div class="meta-row">
+        <span class="meta-chip"><time datetime="2026-05-20">May 2026</time></span>
+      </div>
+    </header>
+
+    <article class="card note-body reveal">
+      <p>Pulsa turns ambient sound into vibration on the wrist, so a deaf or hard-of-hearing user notices the alarm, the doorbell, the baby. To do that it has to listen continuously, in the places people actually live.</p>
+      <p>That single sentence settles the architecture. An app that streams a live microphone feed from someone's kitchen to a server is not an accessibility tool, it is a surveillance device with a helpful feature. Everything runs on the phone.</p>
+      <h2>What on-device costs you</h2>
+      <p>The classifier is YAMNet, a TensorFlow Lite model with 521 sound classes, running on the phone with a rules-based DSP fallback built on FFT heuristics for when the model is unavailable. Nothing about that is free: the model has to be small enough to run continuously without cooking the battery, and there is no option to quietly improve it with a bigger server-side version later.</p>
+      <p>You also inherit the model's vocabulary. YAMNet has 521 classes and a wrist has, realistically, about eight distinguishable vibration patterns before they blur into each other.</p>
+      <h2>The 521 to 8 problem</h2>
+      <p>The mapping from classes to alert categories is generated from a rules file rather than typed out by hand. That sounds like a small thing and it is the difference between a mapping you can reason about and 521 lines nobody will ever re-read.</p>
+      <p>The categories are chosen by urgency, not by acoustics. Alarm, siren, smoke detector and car horn all become one high-urgency pattern because the correct human response to all four is the same: look up now. A baby cry gets its own heartbeat pattern. Speech and music get gentle ones, because they are information, not emergencies.</p>
+      <p>The interface then shows both layers: the concrete classification with its confidence, and the coarse category the wrist actually felt. &quot;Smoke detector, smoke alarm · 87%&quot; tells you why your wrist just did that.</p>
+      <h2>The tier I deleted</h2>
+      <p>The first version had a native Kotlin app for Wear OS alongside the Apple Watch one. It worked. I removed it, because high-priority notification mirroring already reached Wear OS watches — along with Huawei, Xiaomi, Zepp, Garmin and essentially anything that mirrors phone notifications — and a second native codebase was a lot of surface area for a tier that was already covered.</p>
+      <p>Deleting working code you wrote is not fun. It is usually correct.</p>
+    </article>
+
+    <nav class="project-nav reveal" aria-label="Other notes">
+      <a href="/notes/video-over-a-laser.html">← The war with impedance</a>
+      <a href="/notes/a-star-at-sea.html">The heuristic that lied →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/note-page.js"></script>
+</body>
+</html>

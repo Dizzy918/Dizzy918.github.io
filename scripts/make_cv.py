@@ -108,8 +108,9 @@ rule()
 heading('Projects')
 summaries = {
     'pulsa': 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users: '
-             'on-device ML (TensorFlow Lite / YAMNet) classifies ambient sound; native '
-             'Apple Watch (SwiftUI) and Wear OS (Kotlin) apps deliver distinct wrist patterns.',
+             'on-device ML (TensorFlow Lite / YAMNet, 521 classes) classifies ambient sound; '
+             'a native Apple Watch app (SwiftUI) and notification mirroring deliver eight '
+             'distinct wrist patterns to any band.',
     'localmind': 'Private, local-first AI assistant for macOS (Swift 6): local RAG with '
                  'citations, auto-detected backends (Ollama, LM Studio, Apple Intelligence), '
                  'vision and voice — no cloud, no telemetry.',
@@ -118,9 +119,10 @@ summaries = {
             'camera on the feed (MediaPipe, Qwen2.5-VL).',
     'clearwake-routing': 'B2B maritime routing API: A* pathfinding over ocean waypoint graphs, '
                          'dynamic GeoJSON no-go zones via MongoDB geospatial queries, FastAPI, '
-                         'Docker, CI/CD.',
-    'bean-flames': 'Production marketing website for a real client — React, TanStack Start, '
-                   'Tailwind, shadcn/ui, deployed on Cloudflare.',
+                         'Docker, CI/CD, 195 tests.',
+    'bean-flames': 'Production marketing site for a coffee-grounds-to-heating-pellets startup '
+                   '(beanflames.online) — React 19, TanStack Start, Tailwind v4, fully '
+                   'prerendered on Cloudflare Workers.',
 }
 order = ['pulsa', 'localmind', 'lyme', 'clearwake-routing', 'bean-flames']
 by_slug = {p['slug']: p for p in content['projects']}

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { clamp } from './gl.js';
 
 // Maps scroll position to camera depth. Uses the sections' real offsets
 // (piecewise-linear), so uneven section heights stay in sync with the
@@ -12,15 +12,13 @@ export class ScrollRig {
     this.reduced = reduced;
     this.sectionTops = [];
     this.z = keyframes[0];
-    this.mouse = new THREE.Vector2(0, 0);
-    this.offset = new THREE.Vector2(0, 0);
+    this.mouse = { x: 0, y: 0 };
+    this.offset = { x: 0, y: 0 };
     this.measure();
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      this.mouse.set(
-        (e.clientX / window.innerWidth) * 2 - 1,
-        (e.clientY / window.innerHeight) * 2 - 1
-      );
+      this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      this.mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
     });
   }
 
@@ -37,8 +35,11 @@ export class ScrollRig {
     while (i < tops.length - 1 && y >= tops[i + 1]) i++;
     const next = tops[i + 1] ?? tops[i] + window.innerHeight;
     const span = Math.max(1, next - tops[i]);
-    const frac = THREE.MathUtils.clamp((y - tops[i]) / span, 0, 1);
-    const a = kf[i];
+    const frac = clamp((y - tops[i]) / span, 0, 1);
+    // Sections can outnumber keyframes (adding a section to index.html
+    // without touching CONFIG); clamping keeps the camera on the last
+    // keyframe instead of reading undefined and flying off to NaN.
+    const a = kf[Math.min(i, kf.length - 1)];
     const b = kf[Math.min(i + 1, kf.length - 1)];
     return a + (b - a) * frac;
   }

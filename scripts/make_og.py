@@ -96,9 +96,9 @@ foot_f = ImageFont.truetype(str(inter_ttf(400)), 22 * S)
 img, d = card(918, 300, -18)
 name_f = ImageFont.truetype(str(inter_ttf(600)), 92 * S)
 lede_f = ImageFont.truetype(str(inter_ttf(400)), 33 * S)
-tracked(d, (LEFT, 208 * S), 'SOFTWARE DEVELOPER', kicker_f, MUTED, tracking=6 * S)
+tracked(d, (LEFT, 208 * S), content['role'].upper(), kicker_f, MUTED, tracking=6 * S)
 d.text((LEFT - 6 * S, 252 * S), content['name'], font=name_f, fill=TEXT)
-d.text((LEFT, 392 * S), 'Building apps that listen, learn, and feel alive.', font=lede_f, fill=MUTED)
+d.text((LEFT, 392 * S), content['tagline'], font=lede_f, fill=MUTED)
 d.text((LEFT, 512 * S), 'github.com/Dizzy918', font=foot_f, fill=MUTED + (150,))
 save(img, REPO / 'public/og.png')
 
@@ -124,3 +124,26 @@ for p in content['projects']:
     d.text((LEFT, 468 * S), ' · '.join(p['tags']), font=foot_f, fill=MUTED + (170,))
     d.text((LEFT, 528 * S), 'github.com/Dizzy918', font=foot_f, fill=MUTED + (130,))
     save(img, REPO / f'public/og/{p["slug"]}.png')
+
+# --- one card per note ----------------------------------------------
+for n in content['notes']:
+    rng = random.Random(n['slug'])
+    img, d = card(n['slug'], rng.randint(230, 380), rng.uniform(-32, -8))
+
+    tracked(d, (LEFT, 170 * S), 'RADOSLAV SLAVOV — NOTE', kicker_f, MUTED, tracking=5 * S)
+    title_f = fitted(d, n['title'], 600, 84, MAX_TEXT_W)
+    d.text((LEFT - 4 * S, 212 * S), n['title'], font=title_f, fill=TEXT)
+
+    desc_f = ImageFont.truetype(str(inter_ttf(400)), 29 * S)
+    y = 348 * S
+    lines = wrap(d, n['summary'], desc_f, MAX_TEXT_W)
+    if len(lines) > 2:
+        lines = lines[:2]
+        lines[1] = lines[1].rstrip(' ,;—') + ' …'
+    for line in lines:
+        d.text((LEFT, y), line, font=desc_f, fill=MUTED)
+        y += 42 * S
+
+    d.text((LEFT, 468 * S), n['dateLabel'], font=foot_f, fill=MUTED + (170,))
+    d.text((LEFT, 528 * S), 'github.com/Dizzy918', font=foot_f, fill=MUTED + (130,))
+    save(img, REPO / f'public/og/note-{n["slug"]}.png')

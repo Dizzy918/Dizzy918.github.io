@@ -1,77 +1,15 @@
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
-import { content } from './content.js';
-import { el } from './dom.js';
 
-export function renderUI() {
-  const aboutBody = document.querySelector('#about-body');
-  content.about.forEach((p) => aboutBody.append(el('p', null, p)));
-
-  const grid = document.querySelector('#projects-grid');
-  content.projects.forEach((p, i) => {
-    const card = el('article', 'card project-card reveal' + (p.featured ? ' featured' : ''));
-    card.style.setProperty('--reveal-delay', `${i * 120}ms`);
-    const h3 = el('h3');
-    const titleLink = el('a', null, p.title);
-    titleLink.href = `/projects/${p.slug}.html`;
-    h3.append(titleLink);
-    card.append(h3);
-    card.append(el('p', 'muted', p.desc));
-    const tags = el('div', 'tags');
-    p.tags.forEach((t) => tags.append(el('span', 'tag', t)));
-    card.append(tags);
-    const links = el('div', 'card-links');
-    const details = el('a', 'plink', 'Case study →');
-    details.href = `/projects/${p.slug}.html`;
-    links.append(details);
-    if (p.repo?.private) {
-      links.append(el('span', 'plink soon', 'Private repo'));
-    } else if (p.repo?.url) {
-      const a = el('a', 'plink', 'GitHub ↗');
-      a.href = p.repo.url;
-      a.target = '_blank';
-      a.rel = 'noreferrer';
-      links.append(a);
-    }
-    card.append(links);
-    grid.append(card);
-  });
-
-  const chips = document.querySelector('#skills-chips');
-  content.skills.forEach((s, i) => {
-    const c = el('span', 'chip reveal', s);
-    c.style.setProperty('--reveal-delay', `${i * 60}ms`);
-    chips.append(c);
-  });
-
-  const tl = document.querySelector('#timeline');
-  content.timeline.forEach((t, i) => {
-    const li = el('li', 'reveal');
-    li.style.setProperty('--reveal-delay', `${i * 100}ms`);
-    li.append(el('span', 'period', t.period), el('h3', null, t.title), el('p', 'muted', t.body));
-    tl.append(li);
-  });
-
-  const email = document.querySelector('#contact-email');
-  email.textContent = content.contact.email;
-  email.href = `mailto:${content.contact.email}`;
-
-  document.querySelector('#footer-year').textContent = new Date().getFullYear();
-
-  const socials = document.querySelector('#socials');
-  content.contact.socials.forEach((s) => {
-    const a = el('a', 'social', `${s.label} ↗`);
-    a.href = s.url;
-    a.target = '_blank';
-    a.rel = 'noreferrer';
-    socials.append(a);
-  });
-
-  observeReveals();
-}
+// Every page is prerendered from src/content.js at build time, so nothing here
+// builds DOM — this module only adds the behaviour that needs JavaScript.
 
 export function observeReveals() {
+  // Tells the inline bootstrap the app is alive, so it keeps `.js` (and
+  // with it the reveal animation) instead of falling back to plain text.
+  document.documentElement.classList.add('ready');
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -84,4 +22,59 @@ export function observeReveals() {
     { threshold: 0.15 }
   );
   document.querySelectorAll('.reveal').forEach((r) => io.observe(r));
+}
+
+/**
+ * Marks the nav link for the section currently in view. Uses the topmost
+ * intersecting section rather than the largest, so the highlight changes as
+ * a heading crosses the header rather than halfway through the section.
+ */
+export function scrollSpy() {
+  const links = new Map();
+  for (const a of document.querySelectorAll('.nav nav a[href^="#"]')) {
+    links.set(a.getAttribute('href').slice(1), a);
+  }
+  const sections = [...document.querySelectorAll('main section[id]')].filter((s) =>
+    links.has(s.id)
+  );
+  if (!sections.length) return;
+
+  const visible = new Set();
+  let current = null;
+  let io = null;
+
+  const apply = () => {
+    // Nothing intersecting happens between sections; keep the last choice.
+    if (!visible.size) return;
+    const top = sections.find((s) => visible.has(s.id));
+    if (!top || top.id === current) return;
+    links.get(current)?.removeAttribute('aria-current');
+    links.get(top.id)?.setAttribute('aria-current', 'true');
+    current = top.id;
+  };
+
+  // The rootMargin below is in percentages, which resolve against the
+  // viewport once, when the observer is built. Rebuild on resize so a
+  // rotation — or a page that starts life in a zero-height viewport —
+  // does not leave the highlight stuck wherever it was.
+  const observe = () => {
+    io?.disconnect();
+    visible.clear();
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
+        apply();
+      },
+      // Discount the header band at the top so a section counts as current
+      // only once it is genuinely under the nav.
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+    sections.forEach((s) => io.observe(s));
+  };
+
+  observe();
+  window.addEventListener('resize', observe, { passive: true });
 }
