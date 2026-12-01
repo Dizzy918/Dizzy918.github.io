@@ -12,6 +12,8 @@ export class ScrollRig {
     this.reduced = reduced;
     this.sectionTops = [];
     this.z = keyframes[0];
+    this.velocity = 0;
+    this.roll = 0;
     this.mouse = { x: 0, y: 0 };
     this.offset = { x: 0, y: 0 };
     this.measure();
@@ -24,6 +26,17 @@ export class ScrollRig {
 
   measure() {
     this.sectionTops = [...document.querySelectorAll('main section')].map((s) => s.offsetTop);
+  }
+
+  /** Continuous section index: 2.5 = halfway from section 2 to section 3. */
+  progress() {
+    const tops = this.sectionTops;
+    if (!tops.length) return 0;
+    const y = window.scrollY;
+    let i = 0;
+    while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+    const next = tops[i + 1] ?? tops[i] + window.innerHeight;
+    return i + clamp((y - tops[i]) / Math.max(1, next - tops[i]), 0, 1);
   }
 
   targetZ() {
@@ -46,13 +59,22 @@ export class ScrollRig {
 
   update(dt) {
     const k = this.reduced ? 1 : 1 - Math.exp(-dt * 4);
+    const before = this.z;
     this.z += (this.targetZ() - this.z) * k;
+    // Camera speed along the flight path, in units per second (negative =
+    // flying forward). Drives the warp streaks and the particle scatter.
+    this.velocity = dt > 0 ? (this.z - before) / dt : 0;
 
     const mk = this.reduced ? 0 : 1 - Math.exp(-dt * 2.5);
     this.offset.x += (this.mouse.x * 1.5 - this.offset.x) * mk;
     this.offset.y += (-this.mouse.y * 1.0 - this.offset.y) * mk;
 
     this.camera.position.set(this.offset.x, this.offset.y, this.z);
+    // Bank slightly into fast scrolls, like a ship leaning into a turn.
+    const roll = this.reduced ? 0 : clamp(this.velocity * 0.0012, -0.07, 0.07);
+    this.roll = (this.roll ?? 0) + (roll - (this.roll ?? 0)) * (1 - Math.exp(-dt * 3));
+    this.camera.up[0] = Math.sin(this.roll);
+    this.camera.up[1] = Math.cos(this.roll);
     this.camera.lookAt(this.offset.x * 0.4, this.offset.y * 0.4, this.z - 50);
   }
 }

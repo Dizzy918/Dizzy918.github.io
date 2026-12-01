@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { createStars } from './stars.js';
 import { compose, createProgram, identity, lookAt, perspective, rgb } from './gl.js';
-import { LINES_FS, LINES_VS, POINTS_FS, POINTS_VS } from './shaders.js';
+import { LINES_FS, LINES_VS, POINTS_FS, POINTS_VS, STREAK_FS, STREAK_VS } from './shaders.js';
 
 // Shared bootstrap for every page: GL context, camera, star layers, resize
 // wiring, and a delta-clamped animation loop.
@@ -18,7 +18,7 @@ export function bootScene() {
       antialias: !small,
       alpha: false,
       depth: false,
-      powerPreference: 'low-power',
+      powerPreference: small ? 'low-power' : 'default',
     });
   } catch {
     return null;
@@ -27,12 +27,15 @@ export function bootScene() {
 
   let points;
   let lines;
+  let streaks;
   try {
     points = createProgram(gl, POINTS_VS, POINTS_FS);
     lines = createProgram(gl, LINES_VS, LINES_FS);
+    streaks = createProgram(gl, STREAK_VS, STREAK_FS);
   } catch {
     return null;
   }
+  const programFor = { points, lines, streak: streaks };
 
   // A hidden or not-yet-laid-out window reports 0, which would make the
   // camera aspect NaN and blank the scene for good.
@@ -64,6 +67,7 @@ export function bootScene() {
       },
     },
     target: [0, 0, -50],
+    up: [0, 1, 0],
     aspect: vw() / vh(),
     lookAt(x, y, z) {
       this.target[0] = x;
@@ -93,18 +97,32 @@ export function bootScene() {
     gl.enable(gl.BLEND);
 
     perspective(projection, (60 * Math.PI) / 180, camera.aspect, 0.1, 600);
-    lookAt(view, [camera.position.x, camera.position.y, camera.position.z], camera.target);
+    lookAt(
+      view,
+      [camera.position.x, camera.position.y, camera.position.z],
+      camera.target,
+      camera.up
+    );
+    const frame = { projection, view, fog, height: canvas.height };
 
     let active = null;
     for (const o of objects) {
-      const prog = o.kind === 'points' ? points : lines;
+      // Self-drawing objects (the particle core, the constellation) bring
+      // their own program; everything after them re-binds.
+      if (o.kind === 'custom') {
+        if (o.visible !== false) o.draw(frame);
+        active = null;
+        continue;
+      }
+      if (o.kind === 'streak' && o.opacity < 0.005) continue;
+      const prog = programFor[o.kind];
       if (active !== prog) {
         gl.useProgram(prog.program);
         gl.uniformMatrix4fv(prog.uniforms.uProjection, false, projection);
         gl.uniformMatrix4fv(prog.uniforms.uView, false, view);
         gl.uniform3fv(prog.uniforms.uFog, fog);
         gl.uniform1f(prog.uniforms.uFogDensity, CONFIG.fogDensity);
-        if (o.kind === 'points') {
+        if (o.kind === 'points' || o.kind === 'streak') {
           // Additive, so overlapping stars build up light instead of
           // occluding each other; lines blend normally.
           gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
@@ -121,11 +139,18 @@ export function bootScene() {
       gl.uniform3fv(prog.uniforms.uColor, o.color);
       gl.uniform1f(prog.uniforms.uOpacity, o.opacity);
       if (o.kind === 'points') gl.uniform1f(prog.uniforms.uSize, o.size);
+      if (o.kind === 'streak') {
+        gl.uniform1f(prog.uniforms.uStretch, o.stretch);
+        gl.bindBuffer(gl.ARRAY_BUFFER, o.ends);
+        gl.enableVertexAttribArray(prog.attributes.aEnd);
+        gl.vertexAttribPointer(prog.attributes.aEnd, 1, gl.FLOAT, false, 0, 0);
+      }
 
       gl.bindBuffer(gl.ARRAY_BUFFER, o.buffer);
       gl.enableVertexAttribArray(prog.attributes.position);
       gl.vertexAttribPointer(prog.attributes.position, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(o.kind === 'points' ? gl.POINTS : gl.LINES, 0, o.count);
+      if (o.kind === 'streak') gl.disableVertexAttribArray(prog.attributes.aEnd);
     }
   }
 
@@ -200,5 +225,5 @@ export function bootScene() {
   // reduced-motion, render-on-demand mode.
   const invalidate = () => requestFrame();
 
-  return { gl, scene, camera, stars, reduced, small, onResize, start, invalidate };
+  return { gl, scene, camera, stars, reduced, small, canvas, onResize, start, invalidate };
 }

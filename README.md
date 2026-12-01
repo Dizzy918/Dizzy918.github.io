@@ -1,10 +1,10 @@
 # dizzy918.github.io — portfolio
 
-Personal portfolio of Radoslav Slavov. A minimal, scroll-driven 3D site: the camera glides through a sparse starfield past quiet wireframe forms as you move between sections.
+Personal portfolio of Radoslav Slavov. A scroll-driven 3D site: the camera flies through a starfield that streaks into warp as you scroll, escorted by a core of ~9,000 particles that takes a new shape for every section (sphere, helix, data blocks, a gold knot, a galaxy, terrain, a spiral, a ringed planet) and shatters between them. On top sits an instrument-panel layer: a boot sequence, text that decodes into place, a custom cursor, a live section HUD and constellation readouts.
 
 Built with [Vite](https://vitejs.dev), no framework and no runtime dependencies — plain HTML, CSS and JavaScript, with the 3D scene written directly against WebGL. Every page is **prerendered at build time** from a single content file, so the site reads fine with JavaScript switched off.
 
-The whole scene — starfield, wireframe landmarks, fog, scroll-driven camera — is **8 kB** (3.6 kB gzipped). It started on Three.js, which was 528 kB for the same picture; the swap is written up in [`src/scene/`](src/scene).
+The whole scene — starfield, warp streaks, particle core, fog, scroll-driven camera — is about **21 kB** (9 kB gzipped). It started on Three.js, which was 528 kB for a far simpler picture; the swap is written up in [`src/scene/`](src/scene). Everything that moves on its own switches off under `prefers-reduced-motion`.
 
 ## Development
 

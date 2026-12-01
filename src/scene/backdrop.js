@@ -21,7 +21,11 @@ if (boot) {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const target = 12 - (window.scrollY / maxScroll) * 40;
     const k = reduced ? 1 : 1 - Math.exp(-dt * 4);
+    const before = camera.position.z;
     camera.position.z += (target - camera.position.z) * k;
+    // Scrolling a long case study smears the stars into short streaks.
+    const speed = dt > 0 ? Math.abs(camera.position.z - before) / dt : 0;
+    if (!reduced) stars.setWarp(Math.min(10, speed * 0.6));
 
     const mk = reduced ? 0 : 1 - Math.exp(-dt * 2.5);
     offset.x += (mouse.x * 1.2 - offset.x) * mk;

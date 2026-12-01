@@ -9,21 +9,54 @@ export function createStars(gl, small) {
   const sizes = [0.5, 1.0];
   const opacities = [0.4, 0.55];
 
-  const group = counts.map((count, i) => ({
-    kind: 'points',
-    buffer: buffer(gl, starfield(count)),
-    count,
-    color: rgb(tints[i]),
-    size: sizes[i],
-    opacity: opacities[i],
-    transform: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-  }));
+  const layers = counts.map((count, i) => {
+    const pos = starfield(count);
+    // The same stars as two-vertex lines (star → tail) for the warp streaks.
+    const pairs = new Float32Array(count * 6);
+    const ends = new Float32Array(count * 2);
+    for (let k = 0; k < count; k++) {
+      pairs.set(pos.subarray(k * 3, k * 3 + 3), k * 6);
+      pairs.set(pos.subarray(k * 3, k * 3 + 3), k * 6 + 3);
+      ends[k * 2 + 1] = 1;
+    }
+    const transform = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
+    return {
+      dots: {
+        kind: 'points',
+        buffer: buffer(gl, pos),
+        count,
+        color: rgb(tints[i]),
+        size: sizes[i],
+        opacity: opacities[i],
+        transform,
+      },
+      streak: {
+        kind: 'streak',
+        buffer: buffer(gl, pairs),
+        ends: buffer(gl, ends),
+        count: count * 2,
+        color: rgb(tints[i]),
+        opacity: 0,
+        stretch: 0,
+        transform,
+      },
+    };
+  });
+
+  const streaks = layers.map((l) => l.streak);
 
   return {
-    group,
+    group: [...layers.map((l) => l.dots), ...streaks],
+    /** 0 = still; grows with scroll speed. Tails point back along +z. */
+    setWarp(stretch) {
+      for (const s of streaks) {
+        s.stretch = stretch;
+        s.opacity = Math.min(0.5, stretch * 0.05);
+      }
+    },
     tick(dt) {
-      group.forEach((layer, i) => {
-        layer.transform.rz += dt * 0.0025 * (i + 1);
+      layers.forEach((layer, i) => {
+        layer.dots.transform.rz += dt * 0.0025 * (i + 1);
       });
     },
   };

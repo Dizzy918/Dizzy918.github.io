@@ -1,30 +1,186 @@
 import { CONFIG } from './config.js';
-import { createShapes } from './shapes.js';
+import { icosahedron } from './geometry.js';
+import { buffer, clamp, rgb } from './gl.js';
+import { createParticles } from './particles.js';
 import { ScrollRig } from './scroll.js';
 import { bootScene } from './setup.js';
 
-// Landing page: scroll-driven flight past the wireframe landmarks.
+// Landing page: a flight through a starfield, escorted by a particle core
+// that takes a new shape for every section and shatters between them.
+
+// Where the core sits for each section, relative to the camera:
+// [x, y, distance ahead, scale, opacity, tilt]. Chosen so it frames the
+// text rather than sitting under it.
+const LAYOUT = [
+  [0, 0.2, 19, 1.25, 0.42, 0.1], //  hero        — a shell around the name
+  [-8.5, 0, 21, 0.95, 0.85, 0.2], // about       — left of the card
+  [7.5, -0.5, 28, 1.1, 0.35, 0.35], // projects  — glowing behind the grid
+  [0, 0.5, 26, 1.0, 0.45, 0.5], //   awards      — the knot, in gold
+  [0, 4.2, 22, 1.0, 0.8, 0.55], //   skills      — galaxy above the chips
+  [0, -4.6, 22, 1.05, 0.5, 0.32], // notes       — terrain under the cards
+  [9, 0, 21, 0.95, 0.85, 0.15], //   experience  — beside the timeline
+  [0, 6.2, 27, 0.9, 0.6, 0.3], //    contact     — a planet rising over the sign-off
+];
+
+const smooth = (e) => e * e * (3 - 2 * e);
+const lerp = (a, b, t) => a + (b - a) * t;
+
 const boot = bootScene();
 
 if (boot) {
-  const { gl, scene, camera, stars, reduced, onResize, start, invalidate } = boot;
+  const { gl, scene, camera, stars, reduced, small, onResize, start, invalidate } = boot;
 
-  const shapes = createShapes(gl);
-  scene.add(shapes.group);
+  const particles = createParticles(gl, { count: small ? 3800 : 9000 });
+  const ps = particles.state;
+  if (reduced) ps.burst = 0;
+  if (small) ps.size = 0.13;
+
+  // A geodesic cage around the core, only on the hero.
+  const cage = {
+    kind: 'lines',
+    buffer: buffer(gl, icosahedron(5.6, 1)),
+    count: icosahedron(5.6, 1).length / 3,
+    color: rgb(0xffffff),
+    opacity: 0.12,
+    transform: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+  };
+  scene.add(cage, particles);
 
   const rig = new ScrollRig(camera, CONFIG.cameraKeyframes, { reduced });
   onResize.push(() => rig.measure());
-  // Web fonts shifting layout changes section offsets.
   document.fonts.ready.then(() => {
     rig.measure();
     invalidate();
   });
 
+  // The cursor, as a point in the world on the plane the core sits in.
+  const mouse = { x: 0, y: 0, active: 0, moved: 0 };
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    mouse.moved = 1;
+  });
+
+  const labels = createLabels(particles, small);
+
+  let spin = 0;
+  let scatter = 0;
+
   start((dt, t) => {
     rig.update(dt);
+    const p = clamp(rig.progress(), 0, LAYOUT.length - 1);
+    const i = Math.min(Math.floor(p), LAYOUT.length - 2);
+    const f = p - i;
+    // Hold each shape for the first part of its section, then transform as
+    // the next section scrolls in.
+    const m = smooth(clamp((f - 0.42) / 0.58, 0, 1));
+    ps.from = i;
+    ps.to = i + 1;
+    ps.morph = m;
+
+    const a = LAYOUT[i];
+    const b = LAYOUT[i + 1];
+    const k = small ? 0.12 : 1;
+    const ahead = lerp(a[2], b[2], m) + (small ? 4 : 0);
+    const tr = ps.transform;
+    tr.x = camera.position.x * 0.6 + lerp(a[0], b[0], m) * k;
+    tr.y = camera.position.y * 0.6 + lerp(a[1], b[1], m);
+    tr.z = rig.z - ahead;
+    tr.scale = lerp(a[3], b[3], m);
+    ps.opacity = lerp(a[4], b[4], m) * (small ? 0.85 : 1);
+    tr.rx = lerp(a[5], b[5], m) + mouse.y * 0.12;
+
+    const speed = Math.abs(rig.velocity);
     if (!reduced) {
+      spin += dt * (0.12 + Math.min(speed, 120) * 0.004);
+      scatter += (clamp(speed / 90, 0, 1) - scatter) * (1 - Math.exp(-dt * 5));
+      stars.setWarp(Math.min(16, speed * 0.11));
       stars.tick(dt);
-      shapes.tick(dt, t);
     }
+    tr.ry = spin + mouse.x * 0.25;
+    ps.scatter = scatter;
+    ps.time = reduced ? 0 : t;
+
+    // Gold only while the knot (awards, section 3) is on screen.
+    ps.accent = clamp(1 - Math.abs(p - 3) * 1.4, 0, 1);
+    // Phones put text over the whole core, so no lines across it there.
+    ps.lineOpacity = small ? 0 : reduced ? 0.1 : 0.14 + scatter * 0.25;
+
+    // The cursor's force fades in while it moves and out when it rests.
+    mouse.active += ((mouse.moved ? 1 : 0) - mouse.active) * (1 - Math.exp(-dt * 6));
+    mouse.moved *= Math.exp(-dt * 2);
+    const tanHalf = Math.tan(Math.PI / 6);
+    ps.mouse[0] = camera.position.x + mouse.x * tanHalf * camera.aspect * ahead;
+    ps.mouse[1] = camera.position.y + mouse.y * tanHalf * ahead;
+    ps.mouse[2] = tr.z;
+    ps.mouseForce = reduced ? 0 : mouse.active;
+
+    // The cage belongs to the hero; it dissolves as the core first morphs.
+    Object.assign(cage.transform, { x: tr.x, y: tr.y, z: tr.z, rx: tr.rx, ry: -spin * 0.6 });
+    cage.opacity = 0.12 * clamp(1 - p * 1.8, 0, 1);
+
+    labels.update(t);
   });
+}
+
+/**
+ * Small monospace readouts pinned to the constellation's anchors — the
+ * instrument-panel feel. Pure decoration, hidden from assistive tech, and
+ * skipped on phones where there is no room for them.
+ */
+function createLabels(particles, small) {
+  const noop = { update() {} };
+  if (small) return noop;
+
+  const layer = document.createElement('div');
+  layer.className = 'scene-labels';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+
+  const shown = [0, 2, 5, 7, 10, 13];
+  const tags = shown.map((k) => {
+    const el = document.createElement('span');
+    el.className = 'scene-label';
+    layer.append(el);
+    return { k, el };
+  });
+
+  let lastText = 0;
+  return {
+    update(t) {
+      const P = particles.projection;
+      const V = particles.view;
+      if (!P || !V) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const refreshText = t - lastText > 0.25;
+      if (refreshText) lastText = t;
+
+      for (const { k, el } of tags) {
+        const x = particles.anchorWorld[k * 3];
+        const y = particles.anchorWorld[k * 3 + 1];
+        const z = particles.anchorWorld[k * 3 + 2];
+        // clip = P · V · world, done by hand for one point.
+        const vx = V[0] * x + V[4] * y + V[8] * z + V[12];
+        const vy = V[1] * x + V[5] * y + V[9] * z + V[13];
+        const vz = V[2] * x + V[6] * y + V[10] * z + V[14];
+        const cx = P[0] * vx + P[8] * vz;
+        const cy = P[5] * vy + P[9] * vz;
+        const cw = -vz;
+        if (cw <= 0.1) {
+          el.style.opacity = '0';
+          continue;
+        }
+        const sx = ((cx / cw) * 0.5 + 0.5) * w;
+        const sy = (1 - ((cy / cw) * 0.5 + 0.5)) * h;
+        const inside = sx > 8 && sx < w - 90 && sy > 70 && sy < h - 20;
+        el.style.opacity = inside ? String(particles.state.opacity * 0.85) : '0';
+        el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+        if (refreshText) {
+          el.textContent = `${String(k).padStart(2, '0')} ${x.toFixed(2)} ${y.toFixed(2)}`;
+        }
+      }
+    },
+  };
 }
