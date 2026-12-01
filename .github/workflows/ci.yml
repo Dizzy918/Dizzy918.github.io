@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
@@ -35,7 +36,7 @@ jobs:
   # at https://dizzy918.github.io. Pull requests are checked but not deployed.
   deploy:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -60,3 +61,20 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # A deploy can "succeed" and still serve the wrong thing: on 2026-12-01
+      # a leftover branch build replaced dist/ with the raw source, so the
+      # page loaded but every script 404'd. Check what visitors actually get.
+      - name: Smoke-test the live site
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          sleep 20
+          html=$(curl -fsS "${URL}?deploy=${GITHUB_SHA}")
+          if grep -q '/src/main.js' <<<"$html"; then
+            echo "::error::Live site is serving unbuilt source"; exit 1
+          fi
+          for a in $(grep -o '/assets/[^"]*' <<<"$html" | sort -u); do
+            curl -fsS -o /dev/null "${URL%/}$a" || { echo "::error::$a is missing"; exit 1; }
+          done
+          echo "Live site OK"
