@@ -113,7 +113,7 @@ rule()
 # --- awards ----------------------------------------------------------
 heading('Awards & certificates')
 entry(
-    'AmuseNet Hackathon 2.0 — first place',
+    'Amusnet Hackathon 2.0 — first place',
     'November 2026',
     'After the Shutter, a 3D butterfly-effect game built in 33 hours by a team of four '
     '(€5,000 first prize). I built the 3D world in Blender and fixed playtest issues in Unity.',
