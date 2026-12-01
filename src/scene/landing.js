@@ -12,14 +12,14 @@ import { bootScene } from './setup.js';
 // [x, y, distance ahead, scale, opacity, tilt]. Chosen so it frames the
 // text rather than sitting under it.
 const LAYOUT = [
-  [0, 0.2, 19, 1.25, 0.42, 0.1], //  hero        — a shell around the name
-  [-8.5, 0, 21, 0.95, 0.85, 0.2], // about       — left of the card
-  [7.5, -0.5, 28, 1.1, 0.35, 0.35], // projects  — glowing behind the grid
-  [0, 0.5, 26, 1.0, 0.45, 0.5], //   awards      — the knot, in gold
-  [0, 4.2, 22, 1.0, 0.8, 0.55], //   skills      — galaxy above the chips
-  [0, -4.6, 22, 1.05, 0.5, 0.32], // notes       — terrain under the cards
-  [9, 0, 21, 0.95, 0.85, 0.15], //   experience  — beside the timeline
-  [0, 6.2, 27, 0.9, 0.6, 0.3], //    contact     — a planet rising over the sign-off
+  [10.5, -0.5, 25, 1.35, 0.55, 0.1], // hero        — off to the right, framing the name
+  [-10.5, 0, 25, 1.0, 0.5, 0.2], //    about       — left of the card
+  [11, 1, 33, 1.2, 0.28, 0.35], //     projects    — far back behind the grid
+  [-10, 0.5, 30, 1.1, 0.4, 0.5], //    awards      — the knot, in gold
+  [0, 5.2, 27, 1.0, 0.55, 0.55], //    skills      — galaxy above the chips
+  [0, -6.8, 27, 1.1, 0.32, 0.32], //   notes       — terrain under the cards
+  [10.5, 0, 25, 1.0, 0.55, 0.15], //   experience  — beside the timeline
+  [0, 6.8, 31, 0.9, 0.5, 0.3], //      contact     — a planet rising over the sign-off
 ];
 
 const smooth = (e) => e * e * (3 - 2 * e);
@@ -81,14 +81,18 @@ if (boot) {
 
     const a = LAYOUT[i];
     const b = LAYOUT[i + 1];
-    const k = small ? 0.12 : 1;
+    // Wide screens push the core further out to the side; narrow ones bring
+    // it in so it stays on screen.
+    const k = small ? 0.12 : clamp(camera.aspect / 1.6, 0.7, 1.15);
     const ahead = lerp(a[2], b[2], m) + (small ? 4 : 0);
     const tr = ps.transform;
     tr.x = camera.position.x * 0.6 + lerp(a[0], b[0], m) * k;
     tr.y = camera.position.y * 0.6 + lerp(a[1], b[1], m);
     tr.z = rig.z - ahead;
     tr.scale = lerp(a[3], b[3], m);
-    ps.opacity = lerp(a[4], b[4], m) * (small ? 0.85 : 1);
+    ps.opacity = lerp(a[4], b[4], m) * (small ? 0.6 : 1);
+    // Focus just in front of the core: it reads as depth, not as a sticker.
+    ps.focus = ahead - 3;
     tr.rx = lerp(a[5], b[5], m) + mouse.y * 0.12;
 
     const speed = Math.abs(rig.velocity);

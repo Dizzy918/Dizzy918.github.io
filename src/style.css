@@ -2,7 +2,7 @@
   --bg: #0b0c0f;
   --text: #ededf0;
   --muted: #8f939e;
-  --card: rgba(255, 255, 255, 0.025);
+  --card: rgba(15, 16, 21, 0.62);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -255,7 +255,11 @@ h1 {
 
 /* ---- cards ---- */
 .card {
-  background: var(--card);
+  background-color: var(--card);
+  /* Frosted glass: whatever the scene is doing behind a card turns into a
+     soft glow instead of competing with the text on it. */
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 30px 34px;
@@ -293,7 +297,7 @@ h1 {
 }
 .project-card:hover {
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background-color: rgba(24, 25, 31, 0.72);
 }
 .project-card.featured {
   border-color: rgba(255, 255, 255, 0.14);
@@ -1377,6 +1381,13 @@ body::after {
 
 /* ---- responsive ---- */
 @media (max-width: 768px) {
+  /* Re-blurring a live canvas under every card is too much for a phone's
+     GPU; a more opaque card reads just as cleanly. */
+  .card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(15, 16, 21, 0.86);
+  }
   .nav {
     padding: 14px 20px;
     gap: 14px;
@@ -1540,4 +1551,338 @@ body::after {
   transition-property: background, border-color, color, opacity, translate, transform, visibility;
   transition-duration: 0.3s, 0.3s, 0.3s, 1s, 1s, 0.45s, 1s;
   transition-timing-function: var(--ease);
+}
+
+/* ---- giant outlined section words (deepest parallax layer) ---- */
+section[data-word] {
+  position: relative;
+  overflow-x: clip;
+}
+section[data-word]::before {
+  content: attr(data-word);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  transform: translate(-50%, calc(-50% + var(--py, 0px)));
+  font-size: clamp(5.5rem, 21vw, 19rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+@media print {
+  section[data-word]::before {
+    display: none;
+  }
+}
+
+/* ---- viewport frame ---- */
+.frame {
+  position: fixed;
+  inset: 12px;
+  z-index: 8;
+  pointer-events: none;
+  font-family: var(--mono);
+  color: rgba(159, 215, 255, 0.55);
+}
+.fc {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-style: solid;
+  border-width: 0;
+  transform: scale(0);
+  transition: transform 0.9s var(--ease) 0.2s;
+}
+.booted .fc {
+  transform: scale(1);
+}
+.fc.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  transform-origin: 0 0;
+}
+.fc.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform-origin: 100% 0;
+}
+.fc.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  transform-origin: 0 100%;
+}
+.fc.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+  transform-origin: 100% 100%;
+}
+/* Rulers: a row of ticks along the bottom and down the left edge. */
+.fe {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease) 0.6s;
+}
+.booted .fe {
+  opacity: 1;
+}
+.fe i {
+  display: block;
+  background: rgba(255, 255, 255, 0.14);
+}
+.fe.top {
+  left: 40px;
+  right: 40px;
+  bottom: 0;
+}
+.fe.top i {
+  width: 1px;
+  height: 4px;
+}
+.fe.top i:nth-child(4n + 1) {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.24);
+}
+.fe.left {
+  top: 80px;
+  bottom: 80px;
+  left: 0;
+  flex-direction: column;
+}
+.fe.left i {
+  height: 1px;
+  width: 4px;
+}
+.fe.left i:nth-child(4n + 1) {
+  width: 8px;
+  background: rgba(255, 255, 255, 0.24);
+}
+.fl {
+  position: absolute;
+  top: 50%;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease) 0.9s;
+}
+.booted .fl {
+  opacity: 1;
+}
+.fl.left {
+  left: 18px;
+  transform: translate(-50%, -50%) rotate(-90deg) translateY(50%);
+  transform-origin: center;
+}
+.fl.right {
+  right: 18px;
+  transform: translate(50%, -50%) rotate(90deg) translateY(50%);
+  transform-origin: center;
+}
+
+/* ---- corner brackets that draw in on cards ---- */
+.card.project-card,
+.card.award-card,
+.card.note-card,
+.gallery figure {
+  --bc: rgba(159, 215, 255, 0.8);
+  --bs: 0px;
+  background-image:
+    linear-gradient(var(--bc), var(--bc)), linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)), linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)), linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)), linear-gradient(var(--bc), var(--bc));
+  background-repeat: no-repeat;
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
+  background-size:
+    var(--bs) 1px,
+    1px var(--bs),
+    var(--bs) 1px,
+    1px var(--bs),
+    var(--bs) 1px,
+    1px var(--bs),
+    var(--bs) 1px,
+    1px var(--bs);
+  transition:
+    --bs 0.5s var(--ease),
+    border-color 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    transform 0.5s var(--ease),
+    opacity 1s var(--ease) var(--reveal-delay, 0s),
+    translate 1s var(--ease) var(--reveal-delay, 0s),
+    visibility 1s var(--reveal-delay, 0s);
+}
+@property --bs {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.card.project-card:hover,
+.card.award-card:hover,
+.card.note-card:hover,
+.gallery figure:hover {
+  --bs: 16px;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    inset: 8px;
+  }
+  .fe,
+  .fl {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc,
+  .fe,
+  .fl {
+    transition: none;
+  }
+}
+@media print {
+  .frame {
+    display: none;
+  }
+}
+
+/* ---- sound toggle ---- */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.sound-toggle:hover,
+.sound-toggle.on {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.sound-toggle .bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.sound-toggle .bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  transition: height 0.3s var(--ease);
+}
+.sound-toggle.on .bars i {
+  background: var(--ice);
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.sound-toggle.on .bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.sound-toggle.on .bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.sound-toggle.on .bars i:nth-child(4) {
+  animation-delay: -0.15s;
+}
+.sound-toggle.pending .bars i {
+  animation-play-state: paused;
+}
+@keyframes eq {
+  from {
+    height: 2px;
+  }
+  to {
+    height: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .sound-label {
+    display: none;
+  }
+  .sound-toggle {
+    padding: 6px 8px;
+    margin-left: 0;
+  }
+}
+
+/* ---- page wipe ---- */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ice);
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+.wipe.in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.5s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.wipe.cover {
+  clip-path: inset(0 0 0 0);
+}
+.wipe.out {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1) 0.05s;
+}
+.wipe span::before {
+  content: '> ';
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-toggle.on .bars i {
+    animation: none;
+    height: 8px;
+  }
+}
+@media print {
+  .wipe,
+  .sound-toggle {
+    display: none;
+  }
 }

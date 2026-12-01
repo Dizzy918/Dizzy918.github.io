@@ -52,6 +52,7 @@ export function createParticles(gl, { count, anchors = 16 }) {
     lineOpacity: 0.16,
     mouse: [0, 0, -1000],
     mouseForce: 0,
+    focus: 25,
     transform: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, scale: 1 },
   };
 
@@ -121,6 +122,7 @@ export function createParticles(gl, { count, anchors = 16 }) {
       gl.uniform1f(u.uScale, height * 0.5);
       gl.uniform3fv(u.uMouse, state.mouse);
       gl.uniform1f(u.uMouseForce, state.mouseForce);
+      gl.uniform1f(u.uFocus, state.focus);
       gl.uniform3fv(u.uColor, WHITE);
       gl.uniform3fv(u.uAccent, GOLD);
       gl.uniform1f(u.uAccentMix, state.accent);

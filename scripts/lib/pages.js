@@ -123,7 +123,7 @@ ${
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" data-word="About">
       <div class="container">
         <div class="card about-card reveal">
           <h2>About me</h2>
@@ -132,7 +132,7 @@ ${c.about.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" data-word="Work">
       <div class="container">
         <h2 class="reveal">Projects</h2>
         <div class="grid">
@@ -141,7 +141,7 @@ ${c.projects.map(projectCard).join('\n')}
       </div>
     </section>
 
-    <section id="awards">
+    <section id="awards" data-word="Awards">
       <div class="container">
         <h2 class="reveal">Awards &amp; certificates</h2>
         <p class="muted reveal">Prizes, programmes and the odd certificate.</p>
@@ -151,7 +151,7 @@ ${(c.awards ?? []).map(awardCard).join('\n')}
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" data-word="Stack">
       <div class="container skills-inner">
         <h2 class="reveal">Skills</h2>
         <p class="muted reveal">Tools I build with.</p>
@@ -161,7 +161,7 @@ ${c.skills.map((s, i) => `          <span class="chip reveal"${delay(i, 60)}>${e
       </div>
     </section>
 
-    <section id="notes">
+    <section id="notes" data-word="Notes">
       <div class="container">
         <h2 class="reveal">Notes</h2>
         <p class="muted reveal">Things I worked out the hard way.</p>
@@ -171,7 +171,7 @@ ${c.notes.map(noteCard).join('\n')}
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" data-word="Timeline">
       <div class="container">
         <h2 class="reveal">Experience</h2>
         <ol class="timeline">
@@ -188,7 +188,7 @@ ${c.timeline
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" data-word="Contact">
       <div class="container contact-inner">
         <h2 class="reveal">Get in touch</h2>
         <p class="lede reveal">Have an idea, a project, or just want to say hi?</p>

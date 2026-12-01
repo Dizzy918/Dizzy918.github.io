@@ -170,7 +170,7 @@ test('every page advertises the feed and the icon set', () => {
 
 test('awards render on the landing page with their numbers prerendered', () => {
   const index = byPath.get('index.html');
-  assert.ok(index.includes('<section id="awards">'));
+  assert.match(index, /<section id="awards"[ >]/);
   for (const a of content.awards) assert.ok(index.includes(esc(a.title)), `${a.title} missing`);
   // Count-up starts from zero in JS; the HTML must already hold the real value.
   for (const a of content.awards.filter((x) => x.stat)) {

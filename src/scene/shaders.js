@@ -91,6 +91,7 @@ export const PARTICLES_VS = `
   uniform float uScale;
   uniform vec3 uMouse;
   uniform float uMouseForce;
+  uniform float uFocus;
   varying float vDepth;
   varying float vAlpha;
   varying float vTint;
@@ -117,9 +118,11 @@ export const PARTICLES_VS = `
     vec4 mv = uView * world;
     gl_Position = uProjection * mv;
     float twinkle = 0.75 + 0.25 * sin(uTime * 2.3 + s * 90.0);
-    gl_PointSize = uSize * (0.55 + s * 0.9) * (uScale / max(-mv.z, 0.001));
+    // Depth of field: out-of-focus particles grow and fade into bokeh.
+    float blur = abs(-mv.z - uFocus);
+    gl_PointSize = uSize * (0.55 + s * 0.9) * (1.0 + blur * 0.09) * (uScale / max(-mv.z, 0.001));
     vDepth = -mv.z;
-    vAlpha = twinkle * (0.55 + 0.45 * (1.0 - burst * 0.5)) + f * 0.6;
+    vAlpha = (twinkle * (0.55 + 0.45 * (1.0 - burst * 0.5)) + f * 0.6) / (1.0 + blur * 0.22);
     vTint = fract(s * 7.31);
   }
 `;
