@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Radoslav Slavov — Notes</title>
-    <link>https://radoslav.dev/#notes</link>
+    <link>https://dizzy918.github.io/#notes</link>
     <description>Short technical write-ups by Radoslav Slavov.</description>
     <language>en</language>
-    <atom:link href="https://radoslav.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dizzy918.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Mon, 08 Jun 2026 00:00:00 +0000</lastBuildDate>
     <item>
       <title>The heuristic that lied</title>
-      <link>https://radoslav.dev/notes/a-star-at-sea.html</link>
-      <guid isPermaLink="true">https://radoslav.dev/notes/a-star-at-sea.html</guid>
+      <link>https://dizzy918.github.io/notes/a-star-at-sea.html</link>
+      <guid isPermaLink="true">https://dizzy918.github.io/notes/a-star-at-sea.html</guid>
       <pubDate>Mon, 08 Jun 2026 00:00:00 +0000</pubDate>
       <description>Ocean currents made my A* heuristic optimistic in the wrong direction, and my zone checks were hitting the database eight thousand times per route.</description>
     </item>
     <item>
       <title>Why Pulsa never sends your audio anywhere</title>
-      <link>https://radoslav.dev/notes/on-device-sound.html</link>
-      <guid isPermaLink="true">https://radoslav.dev/notes/on-device-sound.html</guid>
+      <link>https://dizzy918.github.io/notes/on-device-sound.html</link>
+      <guid isPermaLink="true">https://dizzy918.github.io/notes/on-device-sound.html</guid>
       <pubDate>Wed, 20 May 2026 00:00:00 +0000</pubDate>
       <description>An accessibility app that listens to your home all day has exactly one acceptable place to do the listening.</description>
     </item>
     <item>
       <title>The war with impedance</title>
-      <link>https://radoslav.dev/notes/video-over-a-laser.html</link>
-      <guid isPermaLink="true">https://radoslav.dev/notes/video-over-a-laser.html</guid>
+      <link>https://dizzy918.github.io/notes/video-over-a-laser.html</link>
+      <guid isPermaLink="true">https://dizzy918.github.io/notes/video-over-a-laser.html</guid>
       <pubDate>Sun, 12 Apr 2026 00:00:00 +0000</pubDate>
       <description>Getting analog video off a laser beam and into a computer took one resistor, and about two weeks of not knowing that.</description>
     </item>

@@ -1,4 +1,4 @@
-# radoslav.dev — portfolio
+# dizzy918.github.io — portfolio
 
 Personal portfolio of Radoslav Slavov. A minimal, scroll-driven 3D site: the camera glides through a sparse starfield past quiet wireframe forms as you move between sections.
 
@@ -42,9 +42,13 @@ Optional per-project fields:
 
 Awards live in `content.awards` (`kicker`, `title`, `body`, optional `stat`, `link`, and `highlight` for the animated border). The hero pill is `content.badge`.
 
+### Deployment
+
+Every push to `main` that passes CI is deployed to GitHub Pages at **https://dizzy918.github.io** by the `deploy` job in `.github/workflows/ci.yml`. Pull requests are checked, not deployed.
+
 ### Moving to another domain
 
-Change `content.site`. Every canonical URL, OG tag and sitemap entry is built from it.
+Change `content.site`, and for a custom domain on GitHub Pages also add it under _Settings → Pages → Custom domain_. Every canonical URL, OG tag and sitemap entry is built from it.
 
 ## Project screenshots
 

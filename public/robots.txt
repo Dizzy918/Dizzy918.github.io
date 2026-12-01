@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://radoslav.dev/sitemap.xml
+Sitemap: https://dizzy918.github.io/sitemap.xml

@@ -22,7 +22,7 @@ export const content = {
   tagline: 'Building apps that listen, learn, and feel alive.',
   // Every canonical/OG URL and the sitemap are built from this. Moving the
   // site to another domain is this one line.
-  site: 'https://radoslav.dev',
+  site: 'https://dizzy918.github.io',
   description:
     'Portfolio of Radoslav Slavov — software developer building apps that listen, learn, and feel alive.',
   ogDescription:
