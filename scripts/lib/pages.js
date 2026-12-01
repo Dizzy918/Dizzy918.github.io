@@ -6,6 +6,7 @@ import { document_, esc, join, nav } from './html.js';
 const LANDING_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#awards', label: 'Awards' },
   { href: '#skills', label: 'Skills' },
   { href: '#notes', label: 'Notes' },
   { href: '#experience', label: 'Experience' },
@@ -47,6 +48,44 @@ function projectCard(p, i) {
         </article>`;
 }
 
+/** A number that counts up when revealed. The final value is in the HTML, so
+ *  it reads correctly without JavaScript; ui.js animates from zero. */
+function stat(st) {
+  const shown = `${st.prefix ?? ''}${Number(st.value).toLocaleString('en-US')}`;
+  return `<span class="stat"><span class="stat-num" data-count="${esc(st.value)}" data-prefix="${esc(
+    st.prefix ?? ''
+  )}">${esc(shown)}</span><span class="stat-label">${esc(st.label)}</span></span>`;
+}
+
+/** Splits text into per-letter spans for the hero animation. Screen readers
+ *  get the whole word from aria-label; the letters are hidden from them. */
+function letters(text) {
+  let i = 0;
+  const words = text
+    .split(' ')
+    .map(
+      (w) =>
+        `<span class="word">${[...w]
+          .map((ch) => `<span class="ch" style="--i:${i++}">${esc(ch)}</span>`)
+          .join('')}</span>`
+    );
+  return words.join(' ');
+}
+
+function awardCard(a, i) {
+  return `        <article class="card award-card reveal${a.highlight ? ' highlight' : ''}"${delay(i, 120)}>
+          <p class="period">${esc(a.kicker)}</p>
+          <h3>${esc(a.title)}</h3>
+          <p class="muted">${esc(a.body)}</p>
+${a.stat ? `          <div class="stats">${stat(a.stat)}</div>\n` : ''}${
+    a.link
+      ? `          <div class="card-links">
+            <a class="plink" href="${esc(a.link.href)}">${esc(a.link.label)}</a>
+          </div>\n`
+      : ''
+  }        </article>`;
+}
+
 function noteCard(n, i) {
   return `        <article class="card note-card reveal"${delay(i, 120)}>
           <p class="period"><time datetime="${esc(n.date)}">${esc(n.dateLabel)}</time></p>
@@ -73,8 +112,12 @@ export function landing(c) {
   const main = `  <main id="main">
     <section id="hero">
       <div class="container hero-inner">
-        <p class="kicker reveal">${esc(c.role)}</p>
-        <h1 class="reveal">${esc(c.name)}</h1>
+${
+  c.badge
+    ? `        <a class="badge reveal" href="${esc(c.badge.href)}"><span class="badge-dot" aria-hidden="true"></span>${esc(c.badge.label)}</a>\n`
+    : ''
+}        <p class="kicker reveal">${esc(c.role)}</p>
+        <h1 class="split" aria-label="${esc(c.name)}"><span aria-hidden="true">${letters(c.name)}</span></h1>
         <p class="lede reveal">${esc(c.tagline)}</p>
         <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
       </div>
@@ -94,6 +137,16 @@ ${c.about.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
         <h2 class="reveal">Projects</h2>
         <div class="grid">
 ${c.projects.map(projectCard).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="container">
+        <h2 class="reveal">Awards &amp; certificates</h2>
+        <p class="muted reveal">Prizes, programmes and the odd certificate.</p>
+        <div class="grid awards-grid">
+${(c.awards ?? []).map(awardCard).join('\n')}
         </div>
       </div>
     </section>
@@ -224,7 +277,7 @@ ${p.retro.map((r) => `        <li>${esc(r)}</li>`).join('\n')}
       <div class="meta-row">
 ${metaChips}
       </div>
-    </header>
+${p.stats?.length ? `      <div class="stats">${p.stats.map(stat).join('')}</div>\n` : ''}    </header>
 
     <section class="card project-body reveal">
       <h2>Overview</h2>

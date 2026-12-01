@@ -167,3 +167,19 @@ test('every page advertises the feed and the icon set', () => {
     assert.ok(html.includes('/favicon.svg'), `${path} has no svg favicon`);
   }
 });
+
+test('awards render on the landing page with their numbers prerendered', () => {
+  const index = byPath.get('index.html');
+  assert.ok(index.includes('<section id="awards">'));
+  for (const a of content.awards) assert.ok(index.includes(esc(a.title)), `${a.title} missing`);
+  // Count-up starts from zero in JS; the HTML must already hold the real value.
+  for (const a of content.awards.filter((x) => x.stat)) {
+    const shown = `${a.stat.prefix ?? ''}${a.stat.value.toLocaleString('en-US')}`;
+    assert.ok(index.includes(`>${esc(shown)}</span>`), `${a.title} stat not prerendered`);
+  }
+});
+
+test('the hero name stays readable to assistive tech after splitting into letters', () => {
+  const index = byPath.get('index.html');
+  assert.match(index, new RegExp(`<h1 class="split" aria-label="${esc(content.name)}">`));
+});

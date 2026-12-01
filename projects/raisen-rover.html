@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>Raisen rover vision — Radoslav Slavov</title>
+  <meta name="description" content="Two weeks interning at Raisen: stereo camera, calibration and indoor occupancy mapping for an autonomous rover on an NVIDIA Jetson — and the fix that took the camera from 13.7 to 29.9 fps." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/projects/raisen-rover.html" />
+  <meta property="og:title" content="Raisen rover vision — Radoslav Slavov" />
+  <meta property="og:description" content="Two weeks interning at Raisen: stereo camera, calibration and indoor occupancy mapping for an autonomous rover on an NVIDIA Jetson — and the fix that took the camera from 13.7 to 29.9 fps." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://radoslav.dev/projects/raisen-rover.html" />
+  <meta property="og:image" content="https://radoslav.dev/og/raisen-rover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Raisen rover vision — project by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-project="raisen-rover">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>Raisen rover vision</h1>
+      <p class="lede">Teaching a rover to see in stereo — and making sure what runs on the robot is what is in the repo.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">Internship · Summer 2026</span>
+          <a class="meta-chip link" href="https://github.com/Dizzy918/raisen-rover" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>I spent a two-week internship at Raisen working on their autonomous rover, driven by an NVIDIA Jetson with an AR0234 stereo camera. I owned its eyes: stereo calibration from a printed checkerboard, the capture tooling, depth, visual SLAM through NVIDIA cuVSLAM, and an occupancy grid that turns depth into a map of where the rover can drive.</p>
+      <p>The camera could only be held by one process, so vSLAM, the occupancy grid and the live preview were each proven alone but could never run together. I merged them into a single pipeline that owns the camera once and fans frames out to every consumer, with a shared core for the sensor format, both calibrations and the frame hub.</p>
+      <p>Two fixes mattered most. The auto-exposure upper clamp doubled as a frame-rate ceiling — exposure is measured in sensor row-times, so the stock limit pinned frames at 72.9 ms. Capping it at the longest exposure that fits a 30 fps period took the stream from 13.7 to 29.9 fps. And after &quot;committed&quot; and &quot;running on the Jetson&quot; drifted apart twice, deployment became a script that md5-verifies both ends and refuses to report success on a mismatch.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>Stereo calibration of a 3840×1200 side-by-side AR0234 camera, inverted and eye-swapped</li>
+        <li>One-camera pipeline: vSLAM, occupancy grid, auto-exposure and preview in one process</li>
+        <li>Auto-exposure clamp fix: 13.7 → 29.9 fps, measured live</li>
+        <li>Enabled the right-eye debayer so stereo consumers could subscribe at all</li>
+        <li>md5-verified deploy script, because the robot silently ran stale code twice</li>
+        <li>24 offline checks against real captured frames — no Jetson needed to test</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Python</span>
+        <span class="chip visible">NVIDIA Jetson</span>
+        <span class="chip visible">OpenCV</span>
+        <span class="chip visible">NumPy</span>
+        <span class="chip visible">cuVSLAM</span>
+        <span class="chip visible">ROS 2</span>
+        <span class="chip visible">V4L2</span>
+      </div>
+    </section>
+
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/fitness-tracker.html">← FitnessTracker</a>
+      <a href="/projects/after-the-shutter.html">After the Shutter →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/project-page.js"></script>
+</body>
+</html>

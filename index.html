@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="canonical" href="https://radoslav.dev/" />
   <meta property="og:title" content="Radoslav Slavov — Portfolio" />
-  <meta property="og:description" content="Software developer building apps that listen, learn, and feel alive. Pulsa, LocalMind, LYME and more." />
+  <meta property="og:description" content="Software developer building apps that listen, learn, and feel alive. 1st place at AmuseNet Hackathon 2.0. After the Shutter, Pulsa, LocalMind, LYME and more." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://radoslav.dev/" />
   <meta property="og:image" content="https://radoslav.dev/og.png" />
@@ -49,6 +49,7 @@
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#awards">Awards</a>
       <a href="#skills">Skills</a>
       <a href="#notes">Notes</a>
       <a href="#experience">Experience</a>
@@ -58,8 +59,9 @@
   <main id="main">
     <section id="hero">
       <div class="container hero-inner">
+        <a class="badge reveal" href="#awards"><span class="badge-dot" aria-hidden="true"></span>1st place · AmuseNet Hackathon 2.0</a>
         <p class="kicker reveal">Software developer</p>
-        <h1 class="reveal">Radoslav Slavov</h1>
+        <h1 class="split" aria-label="Radoslav Slavov"><span aria-hidden="true"><span class="word"><span class="ch" style="--i:0">R</span><span class="ch" style="--i:1">a</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">s</span><span class="ch" style="--i:5">l</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">v</span></span> <span class="word"><span class="ch" style="--i:8">S</span><span class="ch" style="--i:9">l</span><span class="ch" style="--i:10">a</span><span class="ch" style="--i:11">v</span><span class="ch" style="--i:12">o</span><span class="ch" style="--i:13">v</span></span></span></h1>
         <p class="lede reveal">Building apps that listen, learn, and feel alive.</p>
         <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
       </div>
@@ -70,7 +72,7 @@
         <div class="card about-card reveal">
           <h2>About me</h2>
           <p>I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.</p>
-          <p>I study at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). This summer I interned at Engineer Access, building Python pipelines that ingest job postings straight from ATS providers, and spent a week in Stockholm on an Erasmus+ exchange — collecting stamps in my passport and bugs in my backlog.</p>
+          <p>I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover), joined Erasmus+ exchanges in Stockholm and Romania, and in November my team took first place at AmuseNet Hackathon 2.0 with After the Shutter, a 3D game we built in 33 hours.</p>
         </div>
       </div>
     </section>
@@ -79,43 +81,52 @@
       <div class="container">
         <h2 class="reveal">Projects</h2>
         <div class="grid">
-        <article class="card project-card reveal">
+        <article class="card project-card reveal featured">
+          <h3><a href="/projects/after-the-shutter.html">After the Shutter</a></h3>
+          <p class="muted">A 3D game about the butterfly effect, built in 33 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at AmuseNet Hackathon 2.0.</p>
+          <div class="tags"><span class="tag">Unity 6</span><span class="tag">Blender</span><span class="tag">Three.js</span><span class="tag">Game dev</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/after-the-shutter.html">Case study →</a>
+            <a class="plink" href="https://github.com/Dizzy918/After-the-Shutter" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:120ms">
           <h3><a href="/projects/localmind.html">LocalMind</a></h3>
           <p class="muted">A private, local-first AI assistant for macOS — chat, documents, vision and voice, with no cloud and no telemetry.</p>
           <div class="tags"><span class="tag">Swift 6</span><span class="tag">macOS</span><span class="tag">Local LLMs</span><span class="tag">RAG</span></div>
           <div class="card-links">
             <a class="plink" href="/projects/localmind.html">Case study →</a>
-            <span class="plink soon">Private repo</span>
+            <a class="plink" href="https://github.com/Dizzy918/LocalMind" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
-        <article class="card project-card reveal featured" style="--reveal-delay:120ms">
+        <article class="card project-card reveal featured" style="--reveal-delay:240ms">
           <h3><a href="/projects/pulsa.html">Pulsa</a></h3>
           <p class="muted">Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.</p>
           <div class="tags"><span class="tag">React Native</span><span class="tag">TensorFlow Lite</span><span class="tag">SwiftUI</span><span class="tag">On-device ML</span></div>
           <div class="card-links">
             <a class="plink" href="/projects/pulsa.html">Case study →</a>
-            <span class="plink soon">Private repo</span>
+            <a class="plink" href="https://github.com/Dizzy918/Pulsa" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
-        <article class="card project-card reveal" style="--reveal-delay:240ms">
+        <article class="card project-card reveal" style="--reveal-delay:360ms">
           <h3><a href="/projects/lyme.html">LYME</a></h3>
           <p class="muted">Live video transmitted over a laser beam — custom analog electronics end to end, capped with an AI security camera watching the feed.</p>
           <div class="tags"><span class="tag">Electronics</span><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">Raspberry Pi</span></div>
           <div class="card-links">
             <a class="plink" href="/projects/lyme.html">Case study →</a>
-            <span class="plink soon">Private repo</span>
+            <a class="plink" href="https://github.com/Dizzy918/LYME" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
-        <article class="card project-card reveal" style="--reveal-delay:360ms">
+        <article class="card project-card reveal" style="--reveal-delay:480ms">
           <h3><a href="/projects/clearwake-routing.html">ClearWake Routing</a></h3>
           <p class="muted">B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
           <div class="card-links">
             <a class="plink" href="/projects/clearwake-routing.html">Case study →</a>
-            <a class="plink" href="https://github.com/TUES-2026-PBL-11-klas/Bees_Project_2" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="plink" href="https://github.com/Dizzy918/ClearWake-Routing" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
-        <article class="card project-card reveal" style="--reveal-delay:480ms">
+        <article class="card project-card reveal" style="--reveal-delay:600ms">
           <h3><a href="/projects/bean-flames.html">Bean Flames website</a></h3>
           <p class="muted">Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge.</p>
           <div class="tags"><span class="tag">React 19</span><span class="tag">TanStack Start</span><span class="tag">Tailwind v4</span><span class="tag">Cloudflare</span></div>
@@ -124,6 +135,68 @@
             <a class="plink" href="https://beanflames.online" target="_blank" rel="noreferrer">Live ↗</a>
             <a class="plink" href="https://github.com/Dizzy918/bean-flames-bg" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:720ms">
+          <h3><a href="/projects/fitness-tracker.html">FitnessTracker</a></h3>
+          <p class="muted">A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics, tested by 800 tests.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">iOS + macOS</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/fitness-tracker.html">Case study →</a>
+            <a class="plink" href="https://github.com/Dizzy918/fitness-tracker" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="card project-card reveal" style="--reveal-delay:840ms">
+          <h3><a href="/projects/raisen-rover.html">Raisen rover vision</a></h3>
+          <p class="muted">Two weeks interning at Raisen: stereo camera, calibration and indoor occupancy mapping for an autonomous rover on an NVIDIA Jetson — and the fix that took the camera from 13.7 to 29.9 fps.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Jetson</span><span class="tag">Computer Vision</span><span class="tag">vSLAM</span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/raisen-rover.html">Case study →</a>
+            <a class="plink" href="https://github.com/Dizzy918/raisen-rover" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="container">
+        <h2 class="reveal">Awards &amp; certificates</h2>
+        <p class="muted reveal">Prizes, programmes and the odd certificate.</p>
+        <div class="grid awards-grid">
+        <article class="card award-card reveal highlight">
+          <p class="period">November 2026</p>
+          <h3>AmuseNet Hackathon 2.0 — first place</h3>
+          <p class="muted">Thirty-three hours on the theme &quot;the butterfly effect&quot;. Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.</p>
+          <div class="stats"><span class="stat"><span class="stat-num" data-count="5000" data-prefix="€">€5,000</span><span class="stat-label">first prize</span></span></div>
+          <div class="card-links">
+            <a class="plink" href="/projects/after-the-shutter.html">The game →</a>
+          </div>
+        </article>
+        <article class="card award-card reveal" style="--reveal-delay:120ms">
+          <p class="period">March 2026 · HackTUES 12</p>
+          <h3>HackTUES 12 — finalists</h3>
+          <p class="muted">With my team we sent live video across the room on a laser beam, through analog electronics we designed ourselves, and put an AI security camera on the far end. It took us to the finals.</p>
+          <div class="card-links">
+            <a class="plink" href="/projects/lyme.html">LYME →</a>
+          </div>
+        </article>
+        <article class="card award-card reveal" style="--reveal-delay:240ms">
+          <p class="period">September 2026 · Youthpass</p>
+          <h3>Beyond the Algorithm — Erasmus+ Youth Exchange</h3>
+          <p class="muted">Ten days in Izvoare, Romania, with young people from Romania, Bulgaria and Slovakia, exploring how AI shapes everyday life — workshops, simulations, media literacy. Working language: English.</p>
+        </article>
+        <article class="card award-card reveal" style="--reveal-delay:360ms">
+          <p class="period">2025 – 2026 · Certificate</p>
+          <h3>Teenovator — startup programme</h3>
+          <p class="muted">Completed the programme for fostering startup and entrepreneurial culture among students in Bulgaria. Bean Flames came out of it.</p>
+          <div class="card-links">
+            <a class="plink" href="/projects/bean-flames.html">Bean Flames →</a>
+          </div>
+        </article>
+        <article class="card award-card reveal" style="--reveal-delay:480ms">
+          <p class="period">October 2026 · EU DigComp</p>
+          <h3>Digital competences — Level 6, Advanced</h3>
+          <p class="muted">Advanced in all five areas of the EU Digital Competence Framework: information, communication, content creation, safety and problem solving. A self-assessment, not an exam.</p>
         </article>
         </div>
       </div>
@@ -141,14 +214,18 @@
           <span class="chip reveal" style="--reveal-delay:240ms">Python</span>
           <span class="chip reveal" style="--reveal-delay:300ms">FastAPI</span>
           <span class="chip reveal" style="--reveal-delay:360ms">Machine Learning</span>
-          <span class="chip reveal" style="--reveal-delay:420ms">Swift</span>
-          <span class="chip reveal" style="--reveal-delay:480ms">Kotlin</span>
-          <span class="chip reveal" style="--reveal-delay:540ms">C++</span>
-          <span class="chip reveal" style="--reveal-delay:600ms">MongoDB</span>
-          <span class="chip reveal" style="--reveal-delay:660ms">Docker</span>
-          <span class="chip reveal" style="--reveal-delay:720ms">Node.js</span>
-          <span class="chip reveal" style="--reveal-delay:780ms">WebGL</span>
-          <span class="chip reveal" style="--reveal-delay:840ms">Git &amp; CI</span>
+          <span class="chip reveal" style="--reveal-delay:420ms">Computer Vision</span>
+          <span class="chip reveal" style="--reveal-delay:480ms">Swift</span>
+          <span class="chip reveal" style="--reveal-delay:540ms">SwiftUI</span>
+          <span class="chip reveal" style="--reveal-delay:600ms">Kotlin</span>
+          <span class="chip reveal" style="--reveal-delay:660ms">C++</span>
+          <span class="chip reveal" style="--reveal-delay:720ms">Unity</span>
+          <span class="chip reveal" style="--reveal-delay:780ms">Blender</span>
+          <span class="chip reveal" style="--reveal-delay:840ms">MongoDB</span>
+          <span class="chip reveal" style="--reveal-delay:900ms">Docker</span>
+          <span class="chip reveal" style="--reveal-delay:960ms">Node.js</span>
+          <span class="chip reveal" style="--reveal-delay:1020ms">WebGL</span>
+          <span class="chip reveal" style="--reveal-delay:1080ms">Git &amp; CI</span>
         </div>
       </div>
     </section>
@@ -191,31 +268,51 @@
         <h2 class="reveal">Experience</h2>
         <ol class="timeline">
           <li class="reveal">
-            <span class="period">2026</span>
-            <h3>Pulsa — sound-to-vibration accessibility app</h3>
-            <p class="muted">Designing and building an on-device ML app with phone + smartwatch delivery, from prototype to product.</p>
+            <span class="period">November 2026</span>
+            <h3>AmuseNet Hackathon 2.0 — first place</h3>
+            <p class="muted">After the Shutter, a 3D butterfly-effect game built in 33 hours. I built the world in Blender and fixed what playtests found.</p>
           </li>
           <li class="reveal" style="--reveal-delay:100ms">
-            <span class="period">2026</span>
-            <h3>LocalMind, LYME &amp; ClearWake Routing</h3>
-            <p class="muted">A local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.</p>
+            <span class="period">September 2026</span>
+            <h3>Erasmus+ Youth Exchange — Izvoare, Romania</h3>
+            <p class="muted">“Beyond the Algorithm”: ten days on the impact of AI on everyday life, with participants from Romania, Bulgaria and Slovakia.</p>
           </li>
           <li class="reveal" style="--reveal-delay:200ms">
-            <span class="period">July 2026</span>
-            <h3>Erasmus+ exchange — Stockholm, Sweden</h3>
-            <p class="muted">A one-week student exchange in Stockholm (1–7 July).</p>
-          </li>
-          <li class="reveal" style="--reveal-delay:300ms">
             <span class="period">Summer 2026</span>
             <h3>Engineer Access — internship</h3>
             <p class="muted">A two-week internship building job-ingestion pipelines in Python — scraping public postings directly from ATS providers like Workday, no paid aggregators in the loop.</p>
           </li>
+          <li class="reveal" style="--reveal-delay:300ms">
+            <span class="period">Summer 2026</span>
+            <h3>Raisen — internship</h3>
+            <p class="muted">A two-week internship on Raisen’s autonomous rover: calibrated its stereo camera, merged vSLAM and occupancy mapping into one pipeline on the Jetson, and doubled the camera’s frame rate.</p>
+          </li>
           <li class="reveal" style="--reveal-delay:400ms">
-            <span class="period">2022 – 2027</span>
-            <h3>TUES — Technological School of Electronic Systems, Sofia</h3>
-            <p class="muted">Specialized software and hardware education; just finished 11th grade. LYME and ClearWake Routing were built here.</p>
+            <span class="period">July 2026</span>
+            <h3>Erasmus+ exchange — Stockholm, Sweden</h3>
+            <p class="muted">A one-week student exchange in Stockholm (1–7 July).</p>
           </li>
           <li class="reveal" style="--reveal-delay:500ms">
+            <span class="period">March 2026</span>
+            <h3>HackTUES 12 — finalists</h3>
+            <p class="muted">LYME: live video over a laser beam with an AI security camera on the receiving end, built with a team.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:600ms">
+            <span class="period">2025 – 2026</span>
+            <h3>Teenovator — startup programme</h3>
+            <p class="muted">A year-long programme on startups and entrepreneurship. Our team’s idea, Bean Flames, got a real website — mine.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:700ms">
+            <span class="period">2026</span>
+            <h3>Pulsa, LocalMind, LYME &amp; ClearWake Routing</h3>
+            <p class="muted">A sound-to-vibration accessibility app, a local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:800ms">
+            <span class="period">2022 – 2027</span>
+            <h3>TUES — Technological School of Electronic Systems, Sofia</h3>
+            <p class="muted">Specialized software and hardware education; now in 12th grade. My diploma project, RunSight, is a system for kinematic and telemetric running analysis. LYME and ClearWake Routing were built here.</p>
+          </li>
+          <li class="reveal" style="--reveal-delay:900ms">
             <span class="period">Grades 1 – 7</span>
             <h3>2nd School “Academician Emilian Stanev”, Sofia</h3>
             <p class="muted">Where it all started.</p>

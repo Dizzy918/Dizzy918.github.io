@@ -26,17 +26,67 @@ export const content = {
   description:
     'Portfolio of Radoslav Slavov — software developer building apps that listen, learn, and feel alive.',
   ogDescription:
-    'Software developer building apps that listen, learn, and feel alive. Pulsa, LocalMind, LYME and more.',
+    'Software developer building apps that listen, learn, and feel alive. 1st place at AmuseNet Hackathon 2.0. After the Shutter, Pulsa, LocalMind, LYME and more.',
   school: 'Technological School of Electronic Systems (TUES), Sofia',
   // Shown in the footer. Keep it true — it is a claim like any other.
   colophon: 'Hand-written WebGL, no framework',
 
   about: [
     "I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.",
-    'I study at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). This summer I interned at Engineer Access, building Python pipelines that ingest job postings straight from ATS providers, and spent a week in Stockholm on an Erasmus+ exchange — collecting stamps in my passport and bugs in my backlog.',
+    "I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover), joined Erasmus+ exchanges in Stockholm and Romania, and in November my team took first place at AmuseNet Hackathon 2.0 with After the Shutter, a 3D game we built in 33 hours.",
   ],
 
+  // The hero badge — one line, links to an anchor on the page.
+  badge: { label: '1st place · AmuseNet Hackathon 2.0', href: '#awards' },
+
   projects: [
+    {
+      slug: 'after-the-shutter',
+      title: 'After the Shutter',
+      featured: true,
+      year: '2026',
+      status: '1st place · AmuseNet Hackathon 2.0',
+      desc: 'A 3D game about the butterfly effect, built in 33 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at AmuseNet Hackathon 2.0.',
+      tags: ['Unity 6', 'Blender', 'Three.js', 'Game dev'],
+      repo: { url: 'https://github.com/Dizzy918/After-the-Shutter', private: false },
+      hero: 'Sixty seconds in 1926. One photograph. A hundred years of consequences.',
+      stats: [
+        { value: 33, label: 'hours' },
+        { value: 19, label: 'endings' },
+        { value: 5000, prefix: '€', label: 'first prize' },
+      ],
+      overview: [
+        'A time machine drops you onto a foggy Limehouse wharf on 7 May 1926, in the middle of the General Strike, for exactly sixty seconds. Untie a horse, feed a dog, slip a barge’s rope, bribe a paperboy. Then the press photographer’s flash goes off and you are pulled back to the same wharf today, changed by what you did: a gangster’s skyscraper, a workers’ gin distillery, a football pitch, a world without weekends.',
+        'We built it in 33 hours at AmuseNet Hackathon 2.0, on the theme "the butterfly effect", as a team of four, with me on 3D models. The first version ran in the browser on Three.js and cannon-es with twelve endings; we then ported it to Unity 6 (URP) for the final submission, which grew to nineteen endings, Windows, macOS and Linux builds, and full gamepad support. It took first place and the €5,000 first prize.',
+        'My part was the world itself. I modelled the set pieces in Blender — the 1926 dock crane whose hook hangs over the crate in front of the photographer, the Thames barge and its present-day floating garden on the same hull, the Marlowe Wharf flats with real windows, arches, balconies and a penthouse, plane trees, dray carts, a sausage barrow, museum cases, the photographer’s plate case with a hinged lid — and prepared the third-party models so they behaved in-engine: re-skinning the horse with its 28 animations, repainting a truck as a 1926 London lorry with separate wheels. Between models I fixed what playtests turned up: shaky walking on Macs, the camera clipping into walls, people gliding instead of walking.',
+      ],
+      highlights: [
+        'First place at AmuseNet Hackathon 2.0 — 33 hours, €5,000 first prize',
+        'Nineteen endings decided by cause and effect, including a secret one for changing five things in one run',
+        'Shipped twice in one weekend: a Three.js browser version, then a Unity 6 port for Windows, macOS and Linux',
+        'Team-made Blender models: the dock crane, the barge, the wharf buildings, carts, cases, bollards, rope and chain',
+        'Third-party models prepared for the engine — fixed skinning, metric scale, 2K textures, period repaints',
+        'Playtest fixes: steady 60 fps on 120 Hz Macs, camera kept out of walls, no gliding NPCs',
+        'Every run ends in the Evening Lantern — your photograph on tomorrow’s front page',
+      ],
+      stack: ['Unity 6 (URP)', 'C#', 'Blender', 'Three.js', 'cannon-es', 'Vite'],
+      media: [
+        {
+          src: '/media/after-the-shutter-photo.webp',
+          alt: 'A sepia in-game photograph: a crowd of dockers stands on a cobbled wharf at dusk, facing a man on a crate, with warehouses and a cathedral dome behind them',
+          caption: 'A photograph saved from the game — the ending where the docks never closed.',
+          width: 800,
+          height: 600,
+        },
+        {
+          src: '/media/after-the-shutter-title.webp',
+          alt: 'Painted title art: a time traveller in goggles and a long coat stands on a foggy Thames wharf at dusk beside a dock crane and an old plate camera on a tripod',
+          caption: 'Title art, generated by the team with Higgsfield.',
+          width: 1440,
+          height: 814,
+        },
+      ],
+    },
     {
       slug: 'localmind',
       title: 'LocalMind',
@@ -44,7 +94,7 @@ export const content = {
       status: 'In development',
       desc: 'A private, local-first AI assistant for macOS — chat, documents, vision and voice, with no cloud and no telemetry.',
       tags: ['Swift 6', 'macOS', 'Local LLMs', 'RAG'],
-      repo: { url: 'https://github.com/Dizzy918/LocalMind', private: true },
+      repo: { url: 'https://github.com/Dizzy918/LocalMind', private: false },
       hero: 'The private AI assistant that reads your documents and remembers your conversations — without a single byte leaving your Mac.',
       overview: [
         'Plenty of apps run AI models on a Mac. LocalMind is what goes on top of them: a native Swift 6 / SwiftUI assistant layer (no Electron) that connects to whatever backend you already have — Apple Intelligence, Ollama, LM Studio, or any OpenAI-compatible server — and auto-detects whichever is running. No account, no telemetry, no cloud fallback.',
@@ -78,7 +128,7 @@ export const content = {
       status: 'In development',
       desc: 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.',
       tags: ['React Native', 'TensorFlow Lite', 'SwiftUI', 'On-device ML'],
-      repo: { url: 'https://github.com/Dizzy918/Pulsa', private: true },
+      repo: { url: 'https://github.com/Dizzy918/Pulsa', private: false },
       hero: 'Alarms, doorbells, a crying baby, someone calling your name — Pulsa makes sure none of it goes unnoticed.',
       overview: [
         'Pulsa is a standalone Android + iOS app for deaf and hard-of-hearing users. It listens to ambient sound through the phone microphone, classifies it entirely on-device with YAMNet (a 521-class TensorFlow Lite model, with a rules-based DSP fallback on FFT heuristics), and translates what it hears into distinct vibration patterns on the wrist.',
@@ -113,17 +163,18 @@ export const content = {
       slug: 'lyme',
       title: 'LYME',
       year: '2026',
-      status: 'Completed · team project',
+      status: 'Finalist · HackTUES 12 · team project',
       desc: 'Live video transmitted over a laser beam — custom analog electronics end to end, capped with an AI security camera watching the feed.',
       tags: ['Electronics', 'Python', 'Computer Vision', 'Raspberry Pi'],
-      repo: { url: 'https://github.com/Dizzy918/LYME', private: true },
+      repo: { url: 'https://github.com/Dizzy918/LYME', private: false },
       hero: 'Composite video, flying through the air on a beam of light — then analyzed in real time by AI.',
       overview: [
-        'LYME (built with Daniel Yordanov and Viktor Hristov as Team EPSON) transmits live analog composite video (CVBS) through free air on a laser. A Raspberry Pi acts as the hardware DAC video source; a custom transmitter circuit — DC biasing, AC coupling, and an emitter-follower driver — modulates the laser with the video signal.',
+        'LYME (built with a team for HackTUES 12, where we made the finals) transmits live analog composite video (CVBS) through free air on a laser. A Raspberry Pi acts as the hardware DAC video source; a custom transmitter circuit — DC biasing, AC coupling, and an emitter-follower driver — modulates the laser with the video signal.',
         'On the receiving end, a reverse-biased photodiode feeds a transimpedance amplifier that reconstructs the signal, stabilized by a feedback loop. Getting the recovered video into a computer required winning "the war with impedance": a 75-ohm series terminator hack and careful sync-slicing calibration to make a cheap EasyCap USB capture card cooperate.',
         'On top of the optical link sits an AI security camera: MediaPipe detects people in the live feed in real time, Qwen2.5-VL adds contextual object recognition, and a configurable forbidden-zone intrusion guard raises alerts. It ships as a threaded Python service behind a Flask REST API, with a web UI, an on-frame HUD, snapshot persistence and push notifications over ntfy.sh — all packaged with Docker.',
       ],
       highlights: [
+        'Finalist at HackTUES 12',
         'Analog TX/RX electronics designed from first principles — bias, coupling, driver, TIA',
         'Raspberry Pi repurposed as a hardware composite-video DAC (an ESP32 proof-of-concept came first)',
         '75Ω series-terminator hack to tame a stubborn USB capture card',
@@ -161,7 +212,7 @@ export const content = {
       status: 'Completed · team project',
       desc: 'B2B maritime routing API — A* pathfinding over ocean graphs with dynamic no-go zones, ocean currents, and emission-aware strategies.',
       tags: ['Python', 'FastAPI', 'MongoDB', 'Docker'],
-      repo: { url: 'https://github.com/TUES-2026-PBL-11-klas/Bees_Project_2', private: false },
+      repo: { url: 'https://github.com/Dizzy918/ClearWake-Routing', private: false },
       hero: 'Optimal sea routes, computed in parallel — around closed zones, with the current, and with fewer emissions.',
       overview: [
         'ClearWake Routing is an API-first platform for logistics companies and cargo fleet operators: an engine that computes optimal maritime routes, riding favorable ocean currents and dynamically avoiding protected ecological zones and other restricted areas.',
@@ -231,6 +282,55 @@ export const content = {
         },
       ],
     },
+    {
+      slug: 'fitness-tracker',
+      title: 'FitnessTracker',
+      year: '2026',
+      status: 'Personal project',
+      desc: 'A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics, tested by 800 tests.',
+      tags: ['Swift', 'SwiftUI', 'SwiftData', 'iOS + macOS'],
+      repo: { url: 'https://github.com/Dizzy918/fitness-tracker', private: false },
+      hero: 'The watch records. This app remembers, and does the maths.',
+      overview: [
+        'FitnessTracker is a native SwiftUI + SwiftData app for iOS and macOS built around one workflow: a Suunto watch records, the FIT file lands on the Mac, and the app stores and analyses it. No live GPS tracking, no accounts, no backend — drop a file or a whole folder onto the window, or point it at the folder your watch app exports to and new workouts import themselves.',
+        'Imports are idempotent by design: FIT files dedupe on a content hash, so the same ride exported twice under different names is one workout, and re-scanning a folder of a hundred files imports nothing. Strava (own-app OAuth with rotating refresh tokens) and intervals.icu sync pull activities and backfill per-second streams inside the rate limits.',
+        'On top sits the analysis: training load on one stress scale across every sport with fitness, fatigue and form curves; Normalized Power, Intensity Factor and TSS for rides; SWOLF for swims; Riegel race predictions; best efforts from 1 km to the marathon; a readiness score from HRV, resting heart rate and sleep; and a tap-to-build route planner with GPX export. Every formula is pinned by tests against the identity it claims — one hour at FTP is TSS 100.',
+      ],
+      highlights: [
+        'FIT import with content-hash dedupe, drag-and-drop folders and a watched-folder auto-import',
+        'Strava and intervals.icu sync with per-second stream backfill inside the rate limits',
+        'Training load, fitness / fatigue / form, NP / IF / TSS, SWOLF and Riegel race predictions',
+        'Readiness from HRV, resting HR and sleep, plus HealthKit import and workout write-back on iOS',
+        'Route planner with path snapping, elevation profiles and GPX import / export',
+        'Localised into 50 languages, light and dark, metric and imperial',
+        '800 tests, including one regression test per bug found in a September 2026 audit',
+      ],
+      stack: ['Swift', 'SwiftUI', 'SwiftData', 'Swift Charts', 'HealthKit', 'XcodeGen'],
+    },
+    {
+      slug: 'raisen-rover',
+      title: 'Raisen rover vision',
+      year: '2026',
+      status: 'Internship · Summer 2026',
+      desc: 'Two weeks interning at Raisen: stereo camera, calibration and indoor occupancy mapping for an autonomous rover on an NVIDIA Jetson — and the fix that took the camera from 13.7 to 29.9 fps.',
+      tags: ['Python', 'Jetson', 'Computer Vision', 'vSLAM'],
+      repo: { url: 'https://github.com/Dizzy918/raisen-rover', private: false },
+      hero: 'Teaching a rover to see in stereo — and making sure what runs on the robot is what is in the repo.',
+      overview: [
+        'I spent a two-week internship at Raisen working on their autonomous rover, driven by an NVIDIA Jetson with an AR0234 stereo camera. I owned its eyes: stereo calibration from a printed checkerboard, the capture tooling, depth, visual SLAM through NVIDIA cuVSLAM, and an occupancy grid that turns depth into a map of where the rover can drive.',
+        'The camera could only be held by one process, so vSLAM, the occupancy grid and the live preview were each proven alone but could never run together. I merged them into a single pipeline that owns the camera once and fans frames out to every consumer, with a shared core for the sensor format, both calibrations and the frame hub.',
+        'Two fixes mattered most. The auto-exposure upper clamp doubled as a frame-rate ceiling — exposure is measured in sensor row-times, so the stock limit pinned frames at 72.9 ms. Capping it at the longest exposure that fits a 30 fps period took the stream from 13.7 to 29.9 fps. And after "committed" and "running on the Jetson" drifted apart twice, deployment became a script that md5-verifies both ends and refuses to report success on a mismatch.',
+      ],
+      highlights: [
+        'Stereo calibration of a 3840×1200 side-by-side AR0234 camera, inverted and eye-swapped',
+        'One-camera pipeline: vSLAM, occupancy grid, auto-exposure and preview in one process',
+        'Auto-exposure clamp fix: 13.7 → 29.9 fps, measured live',
+        'Enabled the right-eye debayer so stereo consumers could subscribe at all',
+        'md5-verified deploy script, because the robot silently ran stale code twice',
+        '24 offline checks against real captured frames — no Jetson needed to test',
+      ],
+      stack: ['Python', 'NVIDIA Jetson', 'OpenCV', 'NumPy', 'cuVSLAM', 'ROS 2', 'V4L2'],
+    },
   ],
 
   // Shown as chips in the skills section — keep labels short.
@@ -242,9 +342,13 @@ export const content = {
     'Python',
     'FastAPI',
     'Machine Learning',
+    'Computer Vision',
     'Swift',
+    'SwiftUI',
     'Kotlin',
     'C++',
+    'Unity',
+    'Blender',
     'MongoDB',
     'Docker',
     'Node.js',
@@ -252,21 +356,51 @@ export const content = {
     'Git & CI',
   ],
 
+  // Awards and certificates. `stat` renders a counting number; `link`
+  // points at a page on the site. `highlight` gets the animated border.
+  awards: [
+    {
+      highlight: true,
+      kicker: 'November 2026',
+      title: 'AmuseNet Hackathon 2.0 — first place',
+      body: 'Thirty-three hours on the theme "the butterfly effect". Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.',
+      stat: { value: 5000, prefix: '€', label: 'first prize' },
+      link: { href: '/projects/after-the-shutter.html', label: 'The game →' },
+    },
+    {
+      kicker: 'March 2026 · HackTUES 12',
+      title: 'HackTUES 12 — finalists',
+      body: 'With my team we sent live video across the room on a laser beam, through analog electronics we designed ourselves, and put an AI security camera on the far end. It took us to the finals.',
+      link: { href: '/projects/lyme.html', label: 'LYME →' },
+    },
+    {
+      kicker: 'September 2026 · Youthpass',
+      title: 'Beyond the Algorithm — Erasmus+ Youth Exchange',
+      body: 'Ten days in Izvoare, Romania, with young people from Romania, Bulgaria and Slovakia, exploring how AI shapes everyday life — workshops, simulations, media literacy. Working language: English.',
+    },
+    {
+      kicker: '2025 – 2026 · Certificate',
+      title: 'Teenovator — startup programme',
+      body: 'Completed the programme for fostering startup and entrepreneurial culture among students in Bulgaria. Bean Flames came out of it.',
+      link: { href: '/projects/bean-flames.html', label: 'Bean Flames →' },
+    },
+    {
+      kicker: 'October 2026 · EU DigComp',
+      title: 'Digital competences — Level 6, Advanced',
+      body: 'Advanced in all five areas of the EU Digital Competence Framework: information, communication, content creation, safety and problem solving. A self-assessment, not an exam.',
+    },
+  ],
+
   timeline: [
     {
-      period: '2026',
-      title: 'Pulsa — sound-to-vibration accessibility app',
-      body: 'Designing and building an on-device ML app with phone + smartwatch delivery, from prototype to product.',
+      period: 'November 2026',
+      title: 'AmuseNet Hackathon 2.0 — first place',
+      body: 'After the Shutter, a 3D butterfly-effect game built in 33 hours. I built the world in Blender and fixed what playtests found.',
     },
     {
-      period: '2026',
-      title: 'LocalMind, LYME & ClearWake Routing',
-      body: 'A local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.',
-    },
-    {
-      period: 'July 2026',
-      title: 'Erasmus+ exchange — Stockholm, Sweden',
-      body: 'A one-week student exchange in Stockholm (1–7 July).',
+      period: 'September 2026',
+      title: 'Erasmus+ Youth Exchange — Izvoare, Romania',
+      body: '“Beyond the Algorithm”: ten days on the impact of AI on everyday life, with participants from Romania, Bulgaria and Slovakia.',
     },
     {
       period: 'Summer 2026',
@@ -274,9 +408,34 @@ export const content = {
       body: 'A two-week internship building job-ingestion pipelines in Python — scraping public postings directly from ATS providers like Workday, no paid aggregators in the loop.',
     },
     {
+      period: 'Summer 2026',
+      title: 'Raisen — internship',
+      body: 'A two-week internship on Raisen’s autonomous rover: calibrated its stereo camera, merged vSLAM and occupancy mapping into one pipeline on the Jetson, and doubled the camera’s frame rate.',
+    },
+    {
+      period: 'July 2026',
+      title: 'Erasmus+ exchange — Stockholm, Sweden',
+      body: 'A one-week student exchange in Stockholm (1–7 July).',
+    },
+    {
+      period: 'March 2026',
+      title: 'HackTUES 12 — finalists',
+      body: 'LYME: live video over a laser beam with an AI security camera on the receiving end, built with a team.',
+    },
+    {
+      period: '2025 – 2026',
+      title: 'Teenovator — startup programme',
+      body: 'A year-long programme on startups and entrepreneurship. Our team’s idea, Bean Flames, got a real website — mine.',
+    },
+    {
+      period: '2026',
+      title: 'Pulsa, LocalMind, LYME & ClearWake Routing',
+      body: 'A sound-to-vibration accessibility app, a local-first macOS AI assistant, laser-carried live video with an AI security camera, and a maritime route-optimization API.',
+    },
+    {
       period: '2022 – 2027',
       title: 'TUES — Technological School of Electronic Systems, Sofia',
-      body: 'Specialized software and hardware education; just finished 11th grade. LYME and ClearWake Routing were built here.',
+      body: 'Specialized software and hardware education; now in 12th grade. My diploma project, RunSight, is a system for kinematic and telemetric running analysis. LYME and ClearWake Routing were built here.',
     },
     {
       period: 'Grades 1 – 7',

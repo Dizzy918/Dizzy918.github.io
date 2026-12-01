@@ -42,14 +42,14 @@
       <p class="lede">Composite video, flying through the air on a beam of light — then analyzed in real time by AI.</p>
       <div class="meta-row">
           <span class="meta-chip">2026</span>
-          <span class="meta-chip">Completed · team project</span>
-          <span class="meta-chip">Private repo</span>
+          <span class="meta-chip">Finalist · HackTUES 12 · team project</span>
+          <a class="meta-chip link" href="https://github.com/Dizzy918/LYME" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </header>
 
     <section class="card project-body reveal">
       <h2>Overview</h2>
-      <p>LYME (built with Daniel Yordanov and Viktor Hristov as Team EPSON) transmits live analog composite video (CVBS) through free air on a laser. A Raspberry Pi acts as the hardware DAC video source; a custom transmitter circuit — DC biasing, AC coupling, and an emitter-follower driver — modulates the laser with the video signal.</p>
+      <p>LYME (built with a team for HackTUES 12, where we made the finals) transmits live analog composite video (CVBS) through free air on a laser. A Raspberry Pi acts as the hardware DAC video source; a custom transmitter circuit — DC biasing, AC coupling, and an emitter-follower driver — modulates the laser with the video signal.</p>
       <p>On the receiving end, a reverse-biased photodiode feeds a transimpedance amplifier that reconstructs the signal, stabilized by a feedback loop. Getting the recovered video into a computer required winning &quot;the war with impedance&quot;: a 75-ohm series terminator hack and careful sync-slicing calibration to make a cheap EasyCap USB capture card cooperate.</p>
       <p>On top of the optical link sits an AI security camera: MediaPipe detects people in the live feed in real time, Qwen2.5-VL adds contextual object recognition, and a configurable forbidden-zone intrusion guard raises alerts. It ships as a threaded Python service behind a Flask REST API, with a web UI, an on-frame HUD, snapshot persistence and push notifications over ntfy.sh — all packaged with Docker.</p>
     </section>
@@ -57,6 +57,7 @@
     <section class="card reveal">
       <h2>Highlights</h2>
       <ul class="highlights">
+        <li>Finalist at HackTUES 12</li>
         <li>Analog TX/RX electronics designed from first principles — bias, coupling, driver, TIA</li>
         <li>Raspberry Pi repurposed as a hardware composite-video DAC (an ESP32 proof-of-concept came first)</li>
         <li>75Ω series-terminator hack to tame a stubborn USB capture card</li>

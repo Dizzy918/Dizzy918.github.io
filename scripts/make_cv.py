@@ -25,7 +25,7 @@ pdf.add_font('Inter', 'B', str(inter_ttf(600)))
 FULL = pdf.w - pdf.l_margin - pdf.r_margin
 
 
-def rule(gap_before=2.2, gap_after=3.2):
+def rule(gap_before=1.4, gap_after=2.6):
     pdf.ln(gap_before)
     pdf.set_draw_color(*RULE)
     pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
@@ -50,8 +50,8 @@ def entry(title, meta, body):
     pdf.cell(0, 5.2, f'  ·  {meta}', new_x='LMARGIN', new_y='NEXT')
     pdf.set_font('Inter', '', 9.5)
     pdf.set_text_color(*INK)
-    pdf.multi_cell(FULL, 4.6, body)
-    pdf.ln(2.4)
+    pdf.multi_cell(FULL, 4.3, body)
+    pdf.ln(1.6)
 
 
 # --- header ----------------------------------------------------------
@@ -82,7 +82,8 @@ entry(
     'TUES — Technological School of Electronic Systems, Sofia',
     '2022 – 2027 (expected)',
     'Specialized secondary education in software and hardware engineering, '
-    'attached to the Technical University of Sofia.',
+    'attached to the Technical University of Sofia. Now in 12th grade; diploma project: '
+    'RunSight, kinematic and telemetric running analysis.',
 )
 
 rule()
@@ -97,9 +98,31 @@ entry(
     'aggregators in the loop.',
 )
 entry(
-    'Erasmus+ exchange — Stockholm, Sweden',
-    'July 2026',
-    'One-week international student exchange programme.',
+    'Raisen — robotics intern',
+    'Summer 2026',
+    'Two weeks on an autonomous rover: stereo vision, cuVSLAM and mapping on a Jetson; 13.7 to 29.9 fps.',
+)
+entry(
+    'Erasmus+ — Stockholm, Sweden and Izvoare, Romania',
+    'July and September 2026',
+    'A week-long student exchange, then "Beyond the Algorithm", ten days on AI in everyday life.',
+)
+
+rule()
+
+# --- awards ----------------------------------------------------------
+heading('Awards & certificates')
+entry(
+    'AmuseNet Hackathon 2.0 — first place',
+    'November 2026',
+    'After the Shutter, a 3D butterfly-effect game built in 33 hours by a team of four '
+    '(€5,000 first prize). I built the 3D world in Blender and fixed playtest issues in Unity.',
+)
+
+entry(
+    'HackTUES 12 — finalists',
+    'March 2026',
+    'LYME: live analog video over a laser beam with an AI security camera on the feed.',
 )
 
 rule()
@@ -107,10 +130,12 @@ rule()
 # --- projects --------------------------------------------------------
 heading('Projects')
 summaries = {
+    'after-the-shutter': 'Hackathon-winning 3D game (Unity 6, first built in Three.js): sixty '
+                         'seconds on a 1926 London wharf, nineteen endings. My part: the Blender '
+                         'models and engine-ready third-party assets.',
     'pulsa': 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users: '
-             'on-device ML (TensorFlow Lite / YAMNet, 521 classes) classifies ambient sound; '
-             'a native Apple Watch app (SwiftUI) and notification mirroring deliver eight '
-             'distinct wrist patterns to any band.',
+             'on-device ML (TensorFlow Lite / YAMNet) classifies ambient sound; an Apple Watch '
+             'app and notification mirroring deliver eight distinct wrist patterns.',
     'localmind': 'Private, local-first AI assistant for macOS (Swift 6): local RAG with '
                  'citations, auto-detected backends (Ollama, LM Studio, Apple Intelligence), '
                  'vision and voice — no cloud, no telemetry.',
@@ -120,15 +145,21 @@ summaries = {
     'clearwake-routing': 'B2B maritime routing API: A* pathfinding over ocean waypoint graphs, '
                          'dynamic GeoJSON no-go zones via MongoDB geospatial queries, FastAPI, '
                          'Docker, CI/CD, 195 tests.',
-    'bean-flames': 'Production marketing site for a coffee-grounds-to-heating-pellets startup '
-                   '(beanflames.online) — React 19, TanStack Start, Tailwind v4, fully '
-                   'prerendered on Cloudflare Workers.',
+    'fitness-tracker': 'Training database for iOS and macOS (SwiftUI, SwiftData): FIT import, '
+                       'Strava and intervals.icu sync, training-load analytics, 800 tests.',
+    'bean-flames': 'Marketing site for a Teenovator-programme startup turning coffee grounds into '
+                   'heating pellets (beanflames.online): React 19, TanStack Start, Cloudflare Workers.',
 }
-order = ['pulsa', 'localmind', 'lyme', 'clearwake-routing', 'bean-flames']
+order = ['after-the-shutter', 'pulsa', 'localmind', 'lyme', 'clearwake-routing', 'bean-flames']
 by_slug = {p['slug']: p for p in content['projects']}
 for slug in order:
     p = by_slug[slug]
-    entry(p['title'], f"{p['year']} · {p['status'].lower()}", summaries[slug])
+    # Statuses are lowercased for the meta line, which would mangle a proper
+    # noun like the hackathon's name.
+    status = {'after-the-shutter': 'hackathon winner', 'lyme': 'HackTUES 12 finalist'}.get(
+        slug, p['status'].lower()
+    )
+    entry(p['title'], f"{p['year']} · {status}", summaries[slug])
 
 rule()
 

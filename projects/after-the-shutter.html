@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>After the Shutter — Radoslav Slavov</title>
+  <meta name="description" content="A 3D game about the butterfly effect, built in 33 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at AmuseNet Hackathon 2.0." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/projects/after-the-shutter.html" />
+  <meta property="og:title" content="After the Shutter — Radoslav Slavov" />
+  <meta property="og:description" content="A 3D game about the butterfly effect, built in 33 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at AmuseNet Hackathon 2.0." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://radoslav.dev/projects/after-the-shutter.html" />
+  <meta property="og:image" content="https://radoslav.dev/og/after-the-shutter.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="After the Shutter — project by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-project="after-the-shutter">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>After the Shutter</h1>
+      <p class="lede">Sixty seconds in 1926. One photograph. A hundred years of consequences.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">1st place · AmuseNet Hackathon 2.0</span>
+          <a class="meta-chip link" href="https://github.com/Dizzy918/After-the-Shutter" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+      <div class="stats"><span class="stat"><span class="stat-num" data-count="33" data-prefix="">33</span><span class="stat-label">hours</span></span><span class="stat"><span class="stat-num" data-count="19" data-prefix="">19</span><span class="stat-label">endings</span></span><span class="stat"><span class="stat-num" data-count="5000" data-prefix="€">€5,000</span><span class="stat-label">first prize</span></span></div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>A time machine drops you onto a foggy Limehouse wharf on 7 May 1926, in the middle of the General Strike, for exactly sixty seconds. Untie a horse, feed a dog, slip a barge’s rope, bribe a paperboy. Then the press photographer’s flash goes off and you are pulled back to the same wharf today, changed by what you did: a gangster’s skyscraper, a workers’ gin distillery, a football pitch, a world without weekends.</p>
+      <p>We built it in 33 hours at AmuseNet Hackathon 2.0, on the theme &quot;the butterfly effect&quot;, as a team of four, with me on 3D models. The first version ran in the browser on Three.js and cannon-es with twelve endings; we then ported it to Unity 6 (URP) for the final submission, which grew to nineteen endings, Windows, macOS and Linux builds, and full gamepad support. It took first place and the €5,000 first prize.</p>
+      <p>My part was the world itself. I modelled the set pieces in Blender — the 1926 dock crane whose hook hangs over the crate in front of the photographer, the Thames barge and its present-day floating garden on the same hull, the Marlowe Wharf flats with real windows, arches, balconies and a penthouse, plane trees, dray carts, a sausage barrow, museum cases, the photographer’s plate case with a hinged lid — and prepared the third-party models so they behaved in-engine: re-skinning the horse with its 28 animations, repainting a truck as a 1926 London lorry with separate wheels. Between models I fixed what playtests turned up: shaky walking on Macs, the camera clipping into walls, people gliding instead of walking.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>First place at AmuseNet Hackathon 2.0 — 33 hours, €5,000 first prize</li>
+        <li>Nineteen endings decided by cause and effect, including a secret one for changing five things in one run</li>
+        <li>Shipped twice in one weekend: a Three.js browser version, then a Unity 6 port for Windows, macOS and Linux</li>
+        <li>Team-made Blender models: the dock crane, the barge, the wharf buildings, carts, cases, bollards, rope and chain</li>
+        <li>Third-party models prepared for the engine — fixed skinning, metric scale, 2K textures, period repaints</li>
+        <li>Playtest fixes: steady 60 fps on 120 Hz Macs, camera kept out of walls, no gliding NPCs</li>
+        <li>Every run ends in the Evening Lantern — your photograph on tomorrow’s front page</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Unity 6 (URP)</span>
+        <span class="chip visible">C#</span>
+        <span class="chip visible">Blender</span>
+        <span class="chip visible">Three.js</span>
+        <span class="chip visible">cannon-es</span>
+        <span class="chip visible">Vite</span>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>In action</h2>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="shot" aria-label="Enlarge: A sepia in-game photograph: a crowd of dockers stands on a cobbled wharf at dusk, facing a man on a crate, with warehouses and a cathedral dome behind them">
+            <img src="/media/after-the-shutter-photo.webp" alt="A sepia in-game photograph: a crowd of dockers stands on a cobbled wharf at dusk, facing a man on a crate, with warehouses and a cathedral dome behind them" loading="lazy" decoding="async" width="800" height="600" />
+          </button>
+          <figcaption>A photograph saved from the game — the ending where the docks never closed.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="shot" aria-label="Enlarge: Painted title art: a time traveller in goggles and a long coat stands on a foggy Thames wharf at dusk beside a dock crane and an old plate camera on a tripod">
+            <img src="/media/after-the-shutter-title.webp" alt="Painted title art: a time traveller in goggles and a long coat stands on a foggy Thames wharf at dusk beside a dock crane and an old plate camera on a tripod" loading="lazy" decoding="async" width="1440" height="814" />
+          </button>
+          <figcaption>Title art, generated by the team with Higgsfield.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/raisen-rover.html">← Raisen rover vision</a>
+      <a href="/projects/localmind.html">LocalMind →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/project-page.js"></script>
+</body>
+</html>

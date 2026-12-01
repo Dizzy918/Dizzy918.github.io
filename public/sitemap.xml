@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://radoslav.dev/</loc></url>
+  <url><loc>https://radoslav.dev/projects/after-the-shutter.html</loc></url>
   <url><loc>https://radoslav.dev/projects/localmind.html</loc></url>
   <url><loc>https://radoslav.dev/projects/pulsa.html</loc></url>
   <url><loc>https://radoslav.dev/projects/lyme.html</loc></url>
   <url><loc>https://radoslav.dev/projects/clearwake-routing.html</loc></url>
   <url><loc>https://radoslav.dev/projects/bean-flames.html</loc></url>
+  <url><loc>https://radoslav.dev/projects/fitness-tracker.html</loc></url>
+  <url><loc>https://radoslav.dev/projects/raisen-rover.html</loc></url>
   <url><loc>https://radoslav.dev/notes/video-over-a-laser.html</loc></url>
   <url><loc>https://radoslav.dev/notes/on-device-sound.html</loc></url>
   <url><loc>https://radoslav.dev/notes/a-star-at-sea.html</loc></url>

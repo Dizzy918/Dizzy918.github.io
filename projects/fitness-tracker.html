@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>FitnessTracker — Radoslav Slavov</title>
+  <meta name="description" content="A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics, tested by 800 tests." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://radoslav.dev/projects/fitness-tracker.html" />
+  <meta property="og:title" content="FitnessTracker — Radoslav Slavov" />
+  <meta property="og:description" content="A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics, tested by 800 tests." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://radoslav.dev/projects/fitness-tracker.html" />
+  <meta property="og:image" content="https://radoslav.dev/og/fitness-tracker.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FitnessTracker — project by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-project="fitness-tracker">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#projects">← All projects</a>
+
+    <header class="project-hero reveal">
+      <h1>FitnessTracker</h1>
+      <p class="lede">The watch records. This app remembers, and does the maths.</p>
+      <div class="meta-row">
+          <span class="meta-chip">2026</span>
+          <span class="meta-chip">Personal project</span>
+          <a class="meta-chip link" href="https://github.com/Dizzy918/fitness-tracker" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="card project-body reveal">
+      <h2>Overview</h2>
+      <p>FitnessTracker is a native SwiftUI + SwiftData app for iOS and macOS built around one workflow: a Suunto watch records, the FIT file lands on the Mac, and the app stores and analyses it. No live GPS tracking, no accounts, no backend — drop a file or a whole folder onto the window, or point it at the folder your watch app exports to and new workouts import themselves.</p>
+      <p>Imports are idempotent by design: FIT files dedupe on a content hash, so the same ride exported twice under different names is one workout, and re-scanning a folder of a hundred files imports nothing. Strava (own-app OAuth with rotating refresh tokens) and intervals.icu sync pull activities and backfill per-second streams inside the rate limits.</p>
+      <p>On top sits the analysis: training load on one stress scale across every sport with fitness, fatigue and form curves; Normalized Power, Intensity Factor and TSS for rides; SWOLF for swims; Riegel race predictions; best efforts from 1 km to the marathon; a readiness score from HRV, resting heart rate and sleep; and a tap-to-build route planner with GPX export. Every formula is pinned by tests against the identity it claims — one hour at FTP is TSS 100.</p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Highlights</h2>
+      <ul class="highlights">
+        <li>FIT import with content-hash dedupe, drag-and-drop folders and a watched-folder auto-import</li>
+        <li>Strava and intervals.icu sync with per-second stream backfill inside the rate limits</li>
+        <li>Training load, fitness / fatigue / form, NP / IF / TSS, SWOLF and Riegel race predictions</li>
+        <li>Readiness from HRV, resting HR and sleep, plus HealthKit import and workout write-back on iOS</li>
+        <li>Route planner with path snapping, elevation profiles and GPX import / export</li>
+        <li>Localised into 50 languages, light and dark, metric and imperial</li>
+        <li>800 tests, including one regression test per bug found in a September 2026 audit</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2>Tech stack</h2>
+      <div class="chips left">
+        <span class="chip visible">Swift</span>
+        <span class="chip visible">SwiftUI</span>
+        <span class="chip visible">SwiftData</span>
+        <span class="chip visible">Swift Charts</span>
+        <span class="chip visible">HealthKit</span>
+        <span class="chip visible">XcodeGen</span>
+      </div>
+    </section>
+
+
+    <nav class="project-nav reveal" aria-label="Other projects">
+      <a href="/projects/bean-flames.html">← Bean Flames website</a>
+      <a href="/projects/raisen-rover.html">Raisen rover vision →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/project-page.js"></script>
+</body>
+</html>

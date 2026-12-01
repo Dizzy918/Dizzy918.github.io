@@ -144,7 +144,7 @@ export function starfield(count, random = Math.random) {
   for (let i = 0; i < count; i++) {
     pos[i * 3] = (random() - 0.5) * 260;
     pos[i * 3 + 1] = (random() - 0.5) * 180;
-    pos[i * 3 + 2] = 40 - random() * 420;
+    pos[i * 3 + 2] = 40 - random() * 480;
   }
   return pos;
 }

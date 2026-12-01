@@ -78,3 +78,117 @@ export function scrollSpy() {
   observe();
   window.addEventListener('resize', observe, { passive: true });
 }
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Counts each [data-count] number up from zero the first time it scrolls
+ * into view. The prerendered HTML already holds the final value, so nothing
+ * is lost without JavaScript or with reduced motion.
+ */
+export function countUp() {
+  const nums = document.querySelectorAll('[data-count]');
+  if (!nums.length || reducedMotion()) return;
+
+  const format = (el, n) => `${el.dataset.prefix ?? ''}${Math.round(n).toLocaleString('en-US')}`;
+
+  const run = (el) => {
+    const target = Number(el.dataset.count);
+    const duration = 1600;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / duration);
+      // easeOutExpo: fast start, long settle — reads like a tally landing.
+      const e = k === 1 ? 1 : 1 - 2 ** (-10 * k);
+      el.textContent = format(el, target * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        run(e.target);
+      }
+    },
+    { threshold: 0.6 }
+  );
+  nums.forEach((el) => {
+    el.textContent = format(el, 0);
+    io.observe(el);
+  });
+}
+
+/**
+ * A soft light that follows the pointer across cards, and a slight 3D tilt
+ * on project cards. Mouse-only: touch has no hover, and the tilt would fight
+ * scrolling.
+ */
+export function cardSpotlight() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const tilt = !reducedMotion();
+  const cards = document.querySelectorAll('.project-card, .award-card, .note-card');
+
+  for (const card of cards) {
+    const isProject = tilt && card.classList.contains('project-card');
+    if (isProject) card.classList.add('tilt');
+
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+      if (isProject) {
+        card.style.setProperty('--tx', `${(x - 0.5) * 6}deg`);
+        card.style.setProperty('--ty', `${(0.5 - y) * 6}deg`);
+      }
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tx', '0deg');
+      card.style.setProperty('--ty', '0deg');
+    });
+  }
+}
+
+/**
+ * Scroll-linked bits that need geometry: the progress bar under the nav and
+ * the timeline line drawing itself. One rAF-throttled scroll handler.
+ */
+export function scrollEffects() {
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+
+  const timeline = document.querySelector('.timeline');
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--p', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      // 0 when the list's top reaches 85% down the viewport, 1 when its
+      // bottom does — the line keeps just ahead of the entries revealing.
+      const start = window.innerHeight * 0.85;
+      const k = (start - r.top) / Math.max(1, r.height);
+      timeline.style.setProperty('--tl', Math.min(1, Math.max(0, k)).toFixed(4));
+    }
+  };
+
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  update();
+}
