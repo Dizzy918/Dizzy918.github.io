@@ -77,7 +77,10 @@ export function decodeText() {
  */
 export function bootSequence() {
   const root = document.documentElement;
-  const done = () => root.classList.add('booted');
+  const done = () => {
+    root.classList.add('booted');
+    document.dispatchEvent(new Event('booted'));
+  };
   let seen = false;
   try {
     seen = sessionStorage.getItem('booted') === '1';
@@ -241,7 +244,12 @@ export function hud() {
     let i = 0;
     while (i < sections.length - 1 && sections[i + 1].offsetTop <= mid) i++;
     if (i !== current) {
-      if (current !== -1) document.dispatchEvent(new CustomEvent('sectionchange', { detail: i }));
+      if (current !== -1)
+        document.dispatchEvent(
+          new CustomEvent('sectionchange', {
+            detail: { index: i, last: i === sections.length - 1 },
+          })
+        );
       current = i;
       idx.textContent = String(i).padStart(2, '0');
       scramble(name, { duration: 420, text: label(sections[i]) });
@@ -288,26 +296,45 @@ export function hud() {
 export function parallax() {
   if (reduced()) return;
   const hero = document.querySelector('.hero-inner');
+  // Headings inside cards stay put: drifting inside their own card looks
+  // like a layout bug, not depth.
   const layers = [
-    ...[...document.querySelectorAll('main section h2')].map((el) => ({ el, speed: 0.1 })),
+    ...[...document.querySelectorAll('main section h2')]
+      .filter((el) => !el.closest('.card'))
+      .map((el) => ({ el, speed: 0.1 })),
     ...[...document.querySelectorAll('.grid, .chips, .timeline, .cta-row')].map((el) => ({
       el,
       speed: -0.05,
       lean: true,
     })),
   ];
-  const sections = [...document.querySelectorAll('section[data-word]')];
+  const sections = [...document.querySelectorAll('section[data-word]')].map((el) => ({ el }));
+
+  // Untransformed page positions, measured once and on resize — never read
+  // back from elements we have already moved, and no layout reads per frame.
+  const measure = () => {
+    for (const l of layers) l.el.style.transform = '';
+    for (const l of [...layers, ...sections]) {
+      const r = l.el.getBoundingClientRect();
+      l.mid = r.top + window.scrollY + r.height / 2;
+      l.h = r.height;
+    }
+    kick();
+  };
 
   let lastY = window.scrollY;
   let lean = 0;
-  let last = performance.now();
+  let last = 0;
+  let still = 0;
+  let running = false;
 
   const frame = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
     last = now;
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const v = dt > 0 ? (y - lastY) / dt : 0;
+    const v = (y - lastY) / dt;
+    still = y === lastY ? still + 1 : 0;
     lastY = y;
     lean += (Math.max(-2.2, Math.min(2.2, v * 0.0018)) - lean) * (1 - Math.exp(-dt * 8));
 
@@ -316,25 +343,38 @@ export function parallax() {
       hero.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0) scale(${1 - p * 0.08})`;
       hero.style.opacity = String(Math.max(0, 1 - p * 1.25));
     }
-
     for (const l of layers) {
-      const r = l.el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
-      const d = (r.top + r.height / 2 - vh / 2) * l.speed;
-      l.el.style.transform = `translate3d(0, ${d.toFixed(1)}px, 0)${
+      const off = l.mid - y - vh / 2;
+      if (Math.abs(off) > vh + l.h) continue;
+      l.el.style.transform = `translate3d(0, ${(off * l.speed).toFixed(1)}px, 0)${
         l.lean ? ` skewY(${lean.toFixed(2)}deg)` : ''
       }`;
     }
-
     for (const s of sections) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
+      const off = s.mid - y - vh / 2;
+      if (Math.abs(off) > vh + s.h) continue;
       // The background word slides the other way: the deepest layer.
-      s.style.setProperty('--py', `${((r.top + r.height / 2 - vh / 2) * -0.35).toFixed(1)}px`);
+      s.el.style.setProperty('--py', `${(off * -0.35).toFixed(1)}px`);
+    }
+
+    // Run only while something is moving; scrolling wakes it up again.
+    if (still > 8 && Math.abs(lean) < 0.01) {
+      running = false;
+      last = 0;
+      return;
     }
     requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  function kick() {
+    if (running) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', measure, { passive: true });
+  document.fonts?.ready.then(measure);
+  measure();
 }
 
 /**
@@ -406,5 +446,35 @@ export function pageWipe() {
   // wipe still drawn over it; clear it.
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) el.classList.remove('in', 'cover');
+  });
+}
+
+/**
+ * "Copy email" — shown only when the clipboard API exists (the mailto link
+ * beside it is the fallback). A successful copy announces itself to screen
+ * readers and sets off a burst in the particle core.
+ */
+export function copyEmail() {
+  const btn = document.querySelector('.copy-email');
+  const status = document.querySelector('.copy-status');
+  if (!btn || !navigator.clipboard?.writeText) return;
+  btn.hidden = false;
+  let timer;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email);
+    } catch {
+      return;
+    }
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('copied');
+    if (status) status.textContent = 'Email address copied to the clipboard.';
+    document.dispatchEvent(new Event('coreburst'));
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.textContent = 'Copy email';
+      btn.classList.remove('copied');
+      if (status) status.textContent = '';
+    }, 2200);
   });
 }

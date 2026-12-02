@@ -42,7 +42,7 @@ test('project pages carry their own canonical, OG image and slug', () => {
     const html = byPath.get(`projects/${p.slug}.html`);
     assert.match(html, new RegExp(`<link rel="canonical" href="[^"]*/projects/${p.slug}\\.html"`));
     assert.match(html, new RegExp(`og:image" content="[^"]*/og/${p.slug}\\.png"`));
-    assert.match(html, new RegExp(`<body data-project="${p.slug}">`));
+    assert.match(html, new RegExp(`<body data-project="${p.slug}"[ >]`));
   }
 });
 
@@ -182,4 +182,16 @@ test('awards render on the landing page with their numbers prerendered', () => {
 test('the hero name stays readable to assistive tech after splitting into letters', () => {
   const index = byPath.get('index.html');
   assert.match(index, new RegExp(`<h1 class="split" aria-label="${esc(content.name)}">`));
+});
+
+test('every project names a real particle formation and a hex accent', async () => {
+  const { FORMATION_NAMES } = await import('../src/scene/formations.js');
+  for (const p of content.projects) {
+    assert.ok(p.identity, `${p.slug} has no identity`);
+    assert.ok(
+      FORMATION_NAMES.includes(p.identity.formation),
+      `${p.slug} uses unknown formation ${p.identity.formation}`
+    );
+    assert.match(p.identity.accent, /^#[0-9a-f]{6}$/i, `${p.slug} accent is not #rrggbb`);
+  }
 });

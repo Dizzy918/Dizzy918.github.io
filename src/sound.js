@@ -12,8 +12,10 @@ const KEY = 'sound';
 
 let ctx = null;
 let master = null;
+let bed = null;
 let drone = null;
 let enabled = false;
+let arrival = 0; // 1 while the contact section is on screen
 
 function makeNoise(context) {
   const len = context.sampleRate * 2;
@@ -25,9 +27,14 @@ function makeNoise(context) {
 
 function build() {
   ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // master: the on/off fader for everything. bed: the ambient layer under
+  // it, kept low so UI sounds sit on top.
   master = ctx.createGain();
   master.gain.value = 0;
   master.connect(ctx.destination);
+  bed = ctx.createGain();
+  bed.gain.value = 0;
+  bed.connect(master);
 
   // Drone: A1 and E2 with a slow-beating detune, through a low-pass.
   const filter = ctx.createBiquadFilter();
@@ -36,7 +43,7 @@ function build() {
   filter.Q.value = 0.7;
   const droneGain = ctx.createGain();
   droneGain.gain.value = 0.5;
-  filter.connect(droneGain).connect(master);
+  filter.connect(droneGain).connect(bed);
 
   const voices = [
     [55, 'sine', 0.5],
@@ -53,6 +60,19 @@ function build() {
     o.start();
     return o;
   });
+
+  // Arrival: a high fifth that swells in when you reach the contact section,
+  // turning the drone from a hum into a resolved chord.
+  const shimmer = ctx.createGain();
+  shimmer.gain.value = 0;
+  shimmer.connect(bed);
+  for (const f of [220, 329.6, 440.4]) {
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f;
+    o.connect(shimmer);
+    o.start();
+  }
 
   // A slow LFO breathing the filter.
   const lfo = ctx.createOscillator();
@@ -72,10 +92,10 @@ function build() {
   airFilter.Q.value = 0.6;
   const airGain = ctx.createGain();
   airGain.gain.value = 0.012;
-  air.connect(airFilter).connect(airGain).connect(master);
+  air.connect(airFilter).connect(airGain).connect(bed);
   air.start();
 
-  drone = { filter, airFilter, airGain, voices };
+  drone = { filter, airFilter, airGain, voices, shimmer };
   trackSpeed();
 }
 
@@ -93,7 +113,7 @@ function trackSpeed() {
     if (enabled && drone) {
       const k = speed / 4000;
       const t = ctx.currentTime;
-      drone.filter.frequency.setTargetAtTime(380 + k * 1600, t, 0.1);
+      drone.filter.frequency.setTargetAtTime(380 + arrival * 520 + k * 1600, t, 0.1);
       drone.airGain.gain.setTargetAtTime(0.012 + k * 0.09, t, 0.1);
       drone.airFilter.frequency.setTargetAtTime(900 + k * 2600, t, 0.15);
     }
@@ -113,7 +133,8 @@ function blip({ freq = 1800, to = freq, dur = 0.04, gain = 0.035, type = 'sine' 
   g.gain.setValueAtTime(0, t);
   g.gain.linearRampToValueAtTime(gain, t + 0.005);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(ctx.destination);
+  // Through master, so UI sounds fade with everything else.
+  o.connect(g).connect(master);
   o.start(t);
   o.stop(t + dur + 0.02);
 }
@@ -136,7 +157,7 @@ export const sfx = {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.05, t + 0.12);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
-    src.connect(f).connect(g).connect(ctx.destination);
+    src.connect(f).connect(g).connect(master);
     src.start(t);
     src.stop(t + 0.7);
   },
@@ -155,7 +176,10 @@ function setEnabled(on, button) {
     if (!ctx) build();
     ctx.resume();
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.09, ctx.currentTime, 0.6);
+    master.gain.setTargetAtTime(1, ctx.currentTime, 0.02);
+    // The ambient bed swells in slowly; the confirmation blip is immediate.
+    bed.gain.cancelScheduledValues(ctx.currentTime);
+    bed.gain.setTargetAtTime(0.09, ctx.currentTime, 0.6);
     blip({ freq: 880, to: 1320, dur: 0.12, gain: 0.04 });
   } else if (ctx) {
     master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
@@ -206,5 +230,9 @@ export function sound() {
   document.addEventListener('click', (e) => {
     if (e.target.closest('a, button:not(.sound-toggle)')) sfx.click();
   });
-  document.addEventListener('sectionchange', () => sfx.section());
+  document.addEventListener('sectionchange', (e) => {
+    sfx.section();
+    arrival = e.detail?.last ? 1 : 0;
+    if (ctx && drone) drone.shimmer.gain.setTargetAtTime(arrival * 0.35, ctx.currentTime, 0.8);
+  });
 }

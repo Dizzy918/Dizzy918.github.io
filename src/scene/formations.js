@@ -176,6 +176,21 @@ export function planet(count, random) {
 /** One formation per landing-page section, in page order. */
 export const FORMATIONS = [core, helix, blocks, knot, galaxy, terrain, spiral, planet];
 
+/**
+ * Names, for content.js to refer to a formation by index in FORMATIONS.
+ * Spelled out rather than read from `fn.name`, which the minifier renames.
+ */
+export const FORMATION_NAMES = [
+  'core',
+  'helix',
+  'blocks',
+  'knot',
+  'galaxy',
+  'terrain',
+  'spiral',
+  'planet',
+];
+
 export function buildFormations(count, seed = 918) {
   return FORMATIONS.map((make, k) => make(count, seeded(seed + k * 7919)));
 }

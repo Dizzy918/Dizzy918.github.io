@@ -1,7 +1,8 @@
 import { CONFIG } from './config.js';
 import { icosahedron } from './geometry.js';
 import { buffer, clamp, rgb } from './gl.js';
-import { createParticles } from './particles.js';
+import { FORMATION_NAMES } from './formations.js';
+import { createParticles, hexToRgb } from './particles.js';
 import { ScrollRig } from './scroll.js';
 import { bootScene } from './setup.js';
 
@@ -23,6 +24,8 @@ const LAYOUT = [
 ];
 
 const smooth = (e) => e * e * (3 - 2 * e);
+const GOLD = [0xf2 / 255, 0xc9 / 255, 0x4c / 255];
+const PROJECTS = 2; // index of the projects section in LAYOUT
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const boot = bootScene();
@@ -64,6 +67,46 @@ if (boot) {
 
   const labels = createLabels(particles, small);
 
+  // ---- A: the intro. If the boot panel is up, the core starts as a cloud
+  // flung across the starfield and assembles once the panel opens.
+  const root = document.documentElement;
+  let intro = document.querySelector('.boot') && !reduced ? 0 : 1;
+  let introRunning = intro < 1 && root.classList.contains('booted');
+  document.addEventListener('booted', () => {
+    introRunning = true;
+  });
+
+  // ---- B: hovering (or keyboard-focusing) a project card turns the core
+  // into that project's shape and colour. `shown` is the project the core
+  // currently wears; a new one waits until the old one has dissolved.
+  const projects = new Map(
+    [...document.querySelectorAll('.project-card[data-slug]')].map((el) => [
+      el.dataset.slug,
+      {
+        formation: Math.max(0, FORMATION_NAMES.indexOf(el.dataset.formation)),
+        color: hexToRgb(el.dataset.accent),
+      },
+    ])
+  );
+  let wanted = null;
+  let shown = null;
+  let focusAmt = 0;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  for (const card of document.querySelectorAll('.project-card[data-slug]')) {
+    if (fine) {
+      card.addEventListener('pointerenter', () => (wanted = card.dataset.slug));
+      card.addEventListener('pointerleave', () => (wanted = null));
+    }
+    card.addEventListener('focusin', () => (wanted = card.dataset.slug));
+    card.addEventListener('focusout', () => (wanted = null));
+  }
+
+  // ---- F: a burst on demand (the contact section's "copy email").
+  let impulse = 0;
+  document.addEventListener('coreburst', () => {
+    impulse = 1;
+  });
+
   let spin = 0;
   let scatter = 0;
 
@@ -79,6 +122,23 @@ if (boot) {
     ps.to = i + 1;
     ps.morph = m;
 
+    // B: only while the projects section is holding its shape, so a hover
+    // never fights a scroll-driven morph.
+    const holding = Math.abs(p - PROJECTS) < 0.42 || (i === PROJECTS && m < 0.02);
+    if (!holding) wanted = null;
+    if (wanted !== shown && focusAmt < 0.02) {
+      shown = wanted;
+      if (shown) impulse = Math.max(impulse, 0.25);
+    }
+    const focusTarget = shown && shown === wanted ? 1 : 0;
+    focusAmt += (focusTarget - focusAmt) * (1 - Math.exp(-dt * (reduced ? 60 : 5)));
+    const proj = shown ? projects.get(shown) : null;
+    if (proj && focusAmt > 0.001) {
+      ps.from = PROJECTS;
+      ps.to = proj.formation;
+      ps.morph = smooth(focusAmt);
+    }
+
     const a = LAYOUT[i];
     const b = LAYOUT[i + 1];
     // Wide screens push the core further out to the side; narrow ones bring
@@ -91,23 +151,41 @@ if (boot) {
     tr.z = rig.z - ahead;
     tr.scale = lerp(a[3], b[3], m);
     ps.opacity = lerp(a[4], b[4], m) * (small ? 0.6 : 1);
+    // A hovered project brightens the core, still well behind the cards.
+    ps.opacity = lerp(ps.opacity, 0.6, focusAmt);
     // Focus just in front of the core: it reads as depth, not as a sticker.
     ps.focus = ahead - 3;
     tr.rx = lerp(a[5], b[5], m) + mouse.y * 0.12;
 
     const speed = Math.abs(rig.velocity);
+    // F: arriving at the contact section, the flight settles — the warp
+    // dies down and the core turns slower, like docking.
+    const finale = smooth(clamp((p - 6.3) / 0.7, 0, 1));
+    // A: intro progress, eased.
+    if (introRunning && intro < 1) intro = Math.min(1, intro + dt / 1.8);
+    const e = smooth(intro);
     if (!reduced) {
-      spin += dt * (0.12 + Math.min(speed, 120) * 0.004);
+      spin += dt * (0.12 + Math.min(speed, 120) * 0.004) * (1 - finale * 0.7);
       scatter += (clamp(speed / 90, 0, 1) - scatter) * (1 - Math.exp(-dt * 5));
-      stars.setWarp(Math.min(16, speed * 0.11));
+      const warp = Math.min(16, speed * 0.11) * (1 - finale * 0.85);
+      stars.setWarp(Math.max(warp, (1 - e) * 14 * (introRunning ? 1 : 0)));
       stars.tick(dt);
     }
+    impulse *= Math.exp(-dt * 2.6);
+    ps.explode = reduced ? 0 : (1 - e) * 1.2 + impulse * 0.35;
+    ps.opacity *= 0.08 + 0.92 * e;
     tr.ry = spin + mouse.x * 0.25;
     ps.scatter = scatter;
     ps.time = reduced ? 0 : t;
 
     // Gold only while the knot (awards, section 3) is on screen.
     ps.accent = clamp(1 - Math.abs(p - 3) * 1.4, 0, 1);
+    if (proj && focusAmt > 0.001) {
+      ps.accentColor = proj.color;
+      ps.accent = Math.max(ps.accent, focusAmt);
+    } else {
+      ps.accentColor = GOLD;
+    }
     // Phones put text over the whole core, so no lines across it there.
     ps.lineOpacity = small ? 0 : reduced ? 0.1 : 0.14 + scatter * 0.25;
 

@@ -9,6 +9,10 @@
 // Both are registered with Vite automatically; adding an entry
 // here is the only step.
 //
+// Per-project `identity: { formation, accent }`: the particle shape (a
+// name from src/scene/formations.js) and accent colour the project gets —
+// on its own page, and on the landing page's core while its card is hovered.
+//
 // Optional per-project fields:
 //   live:  { url, label }   a link to the running thing
 //   retro: [ 'string', … ]  "what I'd do differently" bullets
@@ -42,6 +46,8 @@ export const content = {
   projects: [
     {
       slug: 'after-the-shutter',
+      // The particle shape and colour this project gets on the site (time winding back to 1926).
+      identity: { formation: 'spiral', accent: '#e3b27a' },
       title: 'After the Shutter',
       featured: true,
       year: '2026',
@@ -89,6 +95,8 @@ export const content = {
     },
     {
       slug: 'localmind',
+      // The particle shape and colour this project gets on the site (a mind that stays on the machine).
+      identity: { formation: 'core', accent: '#8fb8ff' },
       title: 'LocalMind',
       year: '2026',
       status: 'In development',
@@ -122,6 +130,8 @@ export const content = {
     },
     {
       slug: 'pulsa',
+      // The particle shape and colour this project gets on the site (sound as a landscape).
+      identity: { formation: 'terrain', accent: '#7ef0c8' },
       title: 'Pulsa',
       featured: true,
       year: '2026',
@@ -161,6 +171,8 @@ export const content = {
     },
     {
       slug: 'lyme',
+      // The particle shape and colour this project gets on the site (a signal riding a red laser).
+      identity: { formation: 'helix', accent: '#ff6b6b' },
       title: 'LYME',
       year: '2026',
       status: 'Finalist · HackTUES 12 · team project',
@@ -207,6 +219,8 @@ export const content = {
     },
     {
       slug: 'clearwake-routing',
+      // The particle shape and colour this project gets on the site (routes around the globe).
+      identity: { formation: 'planet', accent: '#5cc8ff' },
       title: 'ClearWake Routing',
       year: '2026',
       status: 'Completed · team project',
@@ -244,6 +258,8 @@ export const content = {
     },
     {
       slug: 'bean-flames',
+      // The particle shape and colour this project gets on the site (embers swirling).
+      identity: { formation: 'galaxy', accent: '#ff9d4d' },
       title: 'Bean Flames website',
       year: '2026',
       status: 'Shipped · live',
@@ -284,6 +300,8 @@ export const content = {
     },
     {
       slug: 'fitness-tracker',
+      // The particle shape and colour this project gets on the site (laps on a loop).
+      identity: { formation: 'knot', accent: '#b8f36c' },
       title: 'FitnessTracker',
       year: '2026',
       status: 'Personal project',
@@ -309,6 +327,8 @@ export const content = {
     },
     {
       slug: 'raisen-rover',
+      // The particle shape and colour this project gets on the site (an occupancy grid).
+      identity: { formation: 'blocks', accent: '#c4a6ff' },
       title: 'Raisen rover vision',
       year: '2026',
       status: 'Internship · Summer 2026',

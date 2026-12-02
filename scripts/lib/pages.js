@@ -37,7 +37,10 @@ function projectCard(p, i) {
   const live = p.live
     ? `<a class="plink" href="${esc(p.live.url)}" target="_blank" rel="noreferrer">Live ↗</a>`
     : '';
-  return `        <article class="card project-card reveal${p.featured ? ' featured' : ''}"${delay(i, 120)}>
+  const id = p.identity
+    ? ` data-slug="${esc(p.slug)}" data-formation="${esc(p.identity.formation)}" data-accent="${esc(p.identity.accent)}"`
+    : '';
+  return `        <article class="card project-card reveal${p.featured ? ' featured' : ''}"${id}${delay(i, 120)}>
           <h3><a href="/projects/${esc(p.slug)}.html">${esc(p.title)}</a></h3>
           <p class="muted">${esc(p.desc)}</p>
           <div class="tags">${tags}</div>
@@ -194,8 +197,10 @@ ${c.timeline
         <p class="lede reveal">Have an idea, a project, or just want to say hi?</p>
         <div class="cta-row reveal">
           <a class="btn" href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>
+          <button class="btn ghost copy-email" type="button" data-email="${esc(c.contact.email)}" hidden>Copy email</button>
           <a class="btn ghost" href="/cv.pdf" download="Radoslav-Slavov-CV.pdf">Résumé (PDF)</a>
         </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
         <div class="socials">
 ${c.contact.socials
   .map(
@@ -312,7 +317,11 @@ ${join([gallery, retro], '\n')}
     ogType: 'article',
     ogImage: url(c, `/og/${p.slug}.png`),
     ogImageAlt: `${p.title} — project by ${c.name}`,
-    bodyAttrs: ` data-project="${esc(p.slug)}"`,
+    bodyAttrs: ` data-project="${esc(p.slug)}"${
+      p.identity
+        ? ` data-formation="${esc(p.identity.formation)}" data-accent="${esc(p.identity.accent)}" style="--accent:${esc(p.identity.accent)}"`
+        : ''
+    }`,
     skipTarget: 'project-root',
     nav: nav(SUB_LINKS),
     main,

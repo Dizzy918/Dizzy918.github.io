@@ -47,3 +47,9 @@ test('the seeded PRNG stays in [0, 1)', () => {
     assert.ok(v >= 0 && v < 1);
   }
 });
+
+test('formation names line up with the generators', async () => {
+  const { FORMATION_NAMES } = await import('../src/scene/formations.js');
+  assert.equal(FORMATION_NAMES.length, FORMATIONS.length);
+  FORMATIONS.forEach((fn, i) => assert.equal(fn.name, FORMATION_NAMES[i]));
+});

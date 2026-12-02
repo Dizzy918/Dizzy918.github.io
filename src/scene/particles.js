@@ -5,6 +5,11 @@ import { LINES_FS, LINES_VS, PARTICLES_FS, PARTICLES_VS } from './shaders.js';
 const WHITE = rgb(0xe8f1ff);
 const GOLD = rgb(0xf2c94c);
 
+/** '#rrggbb' to the normalised triple the shaders take. */
+export function hexToRgb(hex) {
+  return rgb(parseInt(hex.slice(1), 16));
+}
+
 /**
  * The landing page's particle core: `count` glowing points that hold one
  * formation per section and shatter into the next as the page scrolls.
@@ -45,9 +50,11 @@ export function createParticles(gl, { count, anchors = 16 }) {
     morph: 0,
     scatter: 0,
     burst: 1.6,
+    explode: 0,
     time: 0,
     opacity: 1,
     accent: 0,
+    accentColor: [...GOLD],
     size: 0.1,
     lineOpacity: 0.16,
     mouse: [0, 0, -1000],
@@ -69,10 +76,10 @@ export function createParticles(gl, { count, anchors = 16 }) {
       const e = Math.min(1, Math.max(0, (state.morph - s * 0.4) / 0.6));
       const tt = e * e * (3 - 2 * e);
       const burst = Math.sin(tt * Math.PI) * (state.burst + 4 * state.scatter) * (0.4 + s);
+      const push = burst + state.explode * (0.4 + s) * 14;
       const p = [0, 1, 2].map(
         (c) =>
-          (a[i * 3 + c] + (b[i * 3 + c] - a[i * 3 + c]) * tt + seedData[i * 4 + c] * burst) *
-          t.scale
+          (a[i * 3 + c] + (b[i * 3 + c] - a[i * 3 + c]) * tt + seedData[i * 4 + c] * push) * t.scale
       );
       for (let r = 0; r < 3; r++) {
         anchorWorld[k * 3 + r] =
@@ -117,6 +124,7 @@ export function createParticles(gl, { count, anchors = 16 }) {
       gl.uniform1f(u.uMorph, state.morph);
       gl.uniform1f(u.uScatter, state.scatter);
       gl.uniform1f(u.uBurst, state.burst);
+      gl.uniform1f(u.uExplode, state.explode);
       gl.uniform1f(u.uTime, state.time);
       gl.uniform1f(u.uSize, state.size);
       gl.uniform1f(u.uScale, height * 0.5);
@@ -124,7 +132,7 @@ export function createParticles(gl, { count, anchors = 16 }) {
       gl.uniform1f(u.uMouseForce, state.mouseForce);
       gl.uniform1f(u.uFocus, state.focus);
       gl.uniform3fv(u.uColor, WHITE);
-      gl.uniform3fv(u.uAccent, GOLD);
+      gl.uniform3fv(u.uAccent, state.accentColor);
       gl.uniform1f(u.uAccentMix, state.accent);
       gl.uniform1f(u.uOpacity, state.opacity);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);

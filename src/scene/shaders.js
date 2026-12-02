@@ -86,6 +86,7 @@ export const PARTICLES_VS = `
   uniform float uMorph;
   uniform float uScatter;
   uniform float uBurst;
+  uniform float uExplode;
   uniform float uTime;
   uniform float uSize;
   uniform float uScale;
@@ -104,6 +105,10 @@ export const PARTICLES_VS = `
     // Shatter: outward along a per-particle direction, peaking mid-morph.
     float burst = sin(t * 3.14159);
     p += aSeed.xyz * burst * (uBurst + 4.0 * uScatter) * (0.4 + s);
+
+    // Explode: an outward push at any time, not only mid-morph — the intro
+    // assembly, a hover "breath" and the contact burst all use it.
+    p += aSeed.xyz * uExplode * (0.4 + s) * 14.0;
 
     // Breathing: a slow per-particle drift so the shape never looks frozen.
     p += aSeed.xyz * sin(uTime * 0.9 + s * 40.0) * 0.07;
@@ -142,8 +147,8 @@ export const PARTICLES_FS = `
     if (d > 1.0) discard;
     // A hot core and a soft halo: reads as glow under additive blending.
     float a = exp(-d * d * 5.0) + 0.35 * exp(-d * 2.5) - 0.03;
-    // One in five particles carries the accent; the rest stay ice-white.
-    vec3 c = mix(uColor, uAccent, step(0.8, vTint) * uAccentMix + 0.12 * uAccentMix);
+    // One in five particles carries the full accent; the rest take a tint.
+    vec3 c = mix(uColor, uAccent, step(0.8, vTint) * uAccentMix + 0.3 * uAccentMix);
     gl_FragColor = vec4(fogged(c), max(a, 0.0) * vAlpha * uOpacity);
   }
 `;

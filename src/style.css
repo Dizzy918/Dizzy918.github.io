@@ -1325,12 +1325,8 @@ body::after {
   }
 }
 
-/* Cross-fade between pages where the browser supports MPA view transitions. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
+/* Page changes are handled by the wipe in src/fx.js; a native view
+   transition on top of it would run a second, competing animation. */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1885,4 +1881,31 @@ section[data-word]::before {
   .sound-toggle {
     display: none;
   }
+}
+
+/* ---- copy email ---- */
+.copy-email.copied {
+  border-color: var(--ice);
+  color: var(--ice);
+}
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- per-project accent ----
+   A project page takes its identity colour (set as --accent on <body> from
+   content.js) for every ice-blue detail: cursor, frame, HUD, progress. */
+body[data-project][style*='--accent'] {
+  --ice: var(--accent);
+}
+body[data-project] .progress {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), var(--accent, var(--text)));
+}
+body[data-project] .stat-num {
+  color: var(--accent, var(--text));
 }
