@@ -82,7 +82,8 @@ if (boot) {
       s.explode = reduced ? 0 : (1 - e) * 1.2;
       // Gone by the time the reader is a screen into the page.
       const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.9));
-      s.opacity = (small ? 0.4 : 0.6) * fade * (0.08 + 0.92 * e);
+      // On a phone it can only sit behind the title, so it stays a faint wash.
+      s.opacity = (small ? 0.18 : 0.6) * fade * (0.08 + 0.92 * e);
     }
   });
 }

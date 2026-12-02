@@ -111,7 +111,7 @@ html:not(.js) .reveal {
   justify-content: space-between;
   gap: 20px;
   padding: 18px 32px;
-  background: linear-gradient(to bottom, rgba(11, 12, 15, 0.85), rgba(11, 12, 15, 0));
+  background: linear-gradient(to bottom, rgba(11, 12, 15, 0.92) 55%, rgba(11, 12, 15, 0));
 }
 
 .logo {
@@ -712,20 +712,33 @@ footer {
 
 /* ---- lightbox ---- */
 .lightbox {
+  /* A full-screen layer with the picture centred in it, rather than a
+     picture-sized dialog: iOS Safari positions the latter at the top and
+     clips anything fixed inside it. */
   border: none;
-  background: none;
-  padding: 0;
-  max-width: min(1100px, 94vw);
-  max-height: 92vh;
+  margin: 0;
+  padding: 24px 16px;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: rgba(6, 7, 9, 0.94);
   color: var(--text);
+  overflow: hidden;
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .lightbox::backdrop {
-  background: rgba(6, 7, 9, 0.88);
+  background: transparent;
 }
 .lightbox img {
   display: block;
-  max-width: 100%;
-  max-height: 82vh;
+  max-width: min(1100px, 100%);
+  max-height: 78dvh;
   width: auto;
   height: auto;
   margin: 0 auto;
@@ -740,8 +753,11 @@ footer {
 }
 .lightbox-close {
   position: absolute;
-  top: -6px;
-  right: -2px;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   background: none;
   border: none;
   cursor: pointer;
@@ -780,6 +796,20 @@ footer {
 }
 .lightbox-nav.next {
   right: 24px;
+}
+@media (max-width: 768px) {
+  /* On a phone the arrows sit under the picture, not over it. */
+  .lightbox-nav {
+    top: auto;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    translate: none;
+  }
+  .lightbox-nav.prev {
+    left: calc(50% - 64px);
+  }
+  .lightbox-nav.next {
+    right: calc(50% - 64px);
+  }
 }
 .lightbox-count {
   margin-top: 4px;
@@ -1358,10 +1388,32 @@ body::after {
 }
 
 @media (max-width: 768px) {
-  /* Phones keep a one-line HUD: where you are, nothing else. */
+  /* Phones keep a one-line HUD: where you are, nothing else — as a solid
+     pill, because on a phone there is always text underneath it. */
   .hud {
-    padding: 36px 16px calc(12px + env(safe-area-inset-bottom));
+    inset: auto auto 0 0;
+    padding: 0 0 calc(14px + env(safe-area-inset-bottom)) 14px;
+    background: none;
     font-size: 0.6rem;
+  }
+  .hud-left {
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(11, 12, 15, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .hud-sep {
+    width: 14px;
+  }
+  /* Text scrolls under the nav on a phone; give it a frosted backing. */
+  .nav {
+    background: rgba(11, 12, 15, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
   .hud-right,
   .hud-ticks {
@@ -1471,7 +1523,8 @@ body::after {
    their neighbours on the scroll, so they are the ones to drop. */
 @media (max-width: 480px) {
   .nav nav a[href='#about'],
-  .nav nav a[href='#skills'] {
+  .nav nav a[href='#skills'],
+  .nav nav a[href='#experience'] {
     display: none;
   }
 }
