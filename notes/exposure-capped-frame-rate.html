@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>The exposure setting that capped my frame rate — Radoslav Slavov</title>
+  <meta name="description" content="A rover camera stuck at 13.7 fps, a setting that said nothing about frame rate, and the deploy script I wrote after the robot ran stale code twice." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://dizzy918.github.io/notes/exposure-capped-frame-rate.html" />
+  <meta property="og:title" content="The exposure setting that capped my frame rate — Radoslav Slavov" />
+  <meta property="og:description" content="A rover camera stuck at 13.7 fps, a setting that said nothing about frame rate, and the deploy script I wrote after the robot ran stale code twice." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dizzy918.github.io/notes/exposure-capped-frame-rate.html" />
+  <meta property="og:image" content="https://dizzy918.github.io/og/note-exposure-capped-frame-rate.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The exposure setting that capped my frame rate — a note by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The exposure setting that capped my frame rate",
+  "description": "A rover camera stuck at 13.7 fps, a setting that said nothing about frame rate, and the deploy script I wrote after the robot ran stale code twice.",
+  "datePublished": "2026-12-02",
+  "url": "https://dizzy918.github.io/notes/exposure-capped-frame-rate.html",
+  "image": "https://dizzy918.github.io/og/note-exposure-capped-frame-rate.png",
+  "author": {
+    "@type": "Person",
+    "name": "Radoslav Slavov",
+    "url": "https://dizzy918.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#notes">← All notes</a>
+
+    <header class="project-hero reveal">
+      <h1>The exposure setting that capped my frame rate</h1>
+      <p class="lede">A rover camera stuck at 13.7 fps, a setting that said nothing about frame rate, and the deploy script I wrote after the robot ran stale code twice.</p>
+      <div class="meta-row">
+        <span class="meta-chip"><time datetime="2026-12-02">December 2026</time></span>
+      </div>
+    </header>
+
+    <article class="card note-body reveal">
+      <p>During my internship at Raisen I owned the eyes of a small autonomous rover: an NVIDIA Jetson with a stereo camera that delivers both views side by side in one 3840×1200 frame. The camera was meant to stream at 30 frames per second. It streamed at 13.7, and stayed there.</p>
+      <h2>The setting that was not about speed</h2>
+      <p>Nothing in the configuration mentioned frame rate. What it did have was an upper limit for auto-exposure: how long the sensor may collect light for one frame when the scene is dark. That limit was 5000.</p>
+      <p>The unit is the catch. Exposure on this sensor is counted in row-times — the time it takes to read one row of pixels, about 14.57 µs at full resolution. 5000 row-times is 72.9 ms, and a frame cannot finish faster than its own exposure. 1 / 0.0729 s is 13.7 frames per second. The &quot;maximum brightness&quot; knob was quietly a frame-rate ceiling, and once auto-exposure walked up to it the stream never recovered.</p>
+      <pre><code># 30 fps leaves 33.3 ms per frame.
+# 33.3 ms / 14.57 µs per row ≈ 2290 row-times.
+auto_exposure_max: 2290</code></pre>
+      <p>Capping exposure at the longest value that still fits a 30 fps frame period took the measured stream from 13.7 to 29.9 fps. In bright light the change does nothing, because exposure never gets near either limit — which is exactly why the problem hid during daytime testing and only showed up indoors.</p>
+      <h2>&quot;Committed&quot; is not &quot;running&quot;</h2>
+      <p>The second lesson was less technical and cost more time. Twice, a fix was committed to the repository and never actually copied to the Jetson. One of those was a gyro gate in the heading filter: the repo said the filter was gated, the robot ran the ungated version for days, and nobody could tell from the code. I found it by grepping the file on the robot itself and getting zero matches.</p>
+      <p>So deployment became a script that copies every file, computes an md5 on both ends, and refuses to report success on any mismatch.</p>
+      <p>Both bugs had the same shape: the thing you look at (a config value, a git log) describes something slightly different from what the machine is actually doing. Now I check the machine.</p>
+    </article>
+
+    <nav class="project-nav reveal" aria-label="Other notes">
+      <a href="/notes/a-star-at-sea.html">← The heuristic that lied</a>
+      <a href="/notes/a-game-in-33-hours.html">Building a game in 33 hours, twice →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/note-page.js"></script>
+</body>
+</html>

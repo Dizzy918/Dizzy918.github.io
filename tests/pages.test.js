@@ -195,3 +195,14 @@ test('every project names a real particle formation and a hex accent', async () 
     assert.match(p.identity.accent, /^#[0-9a-f]{6}$/i, `${p.slug} accent is not #rrggbb`);
   }
 });
+
+test('analytics is off unless a GoatCounter code is set, and correct when it is', () => {
+  for (const { path, html } of all) {
+    if (!content.analytics?.goatcounter)
+      assert.ok(!html.includes('goatcounter'), `${path} loads analytics`);
+  }
+  const on = pages({ ...content, analytics: { goatcounter: 'demo' } });
+  for (const { html } of on) {
+    assert.ok(html.includes('data-goatcounter="https://demo.goatcounter.com/count"'));
+  }
+});

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>var d=document.documentElement;d.classList.add('js');setTimeout(function(){d.classList.contains('ready')||d.classList.remove('js')},4000)</script>
+  <title>Testing training maths against its own definitions — Radoslav Slavov</title>
+  <meta name="description" content="FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="canonical" href="https://dizzy918.github.io/notes/tests-for-training-maths.html" />
+  <meta property="og:title" content="Testing training maths against its own definitions — Radoslav Slavov" />
+  <meta property="og:description" content="FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dizzy918.github.io/notes/tests-for-training-maths.html" />
+  <meta property="og:image" content="https://dizzy918.github.io/og/note-tests-for-training-maths.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Testing training maths against its own definitions — a note by Radoslav Slavov" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Notes" href="/feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Testing training maths against its own definitions",
+  "description": "FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise.",
+  "datePublished": "2026-12-02",
+  "url": "https://dizzy918.github.io/notes/tests-for-training-maths.html",
+  "image": "https://dizzy918.github.io/og/note-tests-for-training-maths.png",
+  "author": {
+    "@type": "Person",
+    "name": "Radoslav Slavov",
+    "url": "https://dizzy918.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#project-root">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/">RS<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="project-main" id="project-root">
+    <a class="back reveal" href="/#notes">← All notes</a>
+
+    <header class="project-hero reveal">
+      <h1>Testing training maths against its own definitions</h1>
+      <p class="lede">FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise.</p>
+      <div class="meta-row">
+        <span class="meta-chip"><time datetime="2026-12-02">December 2026</time></span>
+      </div>
+    </header>
+
+    <article class="card note-body reveal">
+      <p>FitnessTracker is my personal training database for iOS and macOS. It imports workouts from a watch, syncs Strava and intervals.icu, and computes the numbers endurance athletes use: training stress, fitness and fatigue curves, normalized power, race predictions.</p>
+      <p>Formulas like these are easy to get subtly wrong and hard to notice, because the output is always a plausible-looking number. A test that says &quot;this ride should score 87.3&quot; only proves the code agrees with whatever I calculated by hand — possibly with the same mistake.</p>
+      <h2>Test the promise, not the number</h2>
+      <p>Most of these metrics come with identities built into their definitions. One hour at your threshold power is, by definition, a training stress score of exactly 100. Stress grows with the square of intensity. If you train at the same daily load forever, your fitness curve converges on that load. Those statements are true regardless of any particular workout, so they make good tests:</p>
+      <pre><code>// One hour exactly at FTP should be IF 1.0 and TSS ~100 by definition.
+XCTAssertEqual(try XCTUnwrap(summary.trainingStressScore), 100, accuracy: 3)</code></pre>
+      <p>A bug in the formula almost always breaks an identity like that, and the test explains itself when it fails.</p>
+      <h2>Round trips and regressions</h2>
+      <p>The other big group is round trips: encode a workout as a FIT file, decode it, and check that nothing changed. Export a route as GPX and parse it back. If both directions are mine, the pair has to agree with itself.</p>
+      <p>And after an audit in September 2026, every bug that turned up got exactly one regression test in its own file, named for what broke. The file reads like a history of the app's mistakes, and none of them has come back.</p>
+      <p>One thing the tests deliberately do not claim: the screen-render tests prove a view draws without crashing, not that it shows the right content, because on macOS the renderer returns a blank image for navigation stacks either way. Writing down what a test does not prove turned out to be as useful as the test.</p>
+    </article>
+
+    <nav class="project-nav reveal" aria-label="Other notes">
+      <a href="/notes/a-game-in-33-hours.html">← Building a game in 33 hours, twice</a>
+      <a href="/notes/video-over-a-laser.html">The war with impedance →</a>
+    </nav>
+  </main>
+  <script type="module" src="/src/note-page.js"></script>
+</body>
+</html>

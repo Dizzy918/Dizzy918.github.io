@@ -754,6 +754,44 @@ footer {
 .lightbox-close:hover {
   color: var(--text);
 }
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 12, 15, 0.6);
+  color: var(--text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.lightbox-nav:hover {
+  border-color: var(--ice);
+  background: rgba(11, 12, 15, 0.85);
+}
+.lightbox-nav.prev {
+  left: 24px;
+}
+.lightbox-nav.next {
+  right: 24px;
+}
+.lightbox-count {
+  margin-top: 4px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--ice);
+}
+.lightbox img {
+  transform-origin: center;
+}
 
 .project-nav {
   display: flex;
@@ -1320,7 +1358,13 @@ body::after {
 }
 
 @media (max-width: 768px) {
+  /* Phones keep a one-line HUD: where you are, nothing else. */
   .hud {
+    padding: 36px 16px calc(12px + env(safe-area-inset-bottom));
+    font-size: 0.6rem;
+  }
+  .hud-right,
+  .hud-ticks {
     display: none;
   }
 }
@@ -1908,4 +1952,158 @@ body[data-project] .progress {
 }
 body[data-project] .stat-num {
   color: var(--accent, var(--text));
+}
+
+/* ---- stats strip (about) ---- */
+.stats-strip {
+  max-width: 520px;
+  margin: 34px 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.stats-strip .stat-num {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+.stats-strip .stat-label {
+  font-size: 0.62rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+/* ---- also built ---- */
+.also {
+  margin-top: 46px;
+}
+.also h3 {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ice);
+  margin-bottom: 8px;
+}
+.also ul {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.also li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2.2fr;
+  gap: 6px 28px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.also a {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+.also a:hover .also-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.also-tags {
+  grid-column: 2;
+}
+.also-year,
+.also-tags {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.also li p {
+  font-size: 0.9rem;
+}
+@media (max-width: 768px) {
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    margin-left: 0;
+  }
+  .also li {
+    grid-template-columns: 1fr;
+  }
+  .also-tags {
+    grid-column: 1;
+  }
+}
+
+/* ---- hero display type ---- */
+#hero h1 {
+  font-size: clamp(3.1rem, 10.5vw, 8.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+#hero h1 .word + .word {
+  margin-left: 0.04em;
+}
+#hero .lede {
+  font-size: clamp(1.05rem, 2.1vw, 1.3rem);
+  margin-top: 28px;
+}
+
+/* ---- 404 ---- */
+.lost-hint {
+  margin: -10px auto 30px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ice);
+  opacity: 0.8;
+}
+
+/* Cards settle into place in 3D as they are revealed (every screen size;
+   on phones this is the main card motion). */
+.js .project-card.reveal:not(.visible),
+.js .award-card.reveal:not(.visible),
+.js .note-card.reveal:not(.visible) {
+  transform: perspective(900px) rotateX(14deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .project-card.reveal:not(.visible),
+  .js .award-card.reveal:not(.visible),
+  .js .note-card.reveal:not(.visible) {
+    transform: none;
+  }
+}
+
+/* ---- project hover preview ---- */
+.card-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 320px;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  clip-path: inset(50% 0 50% 0 round 10px);
+  opacity: 0;
+  transition:
+    clip-path 0.45s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.card-preview.on {
+  clip-path: inset(0 0 0 0 round 10px);
+  opacity: 1;
+}
+.card-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media print {
+  .card-preview {
+    display: none;
+  }
 }

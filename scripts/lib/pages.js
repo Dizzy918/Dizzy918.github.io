@@ -40,7 +40,9 @@ function projectCard(p, i) {
   const id = p.identity
     ? ` data-slug="${esc(p.slug)}" data-formation="${esc(p.identity.formation)}" data-accent="${esc(p.identity.accent)}"`
     : '';
-  return `        <article class="card project-card reveal${p.featured ? ' featured' : ''}"${id}${delay(i, 120)}>
+  // The hover preview: the project's first screenshot, else its link card.
+  const cover = p.media?.[0]?.src ?? `/og/${p.slug}.png`;
+  return `        <article class="card project-card reveal${p.featured ? ' featured' : ''}"${id} data-cover="${esc(cover)}"${delay(i, 120)}>
           <h3><a href="/projects/${esc(p.slug)}.html">${esc(p.title)}</a></h3>
           <p class="muted">${esc(p.desc)}</p>
           <div class="tags">${tags}</div>
@@ -54,10 +56,10 @@ function projectCard(p, i) {
 /** A number that counts up when revealed. The final value is in the HTML, so
  *  it reads correctly without JavaScript; ui.js animates from zero. */
 function stat(st) {
-  const shown = `${st.prefix ?? ''}${Number(st.value).toLocaleString('en-US')}`;
+  const shown = `${st.prefix ?? ''}${Number(st.value).toLocaleString('en-US')}${st.suffix ?? ''}`;
   return `<span class="stat"><span class="stat-num" data-count="${esc(st.value)}" data-prefix="${esc(
     st.prefix ?? ''
-  )}">${esc(shown)}</span><span class="stat-label">${esc(st.label)}</span></span>`;
+  )}" data-suffix="${esc(st.suffix ?? '')}">${esc(shown)}</span><span class="stat-label">${esc(st.label)}</span></span>`;
 }
 
 /** Splits text into per-letter spans for the hero animation. Screen readers
@@ -132,6 +134,11 @@ ${
           <h2>About me</h2>
 ${c.about.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
         </div>
+${
+  c.stats?.length
+    ? `        <div class="stats stats-strip reveal">${c.stats.map(stat).join('')}</div>\n`
+    : ''
+}
       </div>
     </section>
 
@@ -141,6 +148,24 @@ ${c.about.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
         <div class="grid">
 ${c.projects.map(projectCard).join('\n')}
         </div>
+${
+  c.alsoBuilt?.length
+    ? `        <div class="also reveal">
+          <h3>Also built</h3>
+          <ul>
+${c.alsoBuilt
+  .map(
+    (a) => `            <li>
+              <a href="${esc(a.url)}" target="_blank" rel="noreferrer"><span class="also-title">${esc(a.title)}</span><span class="also-year">${esc(a.year)}</span></a>
+              <p class="muted">${esc(a.desc)}</p>
+              <span class="also-tags">${a.tags.map(esc).join(' · ')}</span>
+            </li>`
+  )
+  .join('\n')}
+          </ul>
+        </div>\n`
+    : ''
+}
       </div>
     </section>
 
@@ -226,6 +251,7 @@ ${c.contact.socials
     nav: nav(LANDING_LINKS, { logoHref: '#hero' }),
     main,
     entry: '/src/main.js',
+    analytics: c.analytics?.goatcounter,
   });
 }
 
@@ -326,6 +352,7 @@ ${join([gallery, retro], '\n')}
     nav: nav(SUB_LINKS),
     main,
     entry: '/src/project-page.js',
+    analytics: c.analytics?.goatcounter,
   });
 }
 
@@ -385,6 +412,7 @@ ${
     nav: nav(SUB_LINKS),
     main,
     entry: '/src/note-page.js',
+    analytics: c.analytics?.goatcounter,
   });
 }
 
@@ -413,6 +441,7 @@ export function notFound(c) {
     nav: nav(SUB_LINKS),
     main,
     entry: '/src/notfound.js',
+    analytics: c.analytics?.goatcounter,
   });
 }
 

@@ -353,6 +353,39 @@ export const content = {
     },
   ],
 
+  // Smaller public repos, shown as a compact list under the projects.
+  alsoBuilt: [
+    {
+      title: 'Bulgarian Quiz Night',
+      year: '2026',
+      desc: 'A pub-quiz room over local Wi-Fi: one laptop hosts, everyone plays on their own phone. Three files, no dependencies, server-sent events.',
+      url: 'https://github.com/Dizzy918/bulgarian-quiz-night',
+      tags: ['Node.js', 'SSE'],
+    },
+    {
+      title: 'Quiz Conquest',
+      year: '2026',
+      desc: 'A territory-conquest quiz game in progress: Django REST Framework backend, React + Vite frontend, a 12-territory map of Bulgaria.',
+      url: 'https://github.com/Dizzy918/Quiz',
+      tags: ['Django', 'React'],
+    },
+    {
+      title: 'Quadtree image compression',
+      year: '2025',
+      desc: 'Compresses an image by recursively splitting it into quadrants until each one is close enough to a single colour. Written in C.',
+      url: 'https://github.com/Dizzy918/Quadtree-image-compression',
+      tags: ['C'],
+    },
+  ],
+
+  // The numbers strip on the landing page. Keep every one checkable.
+  stats: [
+    { value: 8, label: 'projects with case studies' },
+    { value: 1, prefix: '#', label: 'Amusnet Hackathon 2.0' },
+    { value: 2, label: 'internships' },
+    { value: 1000, suffix: '+', label: 'automated tests across projects' },
+  ],
+
   // Shown as chips in the skills section — keep labels short.
   skills: [
     'TypeScript',
@@ -469,6 +502,73 @@ export const content = {
   // subheading and { code: '…' } is a preformatted block.
   notes: [
     {
+      slug: 'exposure-capped-frame-rate',
+      title: 'The exposure setting that capped my frame rate',
+      date: '2026-12-02',
+      dateLabel: 'December 2026',
+      summary:
+        'A rover camera stuck at 13.7 fps, a setting that said nothing about frame rate, and the deploy script I wrote after the robot ran stale code twice.',
+      body: [
+        'During my internship at Raisen I owned the eyes of a small autonomous rover: an NVIDIA Jetson with a stereo camera that delivers both views side by side in one 3840×1200 frame. The camera was meant to stream at 30 frames per second. It streamed at 13.7, and stayed there.',
+        { h: 'The setting that was not about speed' },
+        'Nothing in the configuration mentioned frame rate. What it did have was an upper limit for auto-exposure: how long the sensor may collect light for one frame when the scene is dark. That limit was 5000.',
+        'The unit is the catch. Exposure on this sensor is counted in row-times — the time it takes to read one row of pixels, about 14.57 µs at full resolution. 5000 row-times is 72.9 ms, and a frame cannot finish faster than its own exposure. 1 / 0.0729 s is 13.7 frames per second. The "maximum brightness" knob was quietly a frame-rate ceiling, and once auto-exposure walked up to it the stream never recovered.',
+        {
+          code: `# 30 fps leaves 33.3 ms per frame.
+# 33.3 ms / 14.57 µs per row ≈ 2290 row-times.
+auto_exposure_max: 2290`,
+        },
+        'Capping exposure at the longest value that still fits a 30 fps frame period took the measured stream from 13.7 to 29.9 fps. In bright light the change does nothing, because exposure never gets near either limit — which is exactly why the problem hid during daytime testing and only showed up indoors.',
+        { h: '"Committed" is not "running"' },
+        'The second lesson was less technical and cost more time. Twice, a fix was committed to the repository and never actually copied to the Jetson. One of those was a gyro gate in the heading filter: the repo said the filter was gated, the robot ran the ungated version for days, and nobody could tell from the code. I found it by grepping the file on the robot itself and getting zero matches.',
+        'So deployment became a script that copies every file, computes an md5 on both ends, and refuses to report success on any mismatch.',
+        'Both bugs had the same shape: the thing you look at (a config value, a git log) describes something slightly different from what the machine is actually doing. Now I check the machine.',
+      ],
+    },
+    {
+      slug: 'a-game-in-33-hours',
+      title: 'Building a game in 33 hours, twice',
+      date: '2026-12-02',
+      dateLabel: 'December 2026',
+      summary:
+        'How a team of four shipped a browser game and then a Unity port of it in one hackathon weekend — and won Amusnet Hackathon 2.0.',
+      body: [
+        'Amusnet Hackathon 2.0 gave us 33 hours and one theme: the butterfly effect. Our answer was After the Shutter — sixty seconds on a foggy London wharf in 1926, one photograph, and a present day that changes depending on what you did. We were four people; my job was the world itself, in Blender.',
+        { h: 'A plan with two fixed points' },
+        'Before writing any code the team agreed on a build plan with exactly two deadlines that could not move: a grey-box milestone on Saturday evening, where the whole game is playable start to finish with placeholder boxes, and a feature freeze at 07:00 on Sunday. Everything else could slip, as long as it slipped by cutting from its own "nice to have" list rather than eating the next phase.',
+        'That rule mattered more than any technical choice. The first version — Three.js and cannon-es, running in the browser — had all twelve endings working as grey boxes before anything looked good. Only then did models replace boxes.',
+        { h: 'Then we did it again in Unity' },
+        'With the browser game working, we ported it to Unity 6 for a desktop build that could look more real. The port grew to nineteen endings and shipped for Windows, macOS and Linux with gamepad support.',
+        { h: 'What a 3D modeller fixes at 3 a.m.' },
+        'My models were the set: the 1926 dock crane whose hook hangs over the crate in front of the photographer, the Thames barge and its present-day floating garden built on the same hull, the wharf buildings, carts, a sausage barrow, museum display cases. Bought-in models needed work too — a horse re-skinned so its 28 animations played correctly, a truck repainted as a 1926 London lorry with wheels that could turn.',
+        "The less glamorous work was playtesting. On Macs with 120 Hz screens walking looked shaky, because the game was not syncing to the display; turning vSync on gave a steady 60. The camera could slide into walls. People in the crowd glided instead of walking. Writing PlayMode tests for the boats and the lorry also turned up two real crashes that only happened when a scene was reloaded — the kind of bug that would have appeared during the judges' demo and nowhere else.",
+        'We won. The thing I would keep from the weekend is not a technique but the plan: decide in advance what must be true at which hour, and protect those hours from everything else.',
+      ],
+    },
+    {
+      slug: 'tests-for-training-maths',
+      title: 'Testing training maths against its own definitions',
+      date: '2026-12-02',
+      dateLabel: 'December 2026',
+      summary:
+        'FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise.',
+      body: [
+        'FitnessTracker is my personal training database for iOS and macOS. It imports workouts from a watch, syncs Strava and intervals.icu, and computes the numbers endurance athletes use: training stress, fitness and fatigue curves, normalized power, race predictions.',
+        'Formulas like these are easy to get subtly wrong and hard to notice, because the output is always a plausible-looking number. A test that says "this ride should score 87.3" only proves the code agrees with whatever I calculated by hand — possibly with the same mistake.',
+        { h: 'Test the promise, not the number' },
+        'Most of these metrics come with identities built into their definitions. One hour at your threshold power is, by definition, a training stress score of exactly 100. Stress grows with the square of intensity. If you train at the same daily load forever, your fitness curve converges on that load. Those statements are true regardless of any particular workout, so they make good tests:',
+        {
+          code: `// One hour exactly at FTP should be IF 1.0 and TSS ~100 by definition.
+XCTAssertEqual(try XCTUnwrap(summary.trainingStressScore), 100, accuracy: 3)`,
+        },
+        'A bug in the formula almost always breaks an identity like that, and the test explains itself when it fails.',
+        { h: 'Round trips and regressions' },
+        'The other big group is round trips: encode a workout as a FIT file, decode it, and check that nothing changed. Export a route as GPX and parse it back. If both directions are mine, the pair has to agree with itself.',
+        "And after an audit in September 2026, every bug that turned up got exactly one regression test in its own file, named for what broke. The file reads like a history of the app's mistakes, and none of them has come back.",
+        'One thing the tests deliberately do not claim: the screen-render tests prove a view draws without crashing, not that it shows the right content, because on macOS the renderer returns a blank image for navigation stacks either way. Writing down what a test does not prove turned out to be as useful as the test.',
+      ],
+    },
+    {
       slug: 'video-over-a-laser',
       title: 'The war with impedance',
       date: '2026-04-12',
@@ -541,6 +641,11 @@ h_scale = 0.5 if use_current_weights else 1.0`,
       ],
     },
   ],
+
+  // Visitor stats with GoatCounter (free, no cookies, no personal data).
+  // Sign up at goatcounter.com, then put your site code here — e.g. 'rslavov'
+  // for rslavov.goatcounter.com. Empty means no analytics script at all.
+  analytics: { goatcounter: '' },
 
   contact: {
     email: 'radoslav.s.slavov@gmail.com',

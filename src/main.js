@@ -1,6 +1,7 @@
 import { cardSpotlight, countUp, observeReveals, scrollEffects, scrollSpy } from './ui.js';
 import {
   bootSequence,
+  cardPreview,
   copyEmail,
   cursor,
   decodeText,
@@ -28,6 +29,7 @@ parallax();
 pageWipe();
 sound();
 copyEmail();
+cardPreview();
 
 const hint = document.querySelector('.scroll-hint');
 window.addEventListener('scroll', () => hint.classList.toggle('gone', window.scrollY > 60), {

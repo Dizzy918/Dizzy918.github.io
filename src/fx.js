@@ -301,10 +301,12 @@ export function parallax() {
   const layers = [
     ...[...document.querySelectorAll('main section h2')]
       .filter((el) => !el.closest('.card'))
-      .map((el) => ({ el, speed: 0.1 })),
+      .map((el) => ({ el, speed: 0.08 })),
     ...[...document.querySelectorAll('.grid, .chips, .timeline, .cta-row')].map((el) => ({
       el,
-      speed: -0.05,
+      // Same direction as the headings, only slower: the gap between a
+      // heading and its content barely changes, so they can never collide.
+      speed: 0.03,
       lean: true,
     })),
   ];
@@ -343,7 +345,14 @@ export function parallax() {
       hero.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0) scale(${1 - p * 0.08})`;
       hero.style.opacity = String(Math.max(0, 1 - p * 1.25));
     }
+    // Phones stack everything in one column with little air between layers;
+    // there, layers stay put and only the hero lifts away.
+    const narrow = window.innerWidth <= 768;
     for (const l of layers) {
+      if (narrow) {
+        if (l.el.style.transform) l.el.style.transform = '';
+        continue;
+      }
       const off = l.mid - y - vh / 2;
       if (Math.abs(off) > vh + l.h) continue;
       l.el.style.transform = `translate3d(0, ${(off * l.speed).toFixed(1)}px, 0)${
@@ -477,4 +486,73 @@ export function copyEmail() {
       if (status) status.textContent = '';
     }, 2200);
   });
+}
+
+/**
+ * Hovering a project card floats a preview of it beside the cursor: the
+ * first screenshot, or the project's link card when it has none. The image
+ * trails the pointer and leans with its speed. Mouse only; nothing under
+ * reduced motion (the case study has the same images).
+ */
+export function cardPreview() {
+  if (!finePointer() || reduced()) return;
+  const cards = [...document.querySelectorAll('.project-card[data-cover]')];
+  if (!cards.length) return;
+
+  const box = document.createElement('div');
+  box.className = 'card-preview';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<img alt="" decoding="async" />';
+  document.body.append(box);
+  const img = box.firstElementChild;
+
+  const pos = { x: 0, y: 0 };
+  const at = { x: 0, y: 0 };
+  let lean = 0;
+  let active = false;
+  let raf = 0;
+  let last = 0;
+
+  const loop = (now) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    const k = 1 - Math.exp(-dt * 9);
+    const dx = pos.x - at.x;
+    at.x += dx * k;
+    at.y += (pos.y - at.y) * k;
+    lean += (Math.max(-8, Math.min(8, dx * 0.05)) - lean) * k;
+    // Keep the preview on screen: flip to the left of the cursor near the edge.
+    const w = box.offsetWidth || 320;
+    const flip = at.x + 40 + w > window.innerWidth - 20;
+    const x = flip ? at.x - 40 - w : at.x + 40;
+    box.style.transform = `translate3d(${x.toFixed(1)}px, ${(at.y - 90).toFixed(1)}px, 0) rotate(${lean.toFixed(2)}deg)`;
+    if (active || Math.abs(dx) > 0.5) raf = requestAnimationFrame(loop);
+    else {
+      raf = 0;
+      last = 0;
+    }
+  };
+
+  window.addEventListener('pointermove', (e) => {
+    pos.x = e.clientX;
+    pos.y = e.clientY;
+    if (active && !raf) raf = requestAnimationFrame(loop);
+  });
+
+  for (const card of cards) {
+    card.addEventListener('pointerenter', (e) => {
+      if (img.getAttribute('src') !== card.dataset.cover) img.src = card.dataset.cover;
+      if (!active) {
+        at.x = pos.x = e.clientX;
+        at.y = pos.y = e.clientY;
+      }
+      active = true;
+      box.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    card.addEventListener('pointerleave', () => {
+      active = false;
+      box.classList.remove('on');
+    });
+  }
 }

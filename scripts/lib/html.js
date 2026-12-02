@@ -41,6 +41,9 @@ export function document_({
   nav,
   main,
   entry,
+  // A GoatCounter site code (the part before .goatcounter.com). Empty: no
+  // analytics at all, not even the script tag.
+  analytics = '',
 }) {
   return `<!doctype html>
 <html lang="en">
@@ -72,7 +75,11 @@ ${head}  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 ${nav}
 ${main}
   <script type="module" src="${esc(entry)}"></script>
-</body>
+${
+  analytics
+    ? `  <script data-goatcounter="https://${esc(analytics)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n`
+    : ''
+}</body>
 </html>
 `;
 }

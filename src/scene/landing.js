@@ -64,6 +64,23 @@ if (boot) {
     mouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
     mouse.moved = 1;
   });
+  // E: on touch screens the finger is the cursor — dragging through the
+  // page pushes the core's particles, and a tap on the hero sets off a burst.
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      const t0 = e.touches[0];
+      if (!t0) return;
+      mouse.x = (t0.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -((t0.clientY / window.innerHeight) * 2 - 1);
+      mouse.moved = 1;
+    },
+    { passive: true }
+  );
+  document.querySelector('#hero')?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || e.target.closest('a, button')) return;
+    document.dispatchEvent(new Event('coreburst'));
+  });
 
   const labels = createLabels(particles, small);
 

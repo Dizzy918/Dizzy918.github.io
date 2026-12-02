@@ -18,11 +18,13 @@ export function hexToRgb(hex) {
  * whose screen positions are reported back so the page can pin labels to
  * them.
  */
-export function createParticles(gl, { count, anchors = 16 }) {
+export function createParticles(gl, { count, anchors = 16, shapes: custom = null }) {
   const program = createProgram(gl, PARTICLES_VS, PARTICLES_FS);
   const lineProgram = createProgram(gl, LINES_VS, LINES_FS);
 
-  const shapes = buildFormations(count);
+  // Callers may bring their own shapes (the 404's debris field); each must be
+  // a Float32Array of count × 3.
+  const shapes = custom ?? buildFormations(count);
   const shapeBuffers = shapes.map((s) => buffer(gl, s));
   const seedData = seeds(count);
   const seedBuffer = buffer(gl, seedData);

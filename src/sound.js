@@ -17,6 +17,13 @@ let drone = null;
 let enabled = false;
 let arrival = 0; // 1 while the contact section is on screen
 
+// J: every landing section has its own harmony. The drone's root moves by
+// these semitones as you scroll (hero, about, projects, awards, skills,
+// notes, experience, contact) — the music follows the particle core's
+// change of shape. Pan: which side of the screen the core sits on.
+const ROOTS = [0, 3, -4, 5, -2, 7, -5, 0];
+const PAN = [0.5, -0.6, 0.6, -0.6, 0, 0, 0.6, 0];
+
 function makeNoise(context) {
   const len = context.sampleRate * 2;
   const buf = context.createBuffer(1, len, context.sampleRate);
@@ -54,6 +61,7 @@ function build() {
     const o = ctx.createOscillator();
     o.type = type;
     o.frequency.value = f;
+    o.base = f;
     const gain = ctx.createGain();
     gain.gain.value = g;
     o.connect(gain).connect(filter);
@@ -142,7 +150,7 @@ function blip({ freq = 1800, to = freq, dur = 0.04, gain = 0.035, type = 'sine' 
 export const sfx = {
   tick: () => blip({ freq: 2400, to: 1900, dur: 0.035, gain: 0.018 }),
   click: () => blip({ freq: 520, to: 180, dur: 0.09, gain: 0.05, type: 'triangle' }),
-  section() {
+  section(index = 0) {
     if (!enabled || !ctx) return;
     // A filtered-noise sweep: the sound of arriving somewhere.
     const t = ctx.currentTime;
@@ -157,7 +165,14 @@ export const sfx = {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.05, t + 0.12);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
-    src.connect(f).connect(g).connect(master);
+    // The sweep comes from the side the core is moving to.
+    if (ctx.createStereoPanner) {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = PAN[index] ?? 0;
+      src.connect(f).connect(g).connect(pan).connect(master);
+    } else {
+      src.connect(f).connect(g).connect(master);
+    }
     src.start(t);
     src.stop(t + 0.7);
   },
@@ -231,7 +246,14 @@ export function sound() {
     if (e.target.closest('a, button:not(.sound-toggle)')) sfx.click();
   });
   document.addEventListener('sectionchange', (e) => {
-    sfx.section();
+    const index = e.detail?.index ?? 0;
+    sfx.section(index);
+    if (ctx && drone) {
+      const ratio = 2 ** ((ROOTS[index] ?? 0) / 12);
+      // Glide, not jump: a two-second portamento into the new chord.
+      for (const o of drone.voices)
+        o.frequency.setTargetAtTime(o.base * ratio, ctx.currentTime, 0.7);
+    }
     arrival = e.detail?.last ? 1 : 0;
     if (ctx && drone) drone.shimmer.gain.setTargetAtTime(arrival * 0.35, ctx.currentTime, 0.8);
   });

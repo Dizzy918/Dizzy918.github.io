@@ -1,6 +1,7 @@
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-800.css';
 
 // Every page is prerendered from src/content.js at build time, so nothing here
 // builds DOM — this module only adds the behaviour that needs JavaScript.
@@ -90,7 +91,8 @@ export function countUp() {
   const nums = document.querySelectorAll('[data-count]');
   if (!nums.length || reducedMotion()) return;
 
-  const format = (el, n) => `${el.dataset.prefix ?? ''}${Math.round(n).toLocaleString('en-US')}`;
+  const format = (el, n) =>
+    `${el.dataset.prefix ?? ''}${Math.round(n).toLocaleString('en-US')}${el.dataset.suffix ?? ''}`;
 
   const run = (el) => {
     const target = Number(el.dataset.count);

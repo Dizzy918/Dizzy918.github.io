@@ -173,6 +173,26 @@ export function planet(count, random) {
   });
 }
 
+/** 404: wreckage — a wide, uneven field of drifting fragments. */
+export function debris(count, random) {
+  return fill(count, () => {
+    const u = random() * TAU;
+    const v = Math.acos(2 * random() - 1);
+    const R = 3 + Math.pow(random(), 0.6) * 4.6;
+    // Clumps: some fragments stay together as pieces of what broke.
+    const clump = Math.floor(random() * 9);
+    const cu = clump * 0.7;
+    const near = random() < 0.35;
+    return near
+      ? [
+          Math.cos(cu) * 4.5 + (random() - 0.5),
+          Math.sin(cu * 1.7) * 2.5 + (random() - 0.5),
+          Math.sin(cu) * 3 + (random() - 0.5),
+        ]
+      : [R * Math.sin(v) * Math.cos(u), R * Math.cos(v) * 0.6, R * Math.sin(v) * Math.sin(u)];
+  });
+}
+
 /** One formation per landing-page section, in page order. */
 export const FORMATIONS = [core, helix, blocks, knot, galaxy, terrain, spiral, planet];
 
