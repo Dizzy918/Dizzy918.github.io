@@ -645,7 +645,7 @@ h_scale = 0.5 if use_current_weights else 1.0`,
   // Visitor stats with GoatCounter (free, no cookies, no personal data).
   // Sign up at goatcounter.com, then put your site code here — e.g. 'rslavov'
   // for rslavov.goatcounter.com. Empty means no analytics script at all.
-  analytics: { goatcounter: '' },
+  analytics: { goatcounter: 'xxdizzy' },
 
   contact: {
     email: 'radoslav.s.slavov@gmail.com',
