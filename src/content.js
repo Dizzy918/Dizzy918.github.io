@@ -37,7 +37,7 @@ export const content = {
 
   about: [
     "I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.",
-    "I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover), joined Erasmus+ exchanges in Stockholm and Romania, and in November my team took first place at Amusnet Hackathon 2.0 with After the Shutter, a 3D game we built in 33 hours.",
+    "I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover), joined Erasmus+ exchanges in Stockholm and Romania, and in November my team took first place at Amusnet Hackathon 2.0 with After the Shutter, a 3D game we built in 36 hours.",
   ],
 
   // The hero badge — one line, links to an anchor on the page.
@@ -52,22 +52,22 @@ export const content = {
       featured: true,
       year: '2026',
       status: '1st place · Amusnet Hackathon 2.0',
-      desc: 'A 3D game about the butterfly effect, built in 33 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at Amusnet Hackathon 2.0.',
+      desc: 'A 3D game about the butterfly effect, built in 36 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at Amusnet Hackathon 2.0.',
       tags: ['Unity 6', 'Blender', 'Three.js', 'Game dev'],
       repo: { url: 'https://github.com/Dizzy918/After-the-Shutter', private: false },
       hero: 'Sixty seconds in 1926. One photograph. A hundred years of consequences.',
       stats: [
-        { value: 33, label: 'hours' },
+        { value: 36, label: 'hours' },
         { value: 19, label: 'endings' },
         { value: 5000, prefix: '€', label: 'first prize' },
       ],
       overview: [
         'A time machine drops you onto a foggy Limehouse wharf on 7 May 1926, in the middle of the General Strike, for exactly sixty seconds. Untie a horse, feed a dog, slip a barge’s rope, bribe a paperboy. Then the press photographer’s flash goes off and you are pulled back to the same wharf today, changed by what you did: a gangster’s skyscraper, a workers’ gin distillery, a football pitch, a world without weekends.',
-        'We built it in 33 hours at Amusnet Hackathon 2.0, on the theme "the butterfly effect", as a team of four, with me on 3D models. The first version ran in the browser on Three.js and cannon-es with twelve endings; we then ported it to Unity 6 (URP) for the final submission, which grew to nineteen endings, Windows, macOS and Linux builds, and full gamepad support. It took first place and the €5,000 first prize.',
+        'We built it in 36 hours at Amusnet Hackathon 2.0, on the theme "the butterfly effect", as a team of four, with me on 3D models. The first version ran in the browser on Three.js and cannon-es with twelve endings; we then ported it to Unity 6 (URP) for the final submission, which grew to nineteen endings, Windows, macOS and Linux builds, and full gamepad support. It took first place and the €5,000 first prize.',
         'My part was the world itself. I modelled the set pieces in Blender — the 1926 dock crane whose hook hangs over the crate in front of the photographer, the Thames barge and its present-day floating garden on the same hull, the Marlowe Wharf flats with real windows, arches, balconies and a penthouse, plane trees, dray carts, a sausage barrow, museum cases, the photographer’s plate case with a hinged lid — and prepared the third-party models so they behaved in-engine: re-skinning the horse with its 28 animations, repainting a truck as a 1926 London lorry with separate wheels. Between models I fixed what playtests turned up: shaky walking on Macs, the camera clipping into walls, people gliding instead of walking.',
       ],
       highlights: [
-        'First place at Amusnet Hackathon 2.0 — 33 hours, €5,000 first prize',
+        'First place at Amusnet Hackathon 2.0 — 36 hours, €5,000 first prize',
         'Nineteen endings decided by cause and effect, including a secret one for changing five things in one run',
         'Shipped twice in one weekend: a Three.js browser version, then a Unity 6 port for Windows, macOS and Linux',
         'Team-made Blender models: the dock crane, the barge, the wharf buildings, carts, cases, bollards, rope and chain',
@@ -416,7 +416,7 @@ export const content = {
       highlight: true,
       kicker: 'November 2026',
       title: 'Amusnet Hackathon 2.0 — first place',
-      body: 'Thirty-three hours on the theme "the butterfly effect". Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.',
+      body: 'Thirty-six hours on the theme "the butterfly effect". Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.',
       stat: { value: 5000, prefix: '€', label: 'first prize' },
       link: { href: '/projects/after-the-shutter.html', label: 'The game →' },
     },
@@ -448,7 +448,7 @@ export const content = {
     {
       period: 'November 2026',
       title: 'Amusnet Hackathon 2.0 — first place',
-      body: 'After the Shutter, a 3D butterfly-effect game built in 33 hours. I built the world in Blender and fixed what playtests found.',
+      body: 'After the Shutter, a 3D butterfly-effect game built in 36 hours. I built the world in Blender and fixed what playtests found.',
     },
     {
       period: 'September 2026',
@@ -526,14 +526,14 @@ auto_exposure_max: 2290`,
       ],
     },
     {
-      slug: 'a-game-in-33-hours',
-      title: 'Building a game in 33 hours, twice',
+      slug: 'a-game-in-36-hours',
+      title: 'Building a game in 36 hours, twice',
       date: '2026-12-02',
       dateLabel: 'December 2026',
       summary:
         'How a team of four shipped a browser game and then a Unity port of it in one hackathon weekend — and won Amusnet Hackathon 2.0.',
       body: [
-        'Amusnet Hackathon 2.0 gave us 33 hours and one theme: the butterfly effect. Our answer was After the Shutter — sixty seconds on a foggy London wharf in 1926, one photograph, and a present day that changes depending on what you did. We were four people; my job was the world itself, in Blender.',
+        'Amusnet Hackathon 2.0 gave us 36 hours and one theme: the butterfly effect. Our answer was After the Shutter — sixty seconds on a foggy London wharf in 1926, one photograph, and a present day that changes depending on what you did. We were four people; my job was the world itself, in Blender.',
         { h: 'A plan with two fixed points' },
         'Before writing any code the team agreed on a build plan with exactly two deadlines that could not move: a grey-box milestone on Saturday evening, where the whole game is playable start to finish with placeholder boxes, and a feature freeze at 07:00 on Sunday. Everything else could slip, as long as it slipped by cutting from its own "nice to have" list rather than eating the next phase.',
         'That rule mattered more than any technical choice. The first version — Three.js and cannon-es, running in the browser — had all twelve endings working as grey boxes before anything looked good. Only then did models replace boxes.',

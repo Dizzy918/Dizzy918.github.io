@@ -115,7 +115,7 @@ heading('Awards & certificates')
 entry(
     'Amusnet Hackathon 2.0 — first place',
     'November 2026',
-    'After the Shutter, a 3D butterfly-effect game built in 33 hours by a team of four '
+    'After the Shutter, a 3D butterfly-effect game built in 36 hours by a team of four '
     '(€5,000 first prize). I built the 3D world in Blender and fixed playtest issues in Unity.',
 )
 
