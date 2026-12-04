@@ -153,11 +153,13 @@ test('the feed lists every note, newest first, with RFC 822 dates', () => {
   }
 });
 
-test('the feed is stable across builds', () => {
+test('the feed is stable across builds', (t) => {
   // lastBuildDate must follow the newest post, not the clock, or every
   // build would rewrite the file and the CI drift check would fail.
-  assert.equal(feed(content), feed(content));
-  assert.ok(!feed(content).includes(String(new Date().getUTCMilliseconds())));
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2030-01-01T00:00:00Z') });
+  const first = feed(content);
+  t.mock.timers.setTime(Date.parse('2031-06-15T12:34:56Z'));
+  assert.equal(feed(content), first);
 });
 
 test('every page advertises the feed and the icon set', () => {
