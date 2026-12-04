@@ -37,7 +37,7 @@ export const content = {
 
   about: [
     "I'm Radoslav — a software developer with a soft spot for projects where code meets the physical world: sound, sensors, lasers, and the screens people carry with them. Right now I'm building Pulsa, an app that turns the sounds around you into vibration on the wrist for deaf and hard-of-hearing users.",
-    "I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover), joined Erasmus+ exchanges in Stockholm and Romania, and in November my team took first place at Amusnet Hackathon 2.0 with After the Shutter, a 3D game we built in 36 hours.",
+    "I'm in my final year at TUES — the Technological School of Electronic Systems in Sofia (class of 2027). In 2026 I interned at Engineer Access (Python job-ingestion pipelines) and at Raisen (stereo vision for an autonomous rover) and joined Erasmus+ exchanges in Stockholm and Romania.",
   ],
 
   // The hero badge — one line, links to an anchor on the page.
@@ -52,14 +52,13 @@ export const content = {
       featured: true,
       year: '2026',
       status: '1st place · Amusnet Hackathon 2.0',
-      desc: 'A 3D game about the butterfly effect, built in 36 hours: sixty seconds on a 1926 London wharf, nineteen endings. Won first place at Amusnet Hackathon 2.0.',
+      desc: 'A 3D game about the butterfly effect, built in 36 hours: sixty seconds on a 1926 London wharf, nineteen endings.',
       tags: ['Unity 6', 'Blender', 'Three.js', 'Game dev'],
       repo: { url: 'https://github.com/Dizzy918/After-the-Shutter', private: false },
       hero: 'Sixty seconds in 1926. One photograph. A hundred years of consequences.',
       stats: [
         { value: 36, label: 'hours' },
         { value: 19, label: 'endings' },
-        { value: 5000, prefix: '€', label: 'first prize' },
       ],
       overview: [
         'A time machine drops you onto a foggy Limehouse wharf on 7 May 1926, in the middle of the General Strike, for exactly sixty seconds. Untie a horse, feed a dog, slip a barge’s rope, bribe a paperboy. Then the press photographer’s flash goes off and you are pulled back to the same wharf today, changed by what you did: a gangster’s skyscraper, a workers’ gin distillery, a football pitch, a world without weekends.',
@@ -381,7 +380,6 @@ export const content = {
   // The numbers strip on the landing page. Keep every one checkable.
   stats: [
     { value: 8, label: 'projects with case studies' },
-    { value: 1, prefix: '#', label: 'Amusnet Hackathon 2.0' },
     { value: 2, label: 'internships' },
     { value: 1000, suffix: '+', label: 'automated tests across projects' },
   ],
@@ -417,7 +415,6 @@ export const content = {
       kicker: 'November 2026',
       title: 'Amusnet Hackathon 2.0 — first place',
       body: 'Thirty-six hours on the theme "the butterfly effect". Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.',
-      stat: { value: 5000, prefix: '€', label: 'first prize' },
       link: { href: '/projects/after-the-shutter.html', label: 'The game →' },
     },
     {
@@ -445,11 +442,6 @@ export const content = {
   ],
 
   timeline: [
-    {
-      period: 'November 2026',
-      title: 'Amusnet Hackathon 2.0 — first place',
-      body: 'After the Shutter, a 3D butterfly-effect game built in 36 hours. I built the world in Blender and fixed what playtests found.',
-    },
     {
       period: 'September 2026',
       title: 'Erasmus+ Youth Exchange — Izvoare, Romania',
