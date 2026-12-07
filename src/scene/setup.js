@@ -25,17 +25,19 @@ export function bootScene() {
   }
   if (!gl) return null;
 
-  let points;
-  let lines;
-  let streaks;
+  // The shared programs, keyed by object kind. Built again whenever a lost
+  // context comes back (see below).
+  const programFor = {};
+  const buildPrograms = () => {
+    programFor.points = createProgram(gl, POINTS_VS, POINTS_FS);
+    programFor.lines = createProgram(gl, LINES_VS, LINES_FS);
+    programFor.streak = createProgram(gl, STREAK_VS, STREAK_FS);
+  };
   try {
-    points = createProgram(gl, POINTS_VS, POINTS_FS);
-    lines = createProgram(gl, LINES_VS, LINES_FS);
-    streaks = createProgram(gl, STREAK_VS, STREAK_FS);
+    buildPrograms();
   } catch {
     return null;
   }
-  const programFor = { points, lines, streak: streaks };
 
   // A hidden or not-yet-laid-out window reports 0, which would make the
   // camera aspect NaN and blank the scene for good.
@@ -91,7 +93,12 @@ export function bootScene() {
   const view = identity();
   const model = identity();
 
+  // False while the context is lost, and for good if it never comes back
+  // whole: drawing with handles from a dead context only produces errors.
+  let live = true;
+
   function draw() {
+    if (!live) return;
     gl.clearColor(fog[0], fog[1], fog[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
@@ -181,9 +188,25 @@ export function bootScene() {
     window.addEventListener('resize', applySize);
   }
 
-  // Losing the context leaves a frozen canvas. preventDefault lets the
-  // browser hand it back, and restore rebuilds what lives on the GPU.
-  canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+  // A lost context (a GPU reset, the browser reclaiming memory) takes every
+  // program and buffer with it. preventDefault asks for the context back;
+  // when it returns, the shared programs are rebuilt here and every object
+  // in the scene that owns GPU memory rebuilds its own through restore().
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    live = false;
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      buildPrograms();
+      for (const o of objects) o.restore?.();
+    } catch {
+      return;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    live = true;
+    requestFrame();
+  });
 
   function start(frame) {
     let last = performance.now();

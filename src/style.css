@@ -77,26 +77,24 @@ button:focus-visible,
    Kept before the component rules: components that also animate on hover
    declare their own combined transition lists, which must win.
    --reveal-delay staggers only the reveal properties, never hover effects.
-   visibility keeps hidden elements out of the tab order until revealed. */
+   Opacity only, never visibility: content waiting to fade in must still be
+   reachable with Tab and read by screen readers. Focus shows it at once. */
 .reveal {
   opacity: 0;
   translate: 0 18px;
-  visibility: hidden;
   transition:
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
-.reveal.visible {
+.reveal.visible,
+.reveal:focus-within {
   opacity: 1;
   translate: 0 0;
-  visibility: visible;
 }
 /* Without JS the reveal animation never runs — show everything. */
 html:not(.js) .reveal {
   opacity: 1;
   translate: none;
-  visibility: visible;
 }
 
 /* ---- nav ---- */
@@ -292,8 +290,7 @@ h1 {
     border-color 0.4s var(--ease),
     background 0.4s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
 .project-card:hover {
   border-color: var(--border-strong);
@@ -371,8 +368,7 @@ h1 {
     color 0.3s var(--ease),
     border-color 0.3s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
 .chip:hover {
   color: var(--text);
@@ -636,8 +632,7 @@ footer {
     border-color 0.4s var(--ease),
     background 0.4s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
 .note-card:hover {
   border-color: var(--border-strong);
@@ -725,6 +720,22 @@ footer {
   background: rgba(6, 7, 9, 0.94);
   color: var(--text);
   overflow: hidden;
+  /* A click on the dark area closes it. */
+  cursor: zoom-out;
+  /* One-finger drags belong to the swipe handler in lightbox.js. Left to the
+     browser, a sideways drag becomes a pan and cancels the pointer before
+     the swipe can finish. Pinch-zoom still works. */
+  touch-action: pinch-zoom;
+}
+.lightbox img,
+.lightbox p {
+  cursor: default;
+}
+/* The page behind an open lightbox stays where it was: no wheel, drag or
+   keyboard scrolling underneath. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 .lightbox[open] {
   display: flex;
@@ -873,8 +884,7 @@ footer {
   transition:
     border-color 0.3s var(--ease),
     opacity 1s var(--ease),
-    translate 1s var(--ease),
-    visibility 1s;
+    translate 1s var(--ease);
 }
 .badge:hover {
   border-color: var(--text);
@@ -992,8 +1002,7 @@ footer {
     border-color 0.4s var(--ease),
     background 0.4s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
 
 /* ---- awards ---- */
@@ -1221,8 +1230,13 @@ body::after {
 
 /* ---- cursor ---- */
 .has-cursor,
-.has-cursor * {
+.has-cursor :not(.lightbox, .lightbox *) {
   cursor: none !important;
+}
+/* An open lightbox is in the top layer, above the custom cursor, so it keeps
+   the system cursors (see .lightbox) and the dot and ring step aside. */
+html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
+  opacity: 0;
 }
 .cursor-dot,
 .cursor-ring {
@@ -1322,9 +1336,11 @@ body::after {
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
+/* The ticks run down the right edge just inside the frame's side label
+   (.fl.right, 22–38px from the edge), not on top of it. */
 .hud-ticks {
   position: fixed;
-  right: 22px;
+  right: 48px;
   top: 50%;
   translate: 0 -50%;
   list-style: none;
@@ -1431,7 +1447,6 @@ body::after {
   .reveal {
     opacity: 1;
     translate: none;
-    visibility: visible;
     transition: none;
   }
   .scroll-hint,
@@ -1576,7 +1591,6 @@ body::after {
   .reveal {
     opacity: 1 !important;
     translate: none !important;
-    visibility: visible !important;
     transition: none !important;
   }
 
@@ -1641,8 +1655,8 @@ body::after {
 .has-cursor .btn,
 .has-cursor .badge,
 .has-cursor .social {
-  transition-property: background, border-color, color, opacity, translate, transform, visibility;
-  transition-duration: 0.3s, 0.3s, 0.3s, 1s, 1s, 0.45s, 1s;
+  transition-property: background, border-color, color, opacity, translate, transform;
+  transition-duration: 0.3s, 0.3s, 0.3s, 1s, 1s, 0.45s;
   transition-timing-function: var(--ease);
 }
 
@@ -1828,8 +1842,7 @@ section[data-word]::before {
     background-color 0.4s var(--ease),
     transform 0.5s var(--ease),
     opacity 1s var(--ease) var(--reveal-delay, 0s),
-    translate 1s var(--ease) var(--reveal-delay, 0s),
-    visibility 1s var(--reveal-delay, 0s);
+    translate 1s var(--ease) var(--reveal-delay, 0s);
 }
 @property --bs {
   syntax: '<length>';
@@ -1841,6 +1854,16 @@ section[data-word]::before {
 .card.note-card:hover,
 .gallery figure:hover {
   --bs: 16px;
+}
+
+/* The frame's side labels and the section ticks take the outer 70px of each
+   side. Keep the landing page's (and the 404's) content out of that lane
+   wherever they are shown; past about 1220px the centred container clears
+   it by itself. */
+@media (min-width: 769px) {
+  #main > section {
+    padding-inline: 88px;
+  }
 }
 
 @media (max-width: 768px) {

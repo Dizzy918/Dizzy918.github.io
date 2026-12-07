@@ -29,6 +29,9 @@ export function createStars(gl, small) {
         size: sizes[i],
         opacity: opacities[i],
         transform,
+        restore() {
+          this.buffer = buffer(gl, pos);
+        },
       },
       streak: {
         kind: 'streak',
@@ -39,6 +42,10 @@ export function createStars(gl, small) {
         opacity: 0,
         stretch: 0,
         transform,
+        restore() {
+          this.buffer = buffer(gl, pairs);
+          this.ends = buffer(gl, ends);
+        },
       },
     };
   });

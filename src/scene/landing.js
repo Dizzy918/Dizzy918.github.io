@@ -39,13 +39,17 @@ if (boot) {
   if (small) ps.size = 0.13;
 
   // A geodesic cage around the core, only on the hero.
+  const cageShape = icosahedron(5.6, 1);
   const cage = {
     kind: 'lines',
-    buffer: buffer(gl, icosahedron(5.6, 1)),
-    count: icosahedron(5.6, 1).length / 3,
+    buffer: buffer(gl, cageShape),
+    count: cageShape.length / 3,
     color: rgb(0xffffff),
     opacity: 0.12,
     transform: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+    restore() {
+      this.buffer = buffer(gl, cageShape);
+    },
   };
   scene.add(cage, particles);
 

@@ -215,7 +215,23 @@ export function sound() {
   button.innerHTML =
     '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label" aria-hidden="true">Sound</span>';
   nav.append(button);
-  button.addEventListener('click', () => setEnabled(!enabled, button));
+
+  // A remembered "on" that is still waiting for a gesture (below). Clicking
+  // the toggle in that state means "off", like any other press of a button
+  // that shows as on — and the wait is over either way.
+  let pending = null;
+  const settle = () => {
+    if (!pending) return;
+    window.removeEventListener('pointerdown', pending, true);
+    window.removeEventListener('keydown', pending, true);
+    button.classList.remove('pending');
+    pending = null;
+  };
+  button.addEventListener('click', () => {
+    const on = enabled || Boolean(pending);
+    settle();
+    setEnabled(!on, button);
+  });
 
   let wanted = false;
   try {
@@ -227,15 +243,14 @@ export function sound() {
     // Remembered "on": show it, start on the first gesture the browser allows.
     button.classList.add('on', 'pending');
     button.setAttribute('aria-pressed', 'true');
-    const start = (e) => {
-      if (enabled || e.target.closest?.('.sound-toggle')) return;
-      window.removeEventListener('pointerdown', start, true);
-      window.removeEventListener('keydown', start, true);
-      button.classList.remove('pending');
+    pending = (e) => {
+      // The toggle's own press is handled by its click listener.
+      if (e.target.closest?.('.sound-toggle')) return;
+      settle();
       setEnabled(true, button);
     };
-    window.addEventListener('pointerdown', start, true);
-    window.addEventListener('keydown', start, true);
+    window.addEventListener('pointerdown', pending, true);
+    window.addEventListener('keydown', pending, true);
   }
 
   document.addEventListener('pointerover', (e) => {

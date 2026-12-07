@@ -129,8 +129,13 @@ export function lightbox() {
     }
   });
 
-  // Swipe between shots on touch screens.
+  // Swipe between shots on touch screens. The dialog's touch-action keeps
+  // the browser from claiming a sideways drag as a pan (which would cancel
+  // the pointer before pointerup); a cancel for any other reason drops it.
   let x0 = null;
+  dialog.addEventListener('pointercancel', () => {
+    x0 = null;
+  });
   dialog.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') x0 = e.clientX;
   });
