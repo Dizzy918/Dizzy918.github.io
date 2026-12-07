@@ -11,18 +11,41 @@ export function observeReveals() {
   // with it the reveal animation) instead of falling back to plain text.
   document.documentElement.classList.add('ready');
 
+  const reveal = (el) => {
+    el.classList.add('visible');
+    io.unobserve(el);
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
+      // The prerendered --reveal-delay staggers a whole grid as if it arrived
+      // at once. Rows that scroll in later (and every card on a one-column
+      // phone) would wait out the delays of the siblings above them, so
+      // re-stagger by position among the siblings arriving in this batch.
+      const batch = new Map();
       for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        if (el.style.getPropertyValue('--reveal-delay')) {
+          const k = batch.get(el.parentElement) ?? 0;
+          el.style.setProperty('--reveal-delay', `${k * 110}ms`);
         }
+        batch.set(el.parentElement, (batch.get(el.parentElement) ?? 0) + 1);
+        reveal(el);
       }
     },
     { threshold: 0.15 }
   );
   document.querySelectorAll('.reveal').forEach((r) => io.observe(r));
+
+  // Tabbing into a card the reader has not scrolled to yet shows it at once,
+  // rather than putting a focus ring on something still transparent.
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest?.('.reveal:not(.visible)');
+    if (!el) return;
+    el.style.setProperty('--reveal-delay', '0s');
+    reveal(el);
+  });
 }
 
 /**

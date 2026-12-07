@@ -19,15 +19,10 @@ export function hexToRgb(hex) {
  * them.
  */
 export function createParticles(gl, { count, anchors = 16, shapes: custom = null }) {
-  const program = createProgram(gl, PARTICLES_VS, PARTICLES_FS);
-  const lineProgram = createProgram(gl, LINES_VS, LINES_FS);
-
   // Callers may bring their own shapes (the 404's debris field); each must be
   // a Float32Array of count × 3.
   const shapes = custom ?? buildFormations(count);
-  const shapeBuffers = shapes.map((s) => buffer(gl, s));
   const seedData = seeds(count);
-  const seedBuffer = buffer(gl, seedData);
 
   // Constellation anchors: evenly spaced particle indices, so they land on
   // every part of each shape.
@@ -41,9 +36,24 @@ export function createParticles(gl, { count, anchors = 16, shapes: custom = null
     if (k % 2 === 0) links.push([k, (k + 3) % anchors]);
   }
   const lineData = new Float32Array(links.length * 6);
-  const lineBuffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
+
+  // Everything that lives on the GPU. Built once here, and again by setup.js
+  // if the browser drops the WebGL context and later hands it back.
+  let program;
+  let lineProgram;
+  let shapeBuffers;
+  let seedBuffer;
+  let lineBuffer;
+  function upload() {
+    program = createProgram(gl, PARTICLES_VS, PARTICLES_FS);
+    lineProgram = createProgram(gl, LINES_VS, LINES_FS);
+    shapeBuffers = shapes.map((s) => buffer(gl, s));
+    seedBuffer = buffer(gl, seedData);
+    lineBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
+  }
+  upload();
 
   const model = identity();
   const state = {
@@ -107,6 +117,7 @@ export function createParticles(gl, { count, anchors = 16, shapes: custom = null
     kind: 'custom',
     state,
     anchorWorld,
+    rebuild: upload,
     draw({ projection, view, fog, height }) {
       object.projection = projection;
       object.view = view;

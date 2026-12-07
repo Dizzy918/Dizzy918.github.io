@@ -24,6 +24,7 @@ export function createStars(gl, small) {
       dots: {
         kind: 'points',
         buffer: buffer(gl, pos),
+        data: pos, // kept to re-upload after a lost context (setup.js)
         count,
         color: rgb(tints[i]),
         size: sizes[i],
@@ -34,6 +35,8 @@ export function createStars(gl, small) {
         kind: 'streak',
         buffer: buffer(gl, pairs),
         ends: buffer(gl, ends),
+        data: pairs,
+        endsData: ends,
         count: count * 2,
         color: rgb(tints[i]),
         opacity: 0,

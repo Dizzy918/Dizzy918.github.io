@@ -1,5 +1,5 @@
-"""Render the favicon set: public/favicon.svg, favicon-32.png and
-apple-touch-icon.png.
+"""Render the favicon set: public/favicon.svg, favicon-32.png, favicon.ico
+and apple-touch-icon.png.
 
 The mark is the site's logo ring — a hairline circle on near-black, the same
 shape the header uses. Drawn at 8x and downscaled so the thin stroke stays
@@ -59,6 +59,12 @@ print('wrote public/favicon.svg')
 
 # Transparent, so it sits on whatever chrome the browser draws behind a tab.
 save(ring(32, None), REPO / 'public/favicon-32.png')
+
+# /favicon.ico is still asked for by name — by browsers showing the feed, the
+# sitemap or the résumé PDF, and by crawlers — whatever the <link> tags say.
+ico = REPO / 'public/favicon.ico'
+ring(48, None).save(ico, sizes=[(16, 16), (32, 32), (48, 48)])
+print(f'wrote {ico.relative_to(REPO)} ({ico.stat().st_size} B)')
 
 # Opaque and inset: iOS ignores transparency and crops to a rounded square.
 save(ring(180, BG, padding=0.22), REPO / 'public/apple-touch-icon.png')

@@ -198,6 +198,11 @@ function setEnabled(on, button) {
     blip({ freq: 880, to: 1320, dur: 0.12, gain: 0.04 });
   } else if (ctx) {
     master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+    // Once the fade is done, stop the graph: a silent drone still costs a
+    // phone's battery. resume() above starts it again.
+    setTimeout(() => {
+      if (!enabled) ctx.suspend();
+    }, 1500);
   }
 }
 
@@ -215,7 +220,24 @@ export function sound() {
   button.innerHTML =
     '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label" aria-hidden="true">Sound</span>';
   nav.append(button);
-  button.addEventListener('click', () => setEnabled(!enabled, button));
+
+  let pending = null;
+  const settle = () => {
+    if (!pending) return;
+    window.removeEventListener('pointerdown', pending, true);
+    window.removeEventListener('keydown', pending, true);
+    button.classList.remove('pending');
+    pending = null;
+  };
+
+  // The button toggles what it shows. While a remembered "on" is still
+  // waiting for a gesture it shows on, so a click means off — and the
+  // waiting start is dropped, or the next click anywhere would undo that.
+  button.addEventListener('click', () => {
+    const showing = button.getAttribute('aria-pressed') === 'true';
+    settle();
+    setEnabled(!showing, button);
+  });
 
   let wanted = false;
   try {
@@ -227,15 +249,13 @@ export function sound() {
     // Remembered "on": show it, start on the first gesture the browser allows.
     button.classList.add('on', 'pending');
     button.setAttribute('aria-pressed', 'true');
-    const start = (e) => {
-      if (enabled || e.target.closest?.('.sound-toggle')) return;
-      window.removeEventListener('pointerdown', start, true);
-      window.removeEventListener('keydown', start, true);
-      button.classList.remove('pending');
+    pending = (e) => {
+      if (e.target.closest?.('.sound-toggle')) return;
+      settle();
       setEnabled(true, button);
     };
-    window.addEventListener('pointerdown', start, true);
-    window.addEventListener('keydown', start, true);
+    window.addEventListener('pointerdown', pending, true);
+    window.addEventListener('keydown', pending, true);
   }
 
   document.addEventListener('pointerover', (e) => {

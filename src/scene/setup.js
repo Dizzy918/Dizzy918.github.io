@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { createStars } from './stars.js';
-import { compose, createProgram, identity, lookAt, perspective, rgb } from './gl.js';
+import { buffer, compose, createProgram, identity, lookAt, perspective, rgb } from './gl.js';
 import { LINES_FS, LINES_VS, POINTS_FS, POINTS_VS, STREAK_FS, STREAK_VS } from './shaders.js';
 
 // Shared bootstrap for every page: GL context, camera, star layers, resize
@@ -25,17 +25,17 @@ export function bootScene() {
   }
   if (!gl) return null;
 
-  let points;
-  let lines;
-  let streaks;
+  const programFor = {};
+  const compilePrograms = () => {
+    programFor.points = createProgram(gl, POINTS_VS, POINTS_FS);
+    programFor.lines = createProgram(gl, LINES_VS, LINES_FS);
+    programFor.streak = createProgram(gl, STREAK_VS, STREAK_FS);
+  };
   try {
-    points = createProgram(gl, POINTS_VS, POINTS_FS);
-    lines = createProgram(gl, LINES_VS, LINES_FS);
-    streaks = createProgram(gl, STREAK_VS, STREAK_FS);
+    compilePrograms();
   } catch {
     return null;
   }
-  const programFor = { points, lines, streak: streaks };
 
   // A hidden or not-yet-laid-out window reports 0, which would make the
   // camera aspect NaN and blank the scene for good.
@@ -91,7 +91,11 @@ export function bootScene() {
   const view = identity();
   const model = identity();
 
+  let lost = false;
+
   function draw() {
+    // Every call would fail against a lost context, and log a warning each.
+    if (lost) return;
     gl.clearColor(fog[0], fog[1], fog[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
@@ -181,9 +185,34 @@ export function bootScene() {
     window.addEventListener('resize', applySize);
   }
 
-  // Losing the context leaves a frozen canvas. preventDefault lets the
-  // browser hand it back, and restore rebuilds what lives on the GPU.
-  canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+  // The browser can drop the context at any time (iOS does it to background
+  // tabs; a GPU reset does it anywhere). preventDefault lets it hand the
+  // context back; every program and buffer from before is dead by then, so
+  // restore re-creates them from the data the objects kept. The scene's
+  // state — scroll, shapes, timers — lives in JS and carries straight on.
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    lost = true;
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      compilePrograms();
+      for (const o of objects) {
+        if (o.kind === 'custom') {
+          o.rebuild?.();
+          continue;
+        }
+        o.buffer = buffer(gl, o.data);
+        if (o.endsData) o.ends = buffer(gl, o.endsData);
+      }
+    } catch {
+      // Could not rebuild: stay on the flat background rather than throw.
+      return;
+    }
+    lost = false;
+    resizeCanvas();
+    requestFrame();
+  });
 
   function start(frame) {
     let last = performance.now();
