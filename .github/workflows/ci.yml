@@ -46,7 +46,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
+      # Only the headless shell, and no --with-deps: the runner image already
+      # has the libraries it needs, and the apt step that would add fonts on
+      # top once took ten minutes on a slow mirror.
+      - run: npx playwright install --only-shell chromium
       - run: npm run e2e
 
   # Every push to main that passes the checks above goes live on GitHub Pages
