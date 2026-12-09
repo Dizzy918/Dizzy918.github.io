@@ -39,8 +39,9 @@ Optional per-project fields:
 | `media`    | `[{ src, alt, caption?, width, height }]` | renders the screenshot gallery              |
 | `featured` | `true`                                    | slightly brighter card border               |
 | `stats`    | `[{ value, prefix?, label }]`             | counting numbers under the page title       |
+| `press`    | `[{ url, label, lang? }]`                 | "label ↗" links to coverage on other sites  |
 
-Awards live in `content.awards` (`kicker`, `title`, `body`, optional `stat`, `link`, and `highlight` for the animated border). The hero pill is `content.badge`.
+Awards live in `content.awards` (`kicker`, `title`, `body`, optional `stat`, `link`, `press`, and `highlight` for the animated border). Notes take `press` too. `lang` on a press link becomes its `hreflang`, for coverage that is not in English. The hero pill is `content.badge`.
 
 ### Deployment
 

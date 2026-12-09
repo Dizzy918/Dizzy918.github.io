@@ -41,13 +41,22 @@ def heading(text):
     pdf.ln(0.6)
 
 
-def entry(title, meta, body):
+def entry(title, meta, body, link=None):
+    """`link` is an optional (label, url) shown after the meta, underlined so
+    it reads as clickable in a PDF viewer."""
     pdf.set_font('Inter', 'B', 10)
     pdf.set_text_color(*INK)
     pdf.cell(pdf.get_string_width(title) + 1, 5.2, title)
     pdf.set_font('Inter', '', 9)
     pdf.set_text_color(*MUTED)
-    pdf.cell(0, 5.2, f'  ·  {meta}', new_x='LMARGIN', new_y='NEXT')
+    if link:
+        label, url = link
+        lead = f'  ·  {meta}  ·  '
+        pdf.cell(pdf.get_string_width(lead), 5.2, lead)
+        pdf.set_font('Inter', 'U', 9)
+        pdf.cell(0, 5.2, label, link=url, new_x='LMARGIN', new_y='NEXT')
+    else:
+        pdf.cell(0, 5.2, f'  ·  {meta}', new_x='LMARGIN', new_y='NEXT')
     pdf.set_font('Inter', '', 9.5)
     pdf.set_text_color(*INK)
     pdf.multi_cell(FULL, 4.3, body)
@@ -112,11 +121,15 @@ rule()
 
 # --- awards ----------------------------------------------------------
 heading('Awards & certificates')
+# The school's report of the win, from the same entry the site links it from.
+amusnet = next(a for a in content['awards'] if a['title'].startswith('Amusnet'))
+news = (amusnet['press'][0]['label'], amusnet['press'][0]['url']) if amusnet.get('press') else None
 entry(
     'Amusnet Hackathon 2.0 — first place',
     'November 2026',
     'After the Shutter, a 3D butterfly-effect game built in 36 hours by a team of four '
     '(€5,000 first prize). I built the 3D world in Blender and fixed playtest issues in Unity.',
+    link=news,
 )
 
 entry(

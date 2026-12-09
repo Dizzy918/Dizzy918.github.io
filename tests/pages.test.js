@@ -181,6 +181,24 @@ test('awards render on the landing page with their numbers prerendered', () => {
   }
 });
 
+test('press coverage links out from the project, award and note that carry it', () => {
+  const carriers = [
+    ...content.projects.filter((p) => p.press).map((p) => [`projects/${p.slug}.html`, p.press]),
+    ...content.notes.filter((n) => n.press).map((n) => [`notes/${n.slug}.html`, n.press]),
+    ...content.awards.filter((a) => a.press).map((a) => ['index.html', a.press]),
+  ];
+  assert.ok(carriers.length, 'no press links configured');
+  for (const [path, press] of carriers) {
+    for (const x of press) {
+      const tag = byPath.get(path).match(new RegExp(`<a [^>]*href="${esc(x.url)}"[^>]*>`))?.[0];
+      assert.ok(tag, `${path} is missing ${x.url}`);
+      // External: a new tab, no referrer, and the page's language when it isn't English.
+      assert.match(tag, /target="_blank" rel="noreferrer"/);
+      if (x.lang) assert.ok(tag.includes(`hreflang="${x.lang}"`), `${path}: no hreflang`);
+    }
+  }
+});
+
 test('the hero name stays readable to assistive tech after splitting into letters', () => {
   const index = byPath.get('index.html');
   assert.match(index, new RegExp(`<h1 class="split" aria-label="${esc(content.name)}">`));

@@ -24,6 +24,17 @@ const url = (c, path) => `${c.site}${path}`;
 /** Staggered reveal delay, matching what the old client-side render used. */
 const delay = (i, step) => (i ? ` style="--reveal-delay:${i * step}ms"` : '');
 
+/** Coverage on another site. Says the page's language, so a reader (and a
+ *  screen reader) is not surprised by a page in Bulgarian. */
+function pressLinks(list, cls, indent) {
+  return (list ?? []).map(
+    (x) =>
+      `${indent}<a class="${cls}" href="${esc(x.url)}"${
+        x.lang ? ` hreflang="${esc(x.lang)}"` : ''
+      } target="_blank" rel="noreferrer">${esc(x.label)} ↗</a>`
+  );
+}
+
 function repoLink(repo) {
   if (repo?.private) return '<span class="plink soon">Private repo</span>';
   if (repo?.url) {
@@ -83,9 +94,12 @@ function awardCard(a, i) {
           <h3>${esc(a.title)}</h3>
           <p class="muted">${esc(a.body)}</p>
 ${a.stat ? `          <div class="stats">${stat(a.stat)}</div>\n` : ''}${
-    a.link
+    a.link || a.press?.length
       ? `          <div class="card-links">
-            <a class="plink" href="${esc(a.link.href)}">${esc(a.link.label)}</a>
+${join([
+  a.link && `            <a class="plink" href="${esc(a.link.href)}">${esc(a.link.label)}</a>`,
+  ...pressLinks(a.press, 'plink', '            '),
+])}
           </div>\n`
       : ''
   }        </article>`;
@@ -266,6 +280,7 @@ export function projectPage(c, p, prev, next) {
         ? '          <span class="meta-chip">Private repo</span>'
         : p.repo?.url &&
           `          <a class="meta-chip link" href="${esc(p.repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>`,
+      ...pressLinks(p.press, 'meta-chip link', '          '),
     ],
     '\n'
   );
@@ -371,7 +386,10 @@ export function notePage(c, n, prev, next) {
       <h1>${esc(n.title)}</h1>
       <p class="lede">${esc(n.summary)}</p>
       <div class="meta-row">
-        <span class="meta-chip"><time datetime="${esc(n.date)}">${esc(n.dateLabel)}</time></span>
+${join([
+  `        <span class="meta-chip"><time datetime="${esc(n.date)}">${esc(n.dateLabel)}</time></span>`,
+  ...pressLinks(n.press, 'meta-chip link', '        '),
+])}
       </div>
     </header>
 

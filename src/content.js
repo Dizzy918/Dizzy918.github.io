@@ -15,10 +15,19 @@
 //
 // Optional per-project fields:
 //   live:  { url, label }   a link to the running thing
+//   press: [{ url, label, lang }]  coverage elsewhere; also works on awards
+//          and notes. `lang` is the page's language (rendered as hreflang)
 //   retro: [ 'string', … ]  "what I'd do differently" bullets
 //   media: [{ src: '/media/pulsa-watch.png', alt: 'Pulsa on Apple Watch', caption: 'optional' }]
 //          drop the files in public/media/ — see README
 // ============================================================
+
+// The school's own report of the Amusnet win (in Bulgarian, names the team).
+const AMUSNET_NEWS = {
+  url: 'https://elsys-bg.org/novini-i-sybitija/novini/tues-s-pyrvo-mjasto-na-amusnet-hackathon-2-0-992',
+  label: 'TUES news (BG)',
+  lang: 'bg',
+};
 
 export const content = {
   name: 'Radoslav Slavov',
@@ -55,6 +64,7 @@ export const content = {
       desc: 'A 3D game about the butterfly effect, built in 36 hours: sixty seconds on a 1926 London wharf, nineteen endings.',
       tags: ['Unity 6', 'Blender', 'Three.js', 'Game dev'],
       repo: { url: 'https://github.com/Dizzy918/After-the-Shutter', private: false },
+      press: [AMUSNET_NEWS],
       hero: 'Sixty seconds in 1926. One photograph. A hundred years of consequences.',
       stats: [
         { value: 36, label: 'hours' },
@@ -408,7 +418,8 @@ export const content = {
   ],
 
   // Awards and certificates. `stat` renders a counting number; `link`
-  // points at a page on the site. `highlight` gets the animated border.
+  // points at a page on the site; `press` links out to coverage.
+  // `highlight` gets the animated border.
   awards: [
     {
       highlight: true,
@@ -416,6 +427,7 @@ export const content = {
       title: 'Amusnet Hackathon 2.0 — first place',
       body: 'Thirty-six hours on the theme "the butterfly effect". Our team built After the Shutter, a 3D time-travel game with nineteen endings, and took first place.',
       link: { href: '/projects/after-the-shutter.html', label: 'The game →' },
+      press: [AMUSNET_NEWS],
     },
     {
       kicker: 'March 2026 · HackTUES 12',
@@ -522,6 +534,7 @@ auto_exposure_max: 2290`,
       title: 'Building a game in 36 hours, twice',
       date: '2026-12-02',
       dateLabel: 'December 2026',
+      press: [AMUSNET_NEWS],
       summary:
         'How a team of four shipped a browser game and then a Unity port of it in one hackathon weekend — and won Amusnet Hackathon 2.0.',
       body: [
