@@ -271,7 +271,7 @@ export const content = {
       identity: { formation: 'galaxy', accent: '#ff9d4d' },
       title: 'Bean Flames website',
       year: '2026',
-      status: 'Shipped · live',
+      status: 'Shipped',
       desc: 'Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge.',
       tags: ['React 19', 'TanStack Start', 'Tailwind v4', 'Cloudflare'],
       repo: { url: 'https://github.com/Dizzy918/bean-flames-bg', private: false },
@@ -279,7 +279,7 @@ export const content = {
       // nameservers refuse the zone. Once it resolves again, restore
       // live: { url: 'https://beanflames.online', label: 'beanflames.online' }
       // and the address in scripts/make_cv.py.
-      hero: 'A real client, a real deadline, a real website — and it is still up.',
+      hero: 'A real client, a real deadline, a real website.',
       overview: [
         'Bean Flames is a Bulgarian startup out of the Teenovator programme that turns spent coffee grounds into bio-pellets for heating: circular economy, zero wood cut. I built their marketing site — the concept, product specs, production process, current partners, and a partnership contact form, in Bulgarian.',
         'It runs on TanStack Start (React 19, file-based routing) with Tailwind CSS v4, built by Vite 7 and deployed to Cloudflare Workers through the Cloudflare Vite plugin. All six routes are prerendered at build time, so every page is static HTML by the time a visitor asks for it.',
@@ -290,7 +290,7 @@ export const content = {
         'Deployed to Cloudflare Workers via the Cloudflare Vite plugin',
         'Tailwind CSS v4 with a consistent design language',
         'Two shared components — page-hero and site-chrome — carry every page',
-        'Shipped for a real client with a real deadline, and still serving traffic',
+        'Shipped for a real client with a real deadline',
       ],
       stack: [
         'TypeScript',
