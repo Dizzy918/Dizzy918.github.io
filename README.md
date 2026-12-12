@@ -84,6 +84,7 @@ WebP at quality ~88 keeps UI screenshots crisp at roughly a tenth of PNG's size.
 | `lyme-intrusion.webp`          | frame at t=13s of `demo.mp4` from the LYME repo                     |
 | `after-the-shutter-photo.webp` | photograph saved in-game with **P** on an ending card (Unity build) |
 | `after-the-shutter-title.webp` | the game's title art (team-generated with Higgsfield), 1440 px wide |
+| `raisen-rover-grid.webp`       | `mapping/rover_verified.png` from the `raisen-rover` repo           |
 
 Still missing: **Pulsa** and **LocalMind**. Both need a real device or a running local model to show anything true — `web-preview/` in the Pulsa repo is a visual mock, not the app, so it must not be used here.
 

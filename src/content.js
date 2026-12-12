@@ -362,6 +362,16 @@ export const content = {
         '24 offline checks against real captured frames — no Jetson needed to test',
       ],
       stack: ['Python', 'NVIDIA Jetson', 'OpenCV', 'NumPy', 'cuVSLAM', 'ROS 2', 'V4L2'],
+      media: [
+        {
+          src: '/media/raisen-rover-grid.webp',
+          alt: 'Three views side by side: the rover camera low under an office table, the same view with the floor painted green, table legs and chair bases red and everything higher blue, and a fan-shaped occupancy grid with obstacles in black',
+          caption:
+            'From the rover itself: the camera view, the same view sorted by height (green floor, red obstacles, blue above 40 cm), and the occupancy grid built from it.',
+          width: 1234,
+          height: 294,
+        },
+      ],
     },
   ],
 
