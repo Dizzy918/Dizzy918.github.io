@@ -6,3 +6,5 @@ dist/
 .tools/
 scripts/.fonts/
 __pycache__/
+test-results/
+playwright-report/

@@ -32,12 +32,32 @@ jobs:
             exit 1
           fi
 
+  # The production build in headless Chromium: the runtime behaviour the unit
+  # tests above cannot see (keyboard order, the lightbox, sound, WebGL context
+  # loss, layout, console errors on every page). No retries — a flaky test is
+  # a bug to fix, not to paper over.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Only the headless shell, and no --with-deps: the runner image already
+      # has the libraries it needs, and the apt step that would add fonts on
+      # top once took ten minutes on a slow mirror.
+      - run: npx playwright install --only-shell chromium
+      - run: npm run e2e
+
   # Every push to main that passes the checks above goes live on GitHub Pages
   # at https://dizzy918.github.io. Pull requests are checked but not deployed.
   # Build and deploy are separate jobs on purpose: deploy-pages can look for
   # the artifact before an upload in the same job is visible, and fail.
   build-site:
-    needs: check
+    needs: [check, e2e]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

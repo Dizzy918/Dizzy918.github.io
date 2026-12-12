@@ -13,10 +13,13 @@ npm install
 npm run dev       # generates pages, then serves at http://localhost:5173
 npm run build     # generates pages, then builds to dist/
 npm run preview   # serve the production build locally
-npm run check     # lint + tests + build — what CI runs
+npm run check     # lint + tests + build
+npm run e2e       # build, then browser smoke tests against `vite preview`
 ```
 
-Node version is pinned in `.nvmrc`.
+Node version is pinned in `.nvmrc`. CI runs both `check` and `e2e`, and deploys only when both pass.
+
+`npm run e2e` drives the production build in headless Chromium with [Playwright](https://playwright.dev) (`e2e/*.spec.js`): every page in the sitemap plus the 404 on a phone and a desktop (no console errors, no horizontal overflow, no broken images), and one test for each runtime bug found in December 2026 — Tab order through content that has not faded in yet, lightbox swipe, cursors and scroll lock, the sound toggle, WebGL context loss and the HUD overlapping the frame. Before the first run, `npx playwright install chromium` downloads the browser; or point `CHROMIUM_PATH` at a Chromium you already have.
 
 ## Editing content
 
@@ -114,6 +117,7 @@ scripts/make_og.py          link-preview cards
 scripts/make_cv.py          the résumé PDF
 scripts/make_icons.py       favicon.svg, favicon-32.png, apple-touch-icon.png
 tests/                      node --test coverage of the generator
+e2e/                        Playwright smoke tests of the built site (npm run e2e)
 
 index.html, 404.html, projects/*.html, notes/*.html   ← generated
 public/                     copied to dist as-is (og images, cv.pdf, robots, media)
