@@ -161,7 +161,7 @@ summaries = {
     'fitness-tracker': 'Training database for iOS and macOS (SwiftUI, SwiftData): FIT import, '
                        'Strava and intervals.icu sync, training-load analytics, 800 tests.',
     'bean-flames': 'Marketing site for a Teenovator-programme startup turning coffee grounds into '
-                   'heating pellets (beanflames.online): React 19, TanStack Start, Cloudflare Workers.',
+                   'heating pellets: React 19, TanStack Start, Cloudflare Workers.',
 }
 order = ['after-the-shutter', 'pulsa', 'localmind', 'lyme', 'clearwake-routing', 'bean-flames']
 by_slug = {p['slug']: p for p in content['projects']}

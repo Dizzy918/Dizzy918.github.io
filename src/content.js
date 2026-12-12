@@ -275,7 +275,10 @@ export const content = {
       desc: 'Production marketing site for a startup turning spent coffee grounds into heating pellets — fully prerendered and deployed on the edge.',
       tags: ['React 19', 'TanStack Start', 'Tailwind v4', 'Cloudflare'],
       repo: { url: 'https://github.com/Dizzy918/bean-flames-bg', private: false },
-      live: { url: 'https://beanflames.online', label: 'beanflames.online' },
+      // No `live` link while the domain is down: since December 2026 its
+      // nameservers refuse the zone. Once it resolves again, restore
+      // live: { url: 'https://beanflames.online', label: 'beanflames.online' }
+      // and the address in scripts/make_cv.py.
       hero: 'A real client, a real deadline, a real website — and it is still up.',
       overview: [
         'Bean Flames is a Bulgarian startup out of the Teenovator programme that turns spent coffee grounds into bio-pellets for heating: circular economy, zero wood cut. I built their marketing site — the concept, product specs, production process, current partners, and a partnership contact form, in Bulgarian.',
