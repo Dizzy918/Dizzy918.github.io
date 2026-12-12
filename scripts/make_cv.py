@@ -69,7 +69,12 @@ pdf.set_text_color(*INK)
 pdf.cell(0, 11, content['name'], new_x='LMARGIN', new_y='NEXT')
 pdf.set_font('Inter', '', 10.5)
 pdf.set_text_color(*MUTED)
-pdf.cell(0, 6, 'Software developer — Sofia, Bulgaria', new_x='LMARGIN', new_y='NEXT')
+# The portfolio goes on this line: the contact row below is full width already.
+lead = 'Software developer — Sofia, Bulgaria  ·  '
+pdf.cell(pdf.get_string_width(lead), 6, lead)
+pdf.set_text_color(*INK)
+pdf.cell(0, 6, content['site'].removeprefix('https://'), link=f"{content['site']}/", new_x='LMARGIN', new_y='NEXT')
+pdf.set_text_color(*MUTED)
 pdf.ln(1.5)
 pdf.set_font('Inter', '', 9)
 links = [
