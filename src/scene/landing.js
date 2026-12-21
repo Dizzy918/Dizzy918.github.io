@@ -111,13 +111,19 @@ if (boot) {
   let shown = null;
   let focusAmt = 0;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // With reduced motion the scene only draws on request, so a change of
+  // project has to ask for a frame (a no-op while the loop runs anyway).
+  const want = (slug) => {
+    wanted = slug;
+    invalidate();
+  };
   for (const card of document.querySelectorAll('.project-card[data-slug]')) {
     if (fine) {
-      card.addEventListener('pointerenter', () => (wanted = card.dataset.slug));
-      card.addEventListener('pointerleave', () => (wanted = null));
+      card.addEventListener('pointerenter', () => want(card.dataset.slug));
+      card.addEventListener('pointerleave', () => want(null));
     }
-    card.addEventListener('focusin', () => (wanted = card.dataset.slug));
-    card.addEventListener('focusout', () => (wanted = null));
+    card.addEventListener('focusin', () => want(card.dataset.slug));
+    card.addEventListener('focusout', () => want(null));
   }
 
   // ---- F: a burst on demand (the contact section's "copy email").
@@ -151,6 +157,9 @@ if (boot) {
     }
     const focusTarget = shown && shown === wanted ? 1 : 0;
     focusAmt += (focusTarget - focusAmt) * (1 - Math.exp(-dt * (reduced ? 60 : 5)));
+    // Swapping shapes takes a few frames (the old one dissolves first): on
+    // demand, keep asking for them until the core has settled.
+    if (wanted !== shown || Math.abs(focusTarget - focusAmt) > 0.001) invalidate();
     const proj = shown ? projects.get(shown) : null;
     if (proj && focusAmt > 0.001) {
       ps.from = PROJECTS;
