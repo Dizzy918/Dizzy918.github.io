@@ -1637,7 +1637,7 @@ body::after {
   .chip {
     background: none;
   }
-  #main > section > .container > :is(h2, p) {
+  #main > section:not(#hero) > .container > :is(h2, p) {
     text-shadow: none;
   }
   .card {
