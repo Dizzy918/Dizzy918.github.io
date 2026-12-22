@@ -374,7 +374,8 @@ ${join([gallery, retro], '\n')}
 function noteBlock(b) {
   if (typeof b === 'string') return `      <p>${esc(b)}</p>`;
   if (b.h) return `      <h2>${esc(b.h)}</h2>`;
-  if (b.code) return `      <pre><code>${esc(b.code)}</code></pre>`;
+  // Focusable, so a keyboard can scroll a long line sideways.
+  if (b.code) return `      <pre tabindex="0"><code>${esc(b.code)}</code></pre>`;
   return '';
 }
 

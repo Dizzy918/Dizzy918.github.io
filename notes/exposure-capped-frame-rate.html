@@ -66,7 +66,7 @@
       <h2>The setting that was not about speed</h2>
       <p>Nothing in the configuration mentioned frame rate. What it did have was an upper limit for auto-exposure: how long the sensor may collect light for one frame when the scene is dark. That limit was 5000.</p>
       <p>The unit is the catch. Exposure on this sensor is counted in row-times — the time it takes to read one row of pixels, about 14.57 µs at full resolution. 5000 row-times is 72.9 ms, and a frame cannot finish faster than its own exposure. 1 / 0.0729 s is 13.7 frames per second. The &quot;maximum brightness&quot; knob was quietly a frame-rate ceiling, and once auto-exposure walked up to it the stream never recovered.</p>
-      <pre><code># 30 fps leaves 33.3 ms per frame.
+      <pre tabindex="0"><code># 30 fps leaves 33.3 ms per frame.
 # 33.3 ms / 14.57 µs per row ≈ 2290 row-times.
 auto_exposure_max: 2290</code></pre>
       <p>Capping exposure at the longest value that still fits a 30 fps frame period took the measured stream from 13.7 to 29.9 fps. In bright light the change does nothing, because exposure never gets near either limit — which is exactly why the problem hid during daytime testing and only showed up indoors.</p>

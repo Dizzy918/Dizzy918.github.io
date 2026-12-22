@@ -67,7 +67,7 @@
       <p>A* guarantees the shortest path on one condition: the heuristic must never over-estimate the remaining cost. Great-circle distance to the destination is the textbook choice for maps, because nothing can be shorter than a straight line. Admissible, provably optimal, done.</p>
       <p>Then I added ocean currents. A favourable current makes an edge *cheaper* to traverse than its physical length — in our model, down to half. Suddenly the straight-line distance is no longer a lower bound on cost: the true remaining cost can be half of it. The heuristic over-estimates, admissibility breaks, and A* quietly starts returning paths that are not optimal.</p>
       <p>Quietly is the problem. Nothing crashes. You get a route, it looks like a route, and it is simply not the best one. The fix is one line — scale the heuristic by the largest discount any edge can receive, so it is a lower bound again:</p>
-      <pre><code># effective_weight() can discount an edge to 0.5x its haversine
+      <pre tabindex="0"><code># effective_weight() can discount an edge to 0.5x its haversine
 # length, so the plain haversine heuristic would over-estimate and
 # break admissibility; scale it down to the minimum possible cost.
 h_scale = 0.5 if use_current_weights else 1.0</code></pre>
