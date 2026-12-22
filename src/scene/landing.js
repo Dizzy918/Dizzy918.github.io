@@ -20,8 +20,14 @@ const LAYOUT = [
   [0, 5.2, 27, 1.0, 0.55, 0.55], //    skills      — galaxy above the chips
   [0, -6.8, 27, 1.1, 0.32, 0.32], //   notes       — terrain under the cards
   [10.5, 0, 25, 1.0, 0.55, 0.15], //   experience  — beside the timeline
-  [0, 6.8, 31, 0.9, 0.5, 0.3], //      contact     — a planet rising over the sign-off
+  [0, 11.5, 31, 0.9, 0.5, 0.3], //     contact     — a planet hovering over the sign-off
 ];
+
+// Headings and intro lines sit on the bare page, with no card to cover what
+// is behind them.
+const BARE_TEXT = '#main > section:not(#hero) > .container > :is(h2, p)';
+const REACH = 5; // how far the core's bright part extends, in world units
+const DIM = 0.75; // how much of its light it loses right under such text
 
 const smooth = (e) => e * e * (3 - 2 * e);
 const GOLD = [0xf2 / 255, 0xc9 / 255, 0x4c / 255];
@@ -52,11 +58,42 @@ if (boot) {
   scene.add(cage, particles);
 
   const rig = new ScrollRig(camera, CONFIG.cameraKeyframes, { reduced });
-  onResize.push(() => rig.measure());
-  document.fonts.ready.then(() => {
+
+  // Where the bare text is on the page. Measured with the sections rather
+  // than every frame, so scrolling never forces a layout.
+  let bareText = [];
+  const measure = () => {
     rig.measure();
+    const range = document.createRange();
+    bareText = [...document.querySelectorAll(BARE_TEXT)].map((el) => {
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      const y = window.scrollY;
+      return { left: r.left, right: r.right, top: r.top + y, bottom: r.bottom + y };
+    });
+  };
+  measure();
+  onResize.push(measure);
+  document.fonts.ready.then(() => {
+    measure();
     invalidate();
   });
+
+  // 0 when the core is clear of all bare text, 1 when it is right under some.
+  // The core keeps its place on screen while the text scrolls through it.
+  const underText = (tr, ahead) => {
+    const half = window.innerHeight / 2;
+    const px = half / (Math.tan(Math.PI / 6) * ahead); // pixels per unit at the core
+    const x = window.innerWidth / 2 + (tr.x - camera.position.x) * px;
+    const y = window.scrollY + half - (tr.y - camera.position.y) * px;
+    let nearest = Infinity;
+    for (const r of bareText) {
+      const dx = Math.max(r.left - x, 0, x - r.right);
+      const dy = Math.max(r.top - y, 0, y - r.bottom);
+      nearest = Math.min(nearest, Math.hypot(dx, dy));
+    }
+    return smooth(clamp(1.6 * (1 - nearest / (REACH * tr.scale * px)), 0, 1));
+  };
 
   // The cursor, as a point in the world on the plane the core sits in.
   const mouse = { x: 0, y: 0, active: 0, moved: 0 };
@@ -181,6 +218,8 @@ if (boot) {
     ps.opacity = lerp(a[4], b[4], m) * (small ? 0.6 : 1);
     // A hovered project brightens the core, still well behind the cards.
     ps.opacity = lerp(ps.opacity, 0.6, focusAmt);
+    // Under a heading it dims, so the text stays clearly in front.
+    ps.opacity *= 1 - DIM * underText(tr, ahead);
     // Focus just in front of the core: it reads as depth, not as a sticker.
     ps.focus = ahead - 3;
     tr.rx = lerp(a[5], b[5], m) + mouse.y * 0.12;

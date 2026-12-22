@@ -1162,21 +1162,13 @@ body::after {
 
 /* Section headings and intro lines sit on bare page, and the particle core
    crosses some of them while scrolling (skills → notes above all). Drawn
-   behind but brighter than the text, it looked in front of it. A soft halo
-   in the page colour lets the text cover the points passing beneath. */
+   behind but brighter than the text, it looked in front of it. The core
+   dims there (landing.js); a soft halo in the page colour covers the rest. */
 #main > section:not(#hero) > .container > :is(h2, p) {
   text-shadow:
     0 0 12px var(--bg),
     0 0 28px var(--bg),
     0 0 28px var(--bg);
-}
-#main > section:not(#hero) > .container > h2 {
-  text-shadow:
-    0 0 10px var(--bg),
-    0 0 24px var(--bg),
-    0 0 48px var(--bg),
-    0 0 48px var(--bg),
-    0 0 72px var(--bg);
 }
 
 /* ---- section numbers: "01 /" before each landing heading ---- */
