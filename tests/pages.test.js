@@ -162,6 +162,15 @@ test('the feed is stable across builds', (t) => {
   assert.equal(feed(content), first);
 });
 
+test('no generated page depends on the clock', (t) => {
+  // The footer year used to: from 1 January every CI run would have failed
+  // on drift, and nothing would have deployed.
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2031-01-01T00:00:00Z') });
+  for (const { path, html } of pages()) {
+    assert.ok(html === byPath.get(path), `${path} changes with the date`);
+  }
+});
+
 test('every page advertises the feed and the icon set', () => {
   for (const { path, html } of all) {
     assert.ok(html.includes('type="application/rss+xml"'), `${path} does not link the feed`);

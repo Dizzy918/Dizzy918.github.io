@@ -36,4 +36,7 @@ window.addEventListener('scroll', () => hint.classList.toggle('gone', window.scr
   passive: true,
 });
 
+// The page is generated with the content's newest year; show today's.
+document.querySelector('footer .year').textContent = new Date().getFullYear();
+
 loadScene(() => import('./scene/landing.js'));

@@ -400,7 +400,7 @@ export function frame() {
     <span class="fc bl"></span><span class="fc br"></span>
     <span class="fe top">${ticks(24)}</span>
     <span class="fe left">${ticks(16)}</span>
-    <span class="fl left">Radoslav Slavov — portfolio / 2026</span>
+    <span class="fl left">Radoslav Slavov — portfolio / ${new Date().getFullYear()}</span>
     <span class="fl right">N 42.6977 · E 23.3219 · Sofia</span>`;
   document.body.append(el);
 }

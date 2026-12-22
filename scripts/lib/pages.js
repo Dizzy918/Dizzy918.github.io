@@ -116,6 +116,16 @@ function noteCard(n, i) {
         </article>`;
 }
 
+/**
+ * The newest year in the content. Not the clock's: the generated HTML is
+ * committed and CI fails when it drifts, so a footer that read the date would
+ * block every deploy from 1 January. main.js shows visitors the current year.
+ */
+function contentYear(c) {
+  const years = [...c.projects.map((p) => p.year), ...c.notes.map((n) => n.date)];
+  return Math.max(...years.map((y) => parseInt(y, 10)));
+}
+
 export function landing(c) {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -248,7 +258,7 @@ ${c.contact.socials
   )
   .join('\n')}
         </div>
-        <footer>© ${new Date().getFullYear()} ${esc(c.name)} · ${esc(c.colophon)}</footer>
+        <footer>© <span class="year">${contentYear(c)}</span> ${esc(c.name)} · ${esc(c.colophon)}</footer>
       </div>
     </section>
   </main>`;
