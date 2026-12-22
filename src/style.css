@@ -366,6 +366,11 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 6px 16px;
+  /* Frosted like the cards: the core passes behind the chips as it drops
+     from the skills to the notes, and should read as behind them. */
+  background-color: var(--card);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
   transition:
     color 0.3s var(--ease),
     border-color 0.3s var(--ease),
@@ -1155,6 +1160,25 @@ body::after {
   }
 }
 
+/* Section headings and intro lines sit on bare page, and the particle core
+   crosses some of them while scrolling (skills → notes above all). Drawn
+   behind but brighter than the text, it looked in front of it. A soft halo
+   in the page colour lets the text cover the points passing beneath. */
+#main > section:not(#hero) > .container > :is(h2, p) {
+  text-shadow:
+    0 0 12px var(--bg),
+    0 0 28px var(--bg),
+    0 0 28px var(--bg);
+}
+#main > section:not(#hero) > .container > h2 {
+  text-shadow:
+    0 0 10px var(--bg),
+    0 0 24px var(--bg),
+    0 0 48px var(--bg),
+    0 0 48px var(--bg),
+    0 0 72px var(--bg);
+}
+
 /* ---- section numbers: "01 /" before each landing heading ---- */
 #main {
   counter-reset: sec -1;
@@ -1609,8 +1633,14 @@ body::after {
     display: block;
   }
 
-  .card {
+  .card,
+  .chip {
     background: none;
+  }
+  #main > section > .container > :is(h2, p) {
+    text-shadow: none;
+  }
+  .card {
     border: 1px solid #bbb;
     padding: 1rem 1.2rem;
     break-inside: avoid;
