@@ -306,7 +306,12 @@ export function parallax() {
   const layers = [
     ...[...document.querySelectorAll('main section h2')]
       .filter((el) => !el.closest('.card'))
-      .map((el) => ({ el, speed: 0.08 })),
+      // The intro line under a heading moves with it, as one block.
+      .map((el) => ({
+        el,
+        speed: 0.08,
+        intro: el.matches('h2:has(+ p)') && el.nextElementSibling,
+      })),
     ...[...document.querySelectorAll('.grid, .chips, .timeline, .cta-row')].map((el) => ({
       el,
       // Same direction as the headings, only slower: the gap between a
@@ -320,7 +325,10 @@ export function parallax() {
   // Untransformed page positions, measured once and on resize — never read
   // back from elements we have already moved, and no layout reads per frame.
   const measure = () => {
-    for (const l of layers) l.el.style.transform = '';
+    for (const l of layers) {
+      l.el.style.transform = '';
+      if (l.intro) l.intro.style.transform = '';
+    }
     for (const l of [...layers, ...sections]) {
       const r = l.el.getBoundingClientRect();
       l.mid = r.top + window.scrollY + r.height / 2;
@@ -356,6 +364,7 @@ export function parallax() {
     for (const l of layers) {
       if (narrow) {
         if (l.el.style.transform) l.el.style.transform = '';
+        if (l.intro) l.intro.style.transform = '';
         continue;
       }
       const off = l.mid - y - vh / 2;
@@ -363,6 +372,7 @@ export function parallax() {
       l.el.style.transform = `translate3d(0, ${(off * l.speed).toFixed(1)}px, 0)${
         l.lean ? ` skewY(${lean.toFixed(2)}deg)` : ''
       }`;
+      if (l.intro) l.intro.style.transform = l.el.style.transform;
     }
     for (const s of sections) {
       const off = s.mid - y - vh / 2;

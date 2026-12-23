@@ -50,3 +50,23 @@ for (const width of [820, 1024, 1240, 1440, 1920]) {
     expect(overlap(label, content), `.fl.right vs #projects .container`).toBe(false);
   });
 }
+
+// Headings drift as the page scrolls. Their intro lines did not, so the gap
+// between the two kept changing.
+test('an intro line stays with its heading while scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await skipBoot(page);
+  await page.goto('/');
+  const gaps = [];
+  for (const y of [80, 450, 750]) {
+    await page.evaluate((y) => {
+      const top = document.querySelector('#awards h2').getBoundingClientRect().top;
+      window.scrollTo({ top: scrollY + top - y, behavior: 'instant' });
+    }, y);
+    await page.waitForTimeout(1500); // the fade-in, and the drift settling
+    const h2 = await rect(page, '#awards h2');
+    const intro = await rect(page, '#awards h2 + p');
+    gaps.push(Math.round(intro.top - h2.bottom));
+  }
+  expect(Math.max(...gaps) - Math.min(...gaps), `gaps ${gaps}`).toBeLessThanOrEqual(1);
+});
