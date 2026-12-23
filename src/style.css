@@ -1,6 +1,7 @@
 :root {
   --bg: #0b0c0f;
   --text: #ededf0;
+  --soft: #b1b5bf; /* text to read; --muted is for dates, tags and labels */
   --muted: #8f939e;
   --card: rgba(15, 16, 21, 0.62);
   --border: rgba(255, 255, 255, 0.08);
@@ -197,6 +198,32 @@ h2 {
   color: var(--muted);
 }
 
+/* Text to read, as opposed to a label. */
+.card p.muted,
+.timeline p.muted,
+.also p.muted {
+  color: var(--soft);
+}
+/* No single words stranded on the last line. */
+h1,
+h2,
+h3,
+.lede,
+footer {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+/* An intro line belongs to its heading: close to it, clear of what follows. */
+#main > section > .container > h2:has(+ p) {
+  margin-bottom: 0.3em;
+}
+#main > section > .container > h2 + .muted {
+  margin-bottom: 36px;
+}
+
 /* ---- hero ---- */
 .hero-inner {
   text-align: center;
@@ -281,7 +308,7 @@ h1 {
   margin-top: 1em;
 }
 .about-card p {
-  color: var(--muted);
+  color: var(--soft);
 }
 
 /* ---- projects ---- */
@@ -308,8 +335,44 @@ h1 {
     background-color: rgba(24, 25, 31, 0.72);
   }
 }
-.project-card.featured {
-  border-color: rgba(255, 255, 255, 0.14);
+.project-card {
+  position: relative;
+}
+/* A star in the project's own colour: the one the particle core turns when
+   the card is hovered, and the one its page is lit in. */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  right: 30px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, var(--muted));
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent, transparent) 45%, transparent);
+  transition: scale 0.5s var(--ease);
+}
+.project-card h3 {
+  padding-right: 26px;
+}
+@media (hover: hover) {
+  .project-card:hover::after {
+    scale: 1.5;
+  }
+}
+/* Three across, but when that would leave a hole in the last row the first
+   two share the top one. */
+@media (min-width: 960px) {
+  #projects .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  #projects .grid > * {
+    grid-column: span 2;
+  }
+  #projects .grid > :first-child:nth-last-child(3n + 2),
+  #projects .grid > :first-child:nth-last-child(3n + 2) + * {
+    grid-column: span 3;
+  }
 }
 .project-card h3 {
   font-size: 1.15rem;
@@ -566,6 +629,12 @@ footer {
   }
 }
 
+.project-hero {
+  margin-bottom: 14px;
+}
+footer span {
+  display: inline-block; /* wrap between the two halves, not inside one */
+}
 .project-hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
 }
@@ -602,7 +671,7 @@ footer {
 
 .project-body p,
 .project-main .card > p {
-  color: var(--muted);
+  color: var(--soft);
 }
 .project-body p + p {
   margin-top: 1em;
@@ -616,7 +685,7 @@ footer {
 .highlights li {
   position: relative;
   padding-left: 24px;
-  color: var(--muted);
+  color: var(--soft);
 }
 .highlights li::before {
   content: '—';
@@ -682,7 +751,7 @@ footer {
   max-width: 68ch;
 }
 .note-body p {
-  color: var(--muted);
+  color: var(--soft);
 }
 .note-body p + p {
   margin-top: 1em;
@@ -1078,6 +1147,10 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
   flex: 1;
   font-size: 0.92rem;
 }
+/* Two across under the winner: four of them, so no card is left alone. */
+.awards-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
 .award-card.highlight {
   grid-column: 1 / -1;
   border-color: transparent;
@@ -1466,8 +1539,8 @@ body::after {
 }
 
 @media (max-width: 768px) {
-  /* Phones keep a one-line HUD: where you are, nothing else — as a solid
-     pill, because on a phone there is always text underneath it. */
+  /* Phones keep a one-line HUD: where you are, nothing else. There is always
+     text underneath it, so it shows as you enter a section, then clears. */
   .hud {
     inset: auto auto 0 0;
     padding: 0 0 calc(14px + env(safe-area-inset-bottom)) 14px;
@@ -1477,11 +1550,14 @@ body::after {
   .hud-left {
     gap: 8px;
     padding: 7px 12px;
-    border: 1px solid var(--border);
     border-radius: 999px;
     background: rgba(11, 12, 15, 0.88);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.9s var(--ease);
+  }
+  .hud.arriving .hud-left {
+    opacity: 1;
+    transition-duration: 0.3s;
   }
   .hud-sep {
     width: 14px;
@@ -1625,6 +1701,11 @@ body::after {
    reveal elements that have not fired are invisible, and the nav prints on
    top of the first paragraph. */
 @media print {
+  :root {
+    --soft: #333;
+  }
+
+  .project-card::after,
   #bg,
   .nav,
   .progress,
@@ -1747,7 +1828,7 @@ section[data-word]::before {
   text-transform: uppercase;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.045);
   pointer-events: none;
   user-select: none;
 }
@@ -1944,11 +2025,8 @@ section[data-word]::before {
   }
 }
 @media (max-width: 768px) {
+  /* No margin to frame on a phone: the brackets would sit on the text. */
   .frame {
-    inset: 8px;
-  }
-  .fe,
-  .fl {
     display: none;
   }
 }

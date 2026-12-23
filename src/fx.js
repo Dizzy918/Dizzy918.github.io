@@ -239,6 +239,7 @@ export function hud() {
       : (s.querySelector('h2')?.dataset.text ?? s.querySelector('h2')?.textContent ?? s.id);
 
   let current = -1;
+  let leaving;
   const update = () => {
     const mid = window.scrollY + window.innerHeight * 0.4;
     let i = 0;
@@ -254,6 +255,10 @@ export function hud() {
       idx.textContent = String(i).padStart(2, '0');
       scramble(name, { duration: 420, text: label(sections[i]) });
       ticks.forEach((t, k) => t.classList.toggle('on', k === i));
+      // Phones show the readout only for a moment after this (style.css).
+      el.classList.add('arriving');
+      clearTimeout(leaving);
+      leaving = setTimeout(() => el.classList.remove('arriving'), 1800);
     }
     const max = document.documentElement.scrollHeight - window.innerHeight;
     depth.textContent = `${String(Math.round((window.scrollY / Math.max(1, max)) * 100)).padStart(3, '0')}%`;

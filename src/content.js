@@ -58,7 +58,6 @@ export const content = {
       // The particle shape and colour this project gets on the site (time winding back to 1926).
       identity: { formation: 'spiral', accent: '#e3b27a' },
       title: 'After the Shutter',
-      featured: true,
       year: '2026',
       status: '1st place · Amusnet Hackathon 2.0',
       desc: 'A 3D game about the butterfly effect, built in 36 hours: sixty seconds on a 1926 London wharf, nineteen endings.',
@@ -142,7 +141,6 @@ export const content = {
       // The particle shape and colour this project gets on the site (sound as a landscape).
       identity: { formation: 'terrain', accent: '#7ef0c8' },
       title: 'Pulsa',
-      featured: true,
       year: '2026',
       status: 'In development',
       desc: 'Sound-to-vibration accessibility app for deaf and hard-of-hearing users — on-device ML classifies ambient sound and alerts you through your watch.',

@@ -23,14 +23,15 @@ const LAYOUT = [
   [0, 11.5, 31, 0.9, 0.5, 0.3], //     contact     — a planet hovering over the sign-off
 ];
 
-// Headings, intro lines and the stats sit on the bare page, with no card to
-// cover what is behind them.
-const BARE_TEXT = '#main > section:not(#hero) > .container > :is(h2, p, .stats-strip)';
+// Headings, intro lines, the stats and the timeline sit on the bare page, with
+// no card to cover what is behind them.
+const BARE_TEXT = '#main > section:not(#hero) > .container > :is(h2, p, .stats-strip, .timeline)';
 const REACH = 5; // how far the core's bright part extends, in world units
 const DIM = 0.75; // how much of its light it loses right under such text
 
 const smooth = (e) => e * e * (3 - 2 * e);
 const GOLD = [0xf2 / 255, 0xc9 / 255, 0x4c / 255];
+const ICE = [0x9f / 255, 0xd7 / 255, 0xff / 255]; // --ice in style.css
 const PROJECTS = 2; // index of the projects section in LAYOUT
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -245,14 +246,14 @@ if (boot) {
     ps.scatter = scatter;
     ps.time = reduced ? 0 : t;
 
-    // Gold only while the knot (awards, section 3) is on screen.
-    ps.accent = clamp(1 - Math.abs(p - 3) * 1.4, 0, 1);
-    if (proj && focusAmt > 0.001) {
-      ps.accentColor = proj.color;
-      ps.accent = Math.max(ps.accent, focusAmt);
-    } else {
-      ps.accentColor = GOLD;
-    }
+    // Starlight: a cool tint, giving way to gold while the knot (awards,
+    // section 3) is on screen, and to a hovered project's own colour.
+    const gold = clamp(1 - Math.abs(p - 3) * 1.4, 0, 1);
+    const ice = 0.6 * clamp((Math.abs(p - 3) - 0.72) / 0.3, 0, 1);
+    const base = gold > 0 ? GOLD : ICE;
+    const hover = proj ? focusAmt : 0;
+    ps.accent = lerp(Math.max(gold, ice), 1, hover);
+    ps.accentColor = hover ? base.map((v, c) => lerp(v, proj.color[c], hover)) : base;
     // Phones put text over the whole core, so no lines across it there.
     ps.lineOpacity = small ? 0 : reduced ? 0.1 : 0.14 + scatter * 0.25;
 
@@ -296,6 +297,7 @@ function createLabels(particles, small) {
   });
 
   let lastText = 0;
+  const placed = []; // where this frame's readouts are, to keep them apart
   return {
     update(t) {
       const P = particles.projection;
@@ -305,6 +307,7 @@ function createLabels(particles, small) {
       const h = window.innerHeight;
       const refreshText = t - lastText > 0.25;
       if (refreshText) lastText = t;
+      placed.length = 0;
 
       for (const { k, el } of tags) {
         const x = particles.anchorWorld[k * 3];
@@ -324,7 +327,10 @@ function createLabels(particles, small) {
         const sx = ((cx / cw) * 0.5 + 0.5) * w;
         const sy = (1 - ((cy / cw) * 0.5 + 0.5)) * h;
         const inside = sx > 8 && sx < w - 90 && sy > 70 && sy < h - 20;
-        el.style.opacity = inside ? String(particles.state.opacity * 0.85) : '0';
+        // One that would land on another stays dark: two are unreadable.
+        const clear = placed.every(([x0, y0]) => Math.abs(sx - x0) > 110 || Math.abs(sy - y0) > 16);
+        if (inside && clear) placed.push([sx, sy]);
+        el.style.opacity = inside && clear ? String(particles.state.opacity * 0.7) : '0';
         el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
         if (refreshText) {
           el.textContent = `${String(k).padStart(2, '0')} ${x.toFixed(2)} ${y.toFixed(2)}`;

@@ -24,3 +24,18 @@ test('the contact buttons are the same height', async ({ page }) => {
     page.locator('#contact .btn', { hasText: name }).evaluate((el) => el.offsetHeight);
   expect(await height('Copy email')).toBe(await height('Résumé'));
 });
+
+// The readout in the corner sat on whatever text scrolled beneath it.
+test('the section readout shows on arrival, then clears the text', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const opacity = () =>
+    page.locator('.hud-left').evaluate((el) => Number(getComputedStyle(el).opacity));
+  await page.evaluate(() => {
+    const top = document.querySelector('#skills').getBoundingClientRect().top;
+    window.scrollTo({ top: scrollY + top, behavior: 'instant' });
+  });
+  await expect.poll(opacity).toBeGreaterThan(0.9);
+  await expect(page.locator('.hud-name')).toHaveText('Skills');
+  await expect.poll(opacity, { timeout: 6000 }).toBe(0);
+});

@@ -35,14 +35,13 @@ Add an entry to `content.projects` or `content.notes` in `src/content.js`. That'
 
 Optional per-project fields:
 
-| field      | shape                                     | effect                                      |
-| ---------- | ----------------------------------------- | ------------------------------------------- |
-| `live`     | `{ url, label }`                          | adds a "Live ↗" link to the card and page   |
-| `retro`    | `[ '…' ]`                                 | renders a "What I'd do differently" section |
-| `media`    | `[{ src, alt, caption?, width, height }]` | renders the screenshot gallery              |
-| `featured` | `true`                                    | slightly brighter card border               |
-| `stats`    | `[{ value, prefix?, label }]`             | counting numbers under the page title       |
-| `press`    | `[{ url, label, lang? }]`                 | "label ↗" links to coverage on other sites  |
+| field   | shape                                     | effect                                      |
+| ------- | ----------------------------------------- | ------------------------------------------- |
+| `live`  | `{ url, label }`                          | adds a "Live ↗" link to the card and page   |
+| `retro` | `[ '…' ]`                                 | renders a "What I'd do differently" section |
+| `media` | `[{ src, alt, caption?, width, height }]` | renders the screenshot gallery              |
+| `stats` | `[{ value, prefix?, label }]`             | counting numbers under the page title       |
+| `press` | `[{ url, label, lang? }]`                 | "label ↗" links to coverage on other sites  |
 
 Awards live in `content.awards` (`kicker`, `title`, `body`, optional `stat`, `link`, `press`, and `highlight` for the animated border). Notes take `press` too. `lang` on a press link becomes its `hreflang`, for coverage that is not in English. The hero pill is `content.badge`.
 

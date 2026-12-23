@@ -51,9 +51,15 @@ function projectCard(p, i) {
   const id = p.identity
     ? ` data-slug="${esc(p.slug)}" data-formation="${esc(p.identity.formation)}" data-accent="${esc(p.identity.accent)}"`
     : '';
+  // The project's own colour, for the star on its card, and the stagger.
+  const vars = [
+    p.identity && `--accent:${p.identity.accent}`,
+    i > 0 && `--reveal-delay:${i * 120}ms`,
+  ].filter(Boolean);
+  const style = vars.length ? ` style="${esc(vars.join(';'))}"` : '';
   // The hover preview: the project's first screenshot, else its link card.
   const cover = p.media?.[0]?.src ?? `/og/${p.slug}.png`;
-  return `        <article class="card project-card reveal${p.featured ? ' featured' : ''}"${id} data-cover="${esc(cover)}"${delay(i, 120)}>
+  return `        <article class="card project-card reveal"${id} data-cover="${esc(cover)}"${style}>
           <h3><a href="/projects/${esc(p.slug)}.html">${esc(p.title)}</a></h3>
           <p class="muted">${esc(p.desc)}</p>
           <div class="tags">${tags}</div>
@@ -258,7 +264,7 @@ ${c.contact.socials
   )
   .join('\n')}
         </div>
-        <footer>© <span class="year">${contentYear(c)}</span> ${esc(c.name)} · ${esc(c.colophon)}</footer>
+        <footer>© <span class="year">${contentYear(c)}</span> ${esc(c.name)}&nbsp;· <span>${esc(c.colophon)}</span></footer>
       </div>
     </section>
   </main>`;
