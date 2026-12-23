@@ -125,7 +125,7 @@ export const content = {
         'Opt-in cross-chat memory, embedded and searched locally',
         'Multiple backends with auto-detection — Ollama, LM Studio, Apple Intelligence',
         'MCP tool-call approval and audit trail — the AI never acts silently',
-        'Menu-bar app, global hotkey bubble, full-text search, 4 export formats',
+        'Menu-bar app, global hotkey bubble, full-text search, 6 export formats',
         'MIT-licensed, no telemetry, and every network call the app can make is documented',
       ],
       stack: [
@@ -247,7 +247,7 @@ export const content = {
         'Dynamic GeoJSON no-go zones with MongoDB 2dsphere spatial queries',
         'Pluggable routing strategies: fastest vs. eco (fuel & emissions)',
         'Clean Architecture + SOLID, with a tested, thread-safe core',
-        '195 unit and integration tests, with pre-commit hooks and CI/CD on every push',
+        'Unit and integration tests, with pre-commit hooks and CI/CD on every push',
         'Event system + audit log — zone changes notify every affected route',
         'Dockerized, with auto-generated OpenAPI docs',
       ],
@@ -317,7 +317,7 @@ export const content = {
       title: 'FitnessTracker',
       year: '2026',
       status: 'Personal project',
-      desc: 'A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics, tested by 800 tests.',
+      desc: 'A personal training database for iOS and macOS — FIT-file import, Strava and intervals.icu sync, and real sports-science analytics.',
       tags: ['Swift', 'SwiftUI', 'SwiftData', 'iOS + macOS'],
       repo: { url: 'https://github.com/Dizzy918/fitness-tracker', private: false },
       hero: 'The watch records. This app remembers, and does the maths.',
@@ -333,7 +333,7 @@ export const content = {
         'Readiness from HRV, resting HR and sleep, plus HealthKit import and workout write-back on iOS',
         'Route planner with path snapping, elevation profiles and GPX import / export',
         'Localised into 50 languages, light and dark, metric and imperial',
-        '800 tests, including one regression test per bug found in a September 2026 audit',
+        'A regression test for every bug found in a September 2026 audit',
       ],
       stack: ['Swift', 'SwiftUI', 'SwiftData', 'Swift Charts', 'HealthKit', 'XcodeGen'],
     },
@@ -359,7 +359,7 @@ export const content = {
         'Auto-exposure clamp fix: 13.7 → 29.9 fps, measured live',
         'Enabled the right-eye debayer so stereo consumers could subscribe at all',
         'md5-verified deploy script, because the robot silently ran stale code twice',
-        '24 offline checks against real captured frames — no Jetson needed to test',
+        'Offline checks against real captured frames — no Jetson needed to test',
       ],
       stack: ['Python', 'NVIDIA Jetson', 'OpenCV', 'NumPy', 'cuVSLAM', 'ROS 2', 'V4L2'],
       media: [
@@ -404,7 +404,6 @@ export const content = {
   stats: [
     { value: 8, label: 'projects with case studies' },
     { value: 2, label: 'internships' },
-    { value: 1000, suffix: '+', label: 'automated tests across projects' },
   ],
 
   // Shown as chips in the skills section — keep labels short.
@@ -569,7 +568,7 @@ auto_exposure_max: 2290`,
       date: '2026-12-02',
       dateLabel: 'December 2026',
       summary:
-        'FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise.',
+        'FitnessTracker is heavily tested. The useful tests do not check outputs I computed by hand — they check identities the formulas promise.',
       body: [
         'FitnessTracker is my personal training database for iOS and macOS. It imports workouts from a watch, syncs Strava and intervals.icu, and computes the numbers endurance athletes use: training stress, fitness and fatigue curves, normalized power, race predictions.',
         'Formulas like these are easy to get subtly wrong and hard to notice, because the output is always a plausible-looking number. A test that says "this ride should score 87.3" only proves the code agrees with whatever I calculated by hand — possibly with the same mistake.',

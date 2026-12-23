@@ -162,9 +162,9 @@ summaries = {
             'camera on the feed (MediaPipe, Qwen2.5-VL).',
     'clearwake-routing': 'B2B maritime routing API: A* pathfinding over ocean waypoint graphs, '
                          'dynamic GeoJSON no-go zones via MongoDB geospatial queries, FastAPI, '
-                         'Docker, CI/CD, 195 tests.',
+                         'Docker, CI/CD.',
     'fitness-tracker': 'Training database for iOS and macOS (SwiftUI, SwiftData): FIT import, '
-                       'Strava and intervals.icu sync, training-load analytics, 800 tests.',
+                       'Strava and intervals.icu sync, training-load analytics.',
     'bean-flames': 'Marketing site for a Teenovator-programme startup turning coffee grounds into '
                    'heating pellets: React 19, TanStack Start, Cloudflare Workers.',
 }

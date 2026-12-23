@@ -26,7 +26,7 @@
       <link>https://dizzy918.github.io/notes/tests-for-training-maths.html</link>
       <guid isPermaLink="true">https://dizzy918.github.io/notes/tests-for-training-maths.html</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>FitnessTracker has 800 tests. The useful ones do not check outputs I computed by hand — they check identities the formulas promise.</description>
+      <description>FitnessTracker is heavily tested. The useful tests do not check outputs I computed by hand — they check identities the formulas promise.</description>
     </item>
     <item>
       <title>The heuristic that lied</title>
