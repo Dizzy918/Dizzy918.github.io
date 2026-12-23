@@ -99,6 +99,10 @@ html:not(.js) .reveal {
   translate: none;
 }
 
+/* Hover styles all sit in @media (hover: hover). A touch screen applies
+   :hover on tap and keeps it until the next one, so the last thing a finger
+   scrolled past would stay lit. */
+
 /* ---- nav ---- */
 .nav {
   position: fixed;
@@ -148,8 +152,10 @@ html:not(.js) .reveal {
   font-weight: 500;
   transition: color 0.3s var(--ease);
 }
-.nav nav a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .nav nav a:hover {
+    color: var(--text);
+  }
 }
 /* Scroll-spy: the section you are currently in. */
 .nav nav a[aria-current] {
@@ -236,8 +242,10 @@ h1 {
     color 0.3s var(--ease),
     opacity 0.5s var(--ease);
 }
-.scroll-hint:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .scroll-hint:hover {
+    color: var(--text);
+  }
 }
 .scroll-hint.gone {
   opacity: 0;
@@ -294,9 +302,11 @@ h1 {
     opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s);
 }
-.project-card:hover {
-  border-color: var(--border-strong);
-  background-color: rgba(24, 25, 31, 0.72);
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: var(--border-strong);
+    background-color: rgba(24, 25, 31, 0.72);
+  }
 }
 .project-card.featured {
   border-color: rgba(255, 255, 255, 0.14);
@@ -332,8 +342,10 @@ h1 {
   border-bottom: 1px solid var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.plink:hover {
-  border-color: var(--text);
+@media (hover: hover) {
+  .plink:hover {
+    border-color: var(--text);
+  }
 }
 .plink.soon {
   color: var(--muted);
@@ -377,9 +389,11 @@ h1 {
     opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s);
 }
-.chip:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
 }
 
 /* ---- timeline ---- */
@@ -439,6 +453,8 @@ h1 {
 
 .btn {
   display: inline-block;
+  /* Buttons do not inherit this, and came out shorter than the links. */
+  line-height: inherit;
   color: var(--bg);
   background: var(--text);
   font-weight: 600;
@@ -451,8 +467,10 @@ h1 {
     opacity 1s var(--ease),
     translate 1s var(--ease);
 }
-.btn:hover {
-  background: #c6c8d1;
+@media (hover: hover) {
+  .btn:hover {
+    background: #c6c8d1;
+  }
 }
 
 .cta-row {
@@ -468,9 +486,11 @@ h1 {
   border: 1px solid var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.btn.ghost:hover {
-  background: transparent;
-  border-color: var(--text);
+@media (hover: hover) {
+  .btn.ghost:hover {
+    background: transparent;
+    border-color: var(--text);
+  }
 }
 
 .socials {
@@ -486,8 +506,10 @@ h1 {
   font-size: 0.92rem;
   transition: color 0.3s var(--ease);
 }
-.social:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .social:hover {
+    color: var(--text);
+  }
 }
 
 footer {
@@ -507,9 +529,11 @@ footer {
   color: inherit;
   text-decoration: none;
 }
-.project-card h3 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .project-card h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 /* ---- project detail pages ---- */
@@ -536,8 +560,10 @@ footer {
   font-size: 0.88rem;
   transition: color 0.3s var(--ease);
 }
-.back:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .back:hover {
+    color: var(--text);
+  }
 }
 
 .project-hero h1 {
@@ -568,8 +594,10 @@ footer {
   border-color: var(--border-strong);
   transition: border-color 0.3s var(--ease);
 }
-.meta-chip.link:hover {
-  border-color: var(--text);
+@media (hover: hover) {
+  .meta-chip.link:hover {
+    border-color: var(--text);
+  }
 }
 
 .project-body p,
@@ -623,9 +651,11 @@ footer {
   color: inherit;
   text-decoration: none;
 }
-.note-card h3 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .note-card h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .note-card p.muted {
   flex: 1;
@@ -641,9 +671,11 @@ footer {
     opacity 1s var(--ease) var(--reveal-delay, 0s),
     translate 1s var(--ease) var(--reveal-delay, 0s);
 }
-.note-card:hover {
-  border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+@media (hover: hover) {
+  .note-card:hover {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.04);
+  }
 }
 
 .note-body {
@@ -703,8 +735,10 @@ footer {
   border-radius: 10px;
   transition: border-color 0.3s var(--ease);
 }
-.gallery .shot:hover img {
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .gallery .shot:hover img {
+    border-color: var(--border-strong);
+  }
 }
 .gallery figcaption {
   color: var(--muted);
@@ -791,8 +825,10 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
   padding: 4px 10px;
   transition: color 0.3s var(--ease);
 }
-.lightbox-close:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .lightbox-close:hover {
+    color: var(--text);
+  }
 }
 .lightbox-nav {
   position: fixed;
@@ -811,9 +847,11 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
     border-color 0.3s var(--ease),
     background 0.3s var(--ease);
 }
-.lightbox-nav:hover {
-  border-color: var(--ice);
-  background: rgba(11, 12, 15, 0.85);
+@media (hover: hover) {
+  .lightbox-nav:hover {
+    border-color: var(--ice);
+    background: rgba(11, 12, 15, 0.85);
+  }
 }
 .lightbox-nav.prev {
   left: 24px;
@@ -859,8 +897,10 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
   font-size: 0.92rem;
   transition: color 0.3s var(--ease);
 }
-.project-nav a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .project-nav a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- scroll progress ---- */
@@ -899,8 +939,10 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
     opacity 1s var(--ease),
     translate 1s var(--ease);
 }
-.badge:hover {
-  border-color: var(--text);
+@media (hover: hover) {
+  .badge:hover {
+    border-color: var(--text);
+  }
 }
 /* A light sweep across the pill every few seconds. */
 .badge::after {
@@ -1003,10 +1045,12 @@ html:has(.lightbox[open]) :is(.cursor-dot, .cursor-ring) {
   transition: opacity 0.4s var(--ease);
   pointer-events: none;
 }
-.project-card:hover::before,
-.award-card:hover::before,
-.note-card:hover::before {
-  opacity: 1;
+@media (hover: hover) {
+  .project-card:hover::before,
+  .award-card:hover::before,
+  .note-card:hover::before {
+    opacity: 1;
+  }
 }
 .project-card.tilt {
   transform: perspective(900px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg));
@@ -1873,11 +1917,13 @@ section[data-word]::before {
   inherits: false;
   initial-value: 0px;
 }
-.card.project-card:hover,
-.card.award-card:hover,
-.card.note-card:hover,
-.gallery figure:hover {
-  --bs: 16px;
+@media (hover: hover) {
+  .card.project-card:hover,
+  .card.award-card:hover,
+  .card.note-card:hover,
+  .gallery figure:hover {
+    --bs: 16px;
+  }
 }
 
 /* Below this width the 1040px column comes within ~100px of the edges, and
@@ -1939,10 +1985,15 @@ section[data-word]::before {
     color 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
-.sound-toggle:hover,
 .sound-toggle.on {
   color: var(--text);
   border-color: var(--border-strong);
+}
+@media (hover: hover) {
+  .sound-toggle:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
 }
 .sound-toggle .bars {
   display: inline-flex;
@@ -2066,7 +2117,8 @@ body[data-project] .stat-num {
   max-width: 520px;
   margin: 34px 0 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* However many there are, up to four, they share the row. */
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 18px;
 }
 .stats-strip .stat-num {
@@ -2111,9 +2163,11 @@ body[data-project] .stat-num {
   text-decoration: none;
   font-weight: 500;
 }
-.also a:hover .also-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .also a:hover .also-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .also-tags {
   grid-column: 2;

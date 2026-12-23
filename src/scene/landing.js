@@ -23,9 +23,9 @@ const LAYOUT = [
   [0, 11.5, 31, 0.9, 0.5, 0.3], //     contact     — a planet hovering over the sign-off
 ];
 
-// Headings and intro lines sit on the bare page, with no card to cover what
-// is behind them.
-const BARE_TEXT = '#main > section:not(#hero) > .container > :is(h2, p)';
+// Headings, intro lines and the stats sit on the bare page, with no card to
+// cover what is behind them.
+const BARE_TEXT = '#main > section:not(#hero) > .container > :is(h2, p, .stats-strip)';
 const REACH = 5; // how far the core's bright part extends, in world units
 const DIM = 0.75; // how much of its light it loses right under such text
 
